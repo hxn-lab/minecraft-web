@@ -938,12 +938,20 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         adminLog(`${adminSender.name} playsound ${snd} cho ${ot.players.map(p => p.name).join(', ')}`);
     } else if (cmd === 'particle') {
         // /particle <loại> <x> <y> <z> [số lượng] — không ghi tọa độ = quanh người gửi.
+        // Tọa độ '~' (tương đối, vd ~ ~1 ~) như phía client — '~' = vị trí người gửi.
         const name = (parts[1] || '').toLowerCase();
         if (!PARTICLE_NAMES.includes(name)) { denyAdmin(ws, 'Hạt không có: ' + PARTICLE_NAMES.join(', ')); return; }
         let x = Math.round(adminSender.x), y = Math.round(adminSender.y) + 1, z = Math.round(adminSender.z);
         let count = 10;
-        if (parts.length >= 5 && [2, 3, 4].every(i => Number.isFinite(Number(parts[i])))) {
-            x = Math.round(Number(parts[2])); y = Math.round(Number(parts[3])); z = Math.round(Number(parts[4]));
+        const resolveCoord = (s, base) => {
+            if (s === '~') return base;
+            if (typeof s === 'string' && s.startsWith('~')) { const n = Number(s.slice(1)); return Number.isFinite(n) ? base + n : null; }
+            const n = Number(s); return Number.isFinite(n) ? n : null;
+        };
+        if (parts.length >= 5) {
+            const cx = resolveCoord(parts[2], adminSender.x), cy = resolveCoord(parts[3], adminSender.y), cz = resolveCoord(parts[4], adminSender.z);
+            if (cx === null || cy === null || cz === null) { denyAdmin(ws, 'Dùng: /particle <loại> [x y z] [số lượng]'); return; }
+            x = Math.round(cx); y = Math.round(cy); z = Math.round(cz);
             if (parts[5] !== undefined) count = Math.max(1, Math.min(200, Math.round(Number(parts[5])) || 10));
         } else if (parts.length > 2) { denyAdmin(ws, 'Dùng: /particle <loại> [x y z] [số lượng]'); return; }
         broadcast({ type: 'particle_show', particle: name, x, y, z, count });

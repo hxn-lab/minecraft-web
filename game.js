@@ -9293,6 +9293,7 @@ function buildTrialChambers(chunk, ox, oz, hx, hz, hy, rng) {
     P(hx + 5, hy + 2, hz + 5, BLOCK_TYPES.CRAFTER);
     registerCrafter(hx + 5, hy + 2, hz + 5);
     P(hx, hy + 4, hz, BLOCK_TYPES.COPPER_BULB);
+    registerCopperBulb(hx, hy + 4, hz);
     P(hx - 5, hy + 2, hz - 5, BLOCK_TYPES.CHEST); fillStructureChest(hx - 5, hy + 2, hz - 5, 'trial_chambers', rng);
     registerStructure('trial_chambers', hx, hy + 1, hz, 'overworld');
 }
@@ -16393,6 +16394,8 @@ function performUse() {
         // Vòng 17 (A5): đặt trial spawner / crafter bằng tay thì đăng ký để hệ trial chạy.
         if (effectiveBlock === BLOCK_TYPES.TRIAL_SPAWNER) registerTrialSpawner(placeX, placeY, placeZ);
         if (effectiveBlock === BLOCK_TYPES.CRAFTER) registerCrafter(placeX, placeY, placeZ);
+        // Vòng 17 (A5): đặt bóng đèn đồng bằng tay thì đăng ký để hệ redstone điều khiển.
+        if (effectiveBlock === BLOCK_TYPES.COPPER_BULB || effectiveBlock === BLOCK_TYPES.EXPOSED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WEATHERED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.OXIDIZED_COPPER_BULB) registerCopperBulb(placeX, placeY, placeZ);
         if (effectiveBlock === BLOCK_TYPES.CAULDRON) { cauldronPositions.add(getPosKey(placeX, placeY, placeZ)); cauldronState.set(getPosKey(placeX, placeY, placeZ), { level: 0, type: 'water' }); }
         checkGolemAndWitherConstruction(placeX, placeY, placeZ, effectiveBlock);
         if (effectiveBlock === offhandItem && !selectedBlockType && gameMode === 'survival' && getBlockCount(effectiveBlock) <= 0) { offhandItem = null; updateOffhandUI(); }
@@ -16829,10 +16832,12 @@ function updateWalk(subDelta) {
             // Vòng 17: đáp xuống ruộng thì dẫm nát thành đất thường
             // (vanilla — nhảy/rơi lên ruộng là nát, đi bộ thì không).
             // groundBlock tính ở đầu tick (trước khi rơi) nên lúc đáp nó
-            // vẫn là không khí — phải đọc lại khối dưới chân sau khi đáp.
-            const landBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT - 0.1, player.position.z);
+            // vẫn là không khí; player.position cũng chưa dịch chuyển
+            // (va chạm làm bước đi bị hủy) nên phải đọc khối từ newPosY
+            // — vị trí đề xuất đã chạm xuống mặt ruộng.
+            const landBlock = blockAt(newPosY.x, newPosY.y - PLAYER_HEIGHT - 0.1, newPosY.z);
             if (!isFlying && fallStartY !== null && (fallStartY - player.position.y) > 0.5 && landBlock === BLOCK_TYPES.FARMLAND) {
-                const fx = Math.floor(player.position.x), fy = Math.floor(player.position.y - PLAYER_HEIGHT - 0.1), fz = Math.floor(player.position.z);
+                const fx = Math.floor(newPosY.x), fy = Math.floor(newPosY.y - PLAYER_HEIGHT - 0.1), fz = Math.floor(newPosY.z);
                 setBlockInternal(fx, fy, fz, BLOCK_TYPES.DIRT);
                 rememberDelta({ action: 'place', x: fx, y: fy, z: fz, blockType: BLOCK_TYPES.DIRT });
                 queueBlockUpdate({ type: 'block_update', action: 'place', x: fx, y: fy, z: fz, blockType: BLOCK_TYPES.DIRT, dimension: currentDimension });
@@ -18341,8 +18346,10 @@ let spawnerTimer = 0;
 // vault bằng ominous trial key), mỗi vault chỉ mở 1 lần (lưu theo vị trí).
 // Crafter: chuột phải mở bàn chế tạo; khi có điện (redstone) thì tự chế
 // tạo công thức đã chế tạo gần nhất, kết quả rơi ra trước mặt crafter.
-// Copper bulb: chuột phải bật/tắt (trạng thái lưu trong bulbState; khối
-// vẫn phát sáng về mặt render vì game chưa có mesh riêng cho đèn tắt).
+// Copper bulb: sáng/tắt theo redstone (vanilla) — trạng thái cập nhật
+// trong updateTrialSpawners qua isPoweredAt, lưu trong bulbState;
+// chuột phải chỉ xem trạng thái. Khối vẫn phát sáng về mặt render vì
+// game chưa có mesh riêng cho đèn tắt.
 // Công thức gần nhất chế ở bàn chế tạo được ghi vào lastCraftedRecipeId
 // (xem cuối craftRecipe) để crafter dùng lại.
 const TRIAL_WAVE_MOBS = ['zombie', 'skeleton', 'spider', 'breeze']; // Breeze đã có trong ANIMAL_TYPES (agent mob làm) nên đợt trial có cả Breeze như vanilla.
@@ -18350,6 +18357,7 @@ const VAULT_LOOT = [['diamond', 1, 2, 0.3], ['emerald', 1, 3, 0.5], ['gold_ingot
 const VAULT_LOOT_OMINOUS = [['diamond', 1, 3, 0.4], ['emerald', 1, 4, 0.6], ['gold_ingot', 1, 4, 0.6], ['breeze_rod', 1, 2, 0.4], ['wind_charge', 1, 4, 0.5], ['heavy_core', 1, 1, 0.08], ['netherite_scrap', 1, 1, 0.05]];
 const trialSpawners = new Map(); // key -> {key,x,y,z,active,wave,remaining,cooldown}
 const knownCrafters = new Map(); // key -> {x,y,z,lastCraft}
+const knownBulbs = new Map(); // key -> {x,y,z} — bóng đèn đồng (sáng/tắt theo redstone, vanilla)
 const openedVaults = new Set(); // key vị trí vault đã mở
 const brushedSuspicious = new Set(); // key vị trí cát/sỏi khả nghi đã chải
 const bulbState = new Map(); // key -> true (sáng) / false (tắt)
@@ -18362,6 +18370,10 @@ function registerTrialSpawner(x, y, z) {
 function registerCrafter(x, y, z) {
     const key = getPosKey(x, y, z);
     if (!knownCrafters.has(key)) knownCrafters.set(key, { x, y, z, lastCraft: 0 });
+}
+function registerCopperBulb(x, y, z) {
+    const key = getPosKey(x, y, z);
+    if (!knownBulbs.has(key)) knownBulbs.set(key, { x, y, z });
 }
 function updateTrialSpawners(delta) {
     const now = performance.now();
@@ -18401,6 +18413,10 @@ function updateTrialSpawners(delta) {
         c.lastCraft = now;
         autoCraftAtCrafter(c);
     }
+    // Vòng 17 (A5): bóng đèn đồng sáng/tắt theo redstone (vanilla) —
+    // trạng thái lưu trong bulbState (khối vẫn phát sáng về mặt render
+    // vì game chưa có mesh riêng cho đèn tắt).
+    for (const b of knownBulbs.values()) bulbState.set(getPosKey(b.x, b.y, b.z), isPoweredAt(b.x, b.y, b.z));
 }
 function showTrialSpawnerInfo(target) {
     const st = trialSpawners.get(getPosKey(target.x, target.y, target.z));
@@ -18462,11 +18478,13 @@ function useCrafter(target) {
     openCrafting();
 }
 function toggleCopperBulb(target) {
-    const key = getPosKey(target.x, target.y, target.z);
-    const on = !bulbState.get(key);
-    bulbState.set(key, on);
+    // Vòng 17 (A5): bóng đèn đồng CHỈ sáng/tắt theo redstone (vanilla) —
+    // chuột phải chỉ xem trạng thái, không bật/tắt tay (bản cũ cho bật/tắt
+    // tay nhưng trạng thái tay sẽ bị redstone ghi đè ngay, gây rối).
+    const on = isPoweredAt(target.x, target.y, target.z);
+    bulbState.set(getPosKey(target.x, target.y, target.z), on);
     markChunkDirtyAt(target.x, target.z);
-    showNotice(on ? '💡 Bóng đèn đồng: SÁNG' : '💡 Bóng đèn đồng: TẮT');
+    showNotice(on ? '💡 Bóng đèn đồng: SÁNG (đang có điện)' : '💡 Bóng đèn đồng: TẮT (không có điện — cấp điện bằng cần gạt/nút đá đỏ)');
 }
 function brushSuspicious(target) {
     // Vanilla: dùng chổi chải cát/sỏi khả nghi → rơi mảnh gốm, khối hóa
@@ -22031,8 +22049,7 @@ const CRAFTING_RECIPES = [
         name: 'Quả cầu gió',
         ingredients: [['breeze_rod', 1]],
         count: 4,
-        unlock: true,
-        hint: 'Ném để đẩy lùi quái và nhảy cao — công thức vanilla: 1 gậy Breeze = 4 quả cầu gió'
+        hint: 'Ném để đẩy lùi quái và nhảy cao — công thức vanilla: 1 gậy Breeze = 4 quả cầu gió (KHÔNG đặt unlock: true — nhánh unlock trong craftRecipe chỉ cộng block/mắt Ender, vật liệu đếm được sẽ bị mất như đã thấy ở test: chế xong vẫn 0 quả cầu gió)'
     },
     {
         id: 'bed',
