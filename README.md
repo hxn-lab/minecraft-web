@@ -56,4 +56,8 @@ Barrier, Command Block (impulse / repeating / chain), Light Block, Structure Blo
 
 ## Phiên bản
 
-Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.0 (Vòng 17 — Big Update)**.
+Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.1 (Vòng 18 — Hiệu năng + đồng bộ chơi mạng)**.
+
+### Có gì mới ở v5.1
+- **Hiệu năng khi vào game:** tải chunk nhanh hơn ~40% (từ ~166ms xuống ~93ms/chunk trên PC, ~137ms xuống ~84ms trên điện thoại), render distance tăng dần từ 2 thay vì tải ồ ạt, mesh chunk chia nhỏ theo từng khung hình, bóng chỉ đổ gần người chơi, có nút tắt đổ bóng trong Cài đặt.
+- **Chơi mạng:** máy mới vào thấy ngay mob đã có từ trước (trước đây không thấy); đổi nghề dân làng được đồng bộ sang các máy khác; sau khi `/tp` vào trong núi, server nhận đúng vị trí thật của người chơi (trước đây giữ vị trí cũ trong núi nên đặt block gần đó bị từ chối oan); đổi thế giới / reset map xóa sạch mob cũ và tự đồng bộ lại.

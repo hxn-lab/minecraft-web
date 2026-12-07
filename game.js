@@ -7,7 +7,20 @@ const BLOCK_SIZE = 1;
 const CHUNK_SIZE = 16;
 const TRAVEL_LIMIT = 2000; 
 let RENDER_DISTANCE = 2; 
+
+
+
+let entryRampTarget = 0; 
+let entryRampAt = 0; 
 const MAX_WORLD_HEIGHT = 128; 
+
+
+
+const CAVE_SIN_Y = (() => { const a = new Float64Array(MAX_WORLD_HEIGHT); for (let y = 0; y < MAX_WORLD_HEIGHT; y++) a[y] = Math.sin(y * 0.22 + 0.6); return a; })();
+const _caveSinXY = new Float64Array(CHUNK_SIZE * MAX_WORLD_HEIGHT);
+let _rebuildGrid = null; 
+const _rebuildListPool = []; 
+const _tintColorShared = new THREE.Color();
 const WATER_LEVEL = 44; 
 const GRAVITY = 28;
 const JUMP_FORCE = 8.4; 
@@ -2803,6 +2816,7 @@ function createOreTexture(baseColorHex, oreColorHex, noiseAmount = 0.2) {
 }
 
 const materials = {};
+const _materialByKey = new Map(); 
 function initMaterials() {
     if (materials[BLOCK_TYPES.GRASS]) return;
 
@@ -3427,8 +3441,13 @@ function getBlockMaterial(type) {
         const cacheKey = 'ore|' + baseHex + '|' + def.color;
         let tex = _genTexCache.get(cacheKey);
         if (!tex) { tex = createOreTexture(baseHex, def.color); _genTexCache.set(cacheKey, tex); }
-        const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
-        if ((def.color || '').toLowerCase() === '#e53935') mat.emissive = new THREE.Color(0x550000);
+        const matKey = 'ore|' + cacheKey + '|' + (!!(def.transparent)) + '|' + (def.opacity || 1) + '|' + ((def.color || '').toLowerCase() === '#e53935' ? 'em550000' : '');
+        let mat = _materialByKey.get(matKey);
+        if (!mat) {
+            mat = new THREE.MeshLambertMaterial({ map: tex, transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
+            if ((def.color || '').toLowerCase() === '#e53935') mat.emissive = new THREE.Color(0x550000);
+            _materialByKey.set(matKey, mat);
+        }
         materials[type] = mat;
         return mat;
     }
@@ -3454,9 +3473,18 @@ function getBlockMaterial(type) {
     let tex = _genTexCache.get(cacheKey);
     if (!tex) { tex = createPixelTexture(def.color, 0.15, pat); _genTexCache.set(cacheKey, tex); }
     const fam = BLOCK_FAM[type];
-    const mat = new THREE.MeshLambertMaterial({ map: tex,
-        transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
-    if (fam === 'light' || fam === 'lamp' || fam === 'candle') mat.emissive = new THREE.Color(def.color);
+    
+    
+    
+    
+    const matKey = cacheKey + '|' + (!!(def.transparent)) + '|' + (def.opacity || 1) + '|' + ((fam === 'light' || fam === 'lamp' || fam === 'candle') ? def.color : '');
+    let mat = _materialByKey.get(matKey);
+    if (!mat) {
+        mat = new THREE.MeshLambertMaterial({ map: tex,
+            transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
+        if (fam === 'light' || fam === 'lamp' || fam === 'candle') mat.emissive = new THREE.Color(def.color);
+        _materialByKey.set(matKey, mat);
+    }
     materials[type] = mat;
     return mat;
 }
@@ -5429,6 +5457,20 @@ function spawnAnimal(type, x, y, z, quiet = false, forcedId = null, ignoreDim = 
         else applyBossBarFx({ action: 'set', id: bid, field: 'value', value: animal.health });
     }
     return animal;
+}
+
+
+
+function spawnNetworkMob(d) {
+    if (!d || !Number.isFinite(d.id) || !ANIMAL_TYPES[d.mob] || animalById.has(d.id)) return;
+    if (d.dimension && d.dimension !== currentDimension) return;
+    const spawned = spawnAnimal(d.mob, d.x, d.y, d.z, true, d.id, false, d.slimeSize ? { slimeSize: d.slimeSize } : {});
+    
+    
+    if (spawned) spawned.fromNetwork = true;
+    
+    
+    if (spawned && d.mob === 'villager' && d.profession) assignVillagerProfession(spawned, d.profession);
 }
 
 function removeAnimal(animal) {
@@ -9919,7 +9961,7 @@ function loadChunk(cx, cz) {
             if (delta.action === 'break') chunk.blocks.delete(key); else chunk.blocks.set(key, clampBlockType(delta.blockType));
         }
         for (const [key, type] of chunk.blocks) { worldBlocks.set(key, type); indexWorldBlock(key, type); }
-        rebuildChunkMesh(chunk);
+        queueChunkMesh(chunk);
         return;
     }
 
@@ -10035,10 +10077,18 @@ function loadChunk(cx, cz) {
     {
         const ORE_VEIN = { [BLOCK_TYPES.COAL_ORE]: 8, [BLOCK_TYPES.IRON_ORE]: 6, [BLOCK_TYPES.COPPER_ORE]: 6, [BLOCK_TYPES.GOLD_ORE]: 5, [BLOCK_TYPES.DIAMOND_ORE]: 5, [BLOCK_TYPES.EMERALD_ORE]: 2, [BLOCK_TYPES.LAPIS_ORE]: 4, [BLOCK_TYPES.REDSTONE_ORE]: 5 };
         const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-        for (const [key, t] of [...chunk.blocks]) {
+        
+        
+        
+        const _oreSeeds = [];
+        for (const [key, t] of chunk.blocks) {
             const max = ORE_VEIN[t];
             if (!max) continue;
-            const [ox, oy, oz] = key.split(',').map(Number);
+            const c1 = key.indexOf(','), c2 = key.indexOf(',', c1 + 1);
+            _oreSeeds.push([+key.slice(0, c1), +key.slice(c1 + 1, c2), +key.slice(c2 + 1), t, max]);
+        }
+        for (const _seed of _oreSeeds) {
+            const [ox, oy, oz, t, max] = _seed;
             if (hash3(ox, oy, oz) > 0.35) continue;
             const target = 2 + Math.floor(hash3(ox + 7, oy, oz) * (max - 1));
             let cx2 = ox, cy2 = oy, cz2 = oz, grown = 0;
@@ -10071,9 +10121,8 @@ function loadChunk(cx, cz) {
     
     
     
-    const caveSinY = new Float64Array(MAX_WORLD_HEIGHT);
-    for (let y = 0; y < MAX_WORLD_HEIGHT; y++) caveSinY[y] = Math.sin(y * 0.22 + 0.6);
-    const caveSinXY = new Float64Array(CHUNK_SIZE * MAX_WORLD_HEIGHT);
+    
+    const caveSinY = CAVE_SIN_Y, caveSinXY = _caveSinXY;
     for (let dx = 0; dx < CHUNK_SIZE; dx++) {
         const x = originX + dx;
         for (let y = 0; y < MAX_WORLD_HEIGHT; y++) caveSinXY[dx * MAX_WORLD_HEIGHT + y] = Math.sin(x * 0.05 + y * 0.09);
@@ -10503,7 +10552,7 @@ function loadChunk(cx, cz) {
         indexWorldBlock(key, type);
     }
 
-    rebuildChunkMesh(chunk);
+    queueChunkMesh(chunk);
 }
 
 
@@ -10549,7 +10598,12 @@ function rebuildChunkMesh(chunk) {
     
     const OX = chunk.cx * CHUNK_SIZE, OZ = chunk.cz * CHUNK_SIZE;
     const GW = CHUNK_SIZE + 2, GH = MAX_WORLD_HEIGHT;
-    const grid = new Uint16Array(GW * GH * GW);
+    
+    
+    if (!_rebuildGrid) _rebuildGrid = new Uint16Array(GW * GH * GW);
+    const grid = _rebuildGrid; grid.fill(0);
+    const _pcx = Math.floor(player.position.x / CHUNK_SIZE), _pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    const nearShadow = Math.abs(chunk.cx - _pcx) <= 1 && Math.abs(chunk.cz - _pcz) <= 1;
     const gIdx = (lx, y, lz) => (lx * GH + y) * GW + lz;
     const opaque = opaqueLookupGet();
     const hasDoors = doorState.size > 0;
@@ -10575,6 +10629,10 @@ function rebuildChunkMesh(chunk) {
             grid[gIdx(lx + 1, y, GW - 1)] = worldBlocks.get(getPosKey(x, y, OZ + CHUNK_SIZE)) || 0;
         }
     }
+    
+    
+    
+    
     const groups = new Map();
     for (let lx = 1; lx <= CHUNK_SIZE; lx++) {
         for (let lz = 1; lz <= CHUNK_SIZE; lz++) {
@@ -10587,9 +10645,10 @@ function rebuildChunkMesh(chunk) {
                 if (opaque[grid[gIdx(lx + 1, y, lz)]] && opaque[grid[gIdx(lx - 1, y, lz)]] &&
                     opaque[above] && opaque[below] &&
                     opaque[grid[gIdx(lx, y, lz + 1)]] && opaque[grid[gIdx(lx, y, lz - 1)]]) continue;
-                let list = groups.get(type);
-                if (!list) { list = []; groups.set(type, list); }
-                list.push({ x: OX + lx - 1, y, z: OZ + lz - 1 });
+                const mat = getBlockMaterial(type);
+                let list = groups.get(mat);
+                if (!list) { list = _rebuildListPool.pop() || []; groups.set(mat, list); }
+                list.push(OX + lx - 1, y, OZ + lz - 1, type);
             }
         }
     }
@@ -10599,7 +10658,7 @@ function rebuildChunkMesh(chunk) {
     
     
     
-    const _tintColor = new THREE.Color();
+    const _tintColor = _tintColorShared;
     const tintBiomeCache = new Array(CHUNK_SIZE * CHUNK_SIZE);
     const biomeTint = (type, x, z) => {
         if (currentDimension !== 'overworld') return null;
@@ -10625,33 +10684,41 @@ function rebuildChunkMesh(chunk) {
         }
         return null;
     };
-    for (const [type, list] of groups) {
-        const mesh = new THREE.InstancedMesh(
-            boxGeometry,
-            getBlockMaterial(type),
-            list.length
-        );
+    for (const [mat, list] of groups) {
+        const count = list.length >> 2;
+        const mesh = new THREE.InstancedMesh(boxGeometry, mat, count);
         const matrix = new THREE.Matrix4();
-        for (let i = 0; i < list.length; i++) {
-            matrix.makeTranslation(list[i].x, list[i].y, list[i].z);
+        let needsTint = false;
+        for (let i = 0; i < count; i++) {
+            const t = list[i * 4 + 3];
+            if (t === BLOCK_TYPES.GRASS || t === BLOCK_TYPES.WATER) needsTint = true;
+            matrix.makeTranslation(list[i * 4], list[i * 4 + 1], list[i * 4 + 2]);
             mesh.setMatrixAt(i, matrix);
         }
         mesh.instanceMatrix.needsUpdate = true;
-        if (mesh.setColorAt && (type === BLOCK_TYPES.GRASS || type === BLOCK_TYPES.WATER)) {
-            for (let i = 0; i < list.length; i++) {
-                const c = biomeTint(type, list[i].x, list[i].z);
-                if (c) mesh.setColorAt(i, c);
-                else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
+        if (needsTint) {
+            
+            
+            
+            for (let i = 0; i < count; i++) {
+                const t = list[i * 4 + 3];
+                if (t === BLOCK_TYPES.GRASS || t === BLOCK_TYPES.WATER) {
+                    const c = biomeTint(t, list[i * 4], list[i * 4 + 2]);
+                    if (c) mesh.setColorAt(i, c);
+                    else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
+                } else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
             }
             if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
         }
         mesh.frustumCulled = false;
         
-        mesh.castShadow = true;
+        
+        mesh.castShadow = nearShadow;
         mesh.receiveShadow = true;
-        mesh.userData = { type, chunk };
+        mesh.userData = { type: list[3], chunk };
         chunk.group.add(mesh);
         chunk.meshes.push(mesh);
+        list.length = 0; _rebuildListPool.push(list);
     }
     
     
@@ -10666,7 +10733,7 @@ function rebuildChunkMesh(chunk) {
         const mesh = new THREE.Mesh(geo, getBlockMaterial(type));
         mesh.position.set(x + 0.44, y, z);
         mesh.frustumCulled = false;
-        mesh.castShadow = true; mesh.receiveShadow = true; 
+        mesh.castShadow = nearShadow; mesh.receiveShadow = true; 
         mesh.dispose = () => geo.dispose(); 
         chunk.group.add(mesh);
         chunk.meshes.push(mesh);
@@ -10809,6 +10876,29 @@ function processChunkQueue(budget) {
 
 
 
+
+function queueChunkMesh(chunk) {
+    const pcx = Math.floor(player.position.x / CHUNK_SIZE), pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    if (Math.abs(chunk.cx - pcx) <= 1 && Math.abs(chunk.cz - pcz) <= 1) rebuildChunkMesh(chunk);
+    else dirtyChunks.add(chunk);
+}
+
+
+
+
+let lastShadowCx = null, lastShadowCz = null;
+function updateChunkShadowFlags() {
+    const pcx = Math.floor(player.position.x / CHUNK_SIZE), pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    if (pcx === lastShadowCx && pcz === lastShadowCz) return;
+    lastShadowCx = pcx; lastShadowCz = pcz;
+    for (const chunk of chunks.values()) {
+        const near = Math.abs(chunk.cx - pcx) <= 1 && Math.abs(chunk.cz - pcz) <= 1;
+        for (const m of chunk.meshes) m.castShadow = near;
+    }
+}
+
+
+
 const dirtyChunks = new Set();
 function markChunkDirtyAt(x, z) {
     const cx = Math.floor(x / CHUNK_SIZE), cz = Math.floor(z / CHUNK_SIZE);
@@ -10850,6 +10940,7 @@ function updateChunkVisibility() {
     for (const chunk of chunks.values()) {
         if (chunk.box) chunk.group.visible = _cullFrustum.intersectsBox(chunk.box);
     }
+    updateChunkShadowFlags(); 
 }
 function updateLoadingOverlay() {
     const ov = document.getElementById('loading-overlay');
@@ -12342,6 +12433,11 @@ function resetLocalWorld() {
     clearPrimedTNT();
     clearParticles();
     generateWorld();
+    
+    
+    
+    
+    if (playMode === 'multiplayer') sendNetwork({ type: 'resync_request' });
 }
 
 if (btnResetMap) {
@@ -12795,9 +12891,17 @@ function cancelWorldOptions() {
     const title = document.getElementById('title-screen');
     if (title) title.style.display = 'flex';
 }
+
+
+function beginEntryRamp() {
+    const target = Math.max(1, Math.min(5, (gameSettings.renderDistance | 0) || 3));
+    if (target > 2 && RENDER_DISTANCE > 2) { entryRampTarget = target; entryRampAt = 0; RENDER_DISTANCE = 2; }
+    else entryRampTarget = 0;
+}
 function startGame(mode, worldCfg) {
     playMode = mode === 'multiplayer' ? 'multiplayer' : 'single';
     gameStarted = true;
+    beginEntryRamp();
     const title = document.getElementById('title-screen');
     if (title) title.style.display = 'none';
     const pause = document.getElementById('pause-menu');
@@ -13038,6 +13142,9 @@ function connectMultiplayer() {
 
                 updatePlayersHUD();
 
+                
+                if (Array.isArray(data.animals)) for (const m of data.animals) spawnNetworkMob(m);
+
                 showNotice(`Chào mừng bạn! Bạn là ${knownPlayers.get(myPlayerId)?.name || 'Player'}`);
             } else if (data.type === 'map_reset') {
                 worldDeltas.clear();
@@ -13048,6 +13155,8 @@ function connectMultiplayer() {
                 
                 
                 clearPositionState();
+                
+                clearAnimals();
                 player.position.copy(SPAWN_POSITION);
                 player.velocity.set(0, 0, 0);
                 camera.position.copy(player.position);
@@ -13361,16 +13470,15 @@ function connectMultiplayer() {
                 
                 if (data.gameRules) Object.assign(gameRules, data.gameRules);
                 if (Array.isArray(data.commandBlocks)) for (const cb of data.commandBlocks) commandBlockData.set(commandBlockKey(cb.x, cb.y, cb.z, cb.dimension), { command: cb.command, powered: false, lastOutput: '' });
+                
+                if (Array.isArray(data.animals)) for (const m of data.animals) spawnNetworkMob(m);
                 showNotice('🔄 Đã đồng bộ map với server (giữ nguyên công trình của bạn).');
             } else if (data.type === 'animal_spawn') {
+                spawnNetworkMob(data);
+            } else if (data.type === 'animal_profession') {
                 
-                if (data.dimension && data.dimension !== currentDimension) {  }
-                else if (ANIMAL_TYPES[data.mob] && !animalById.has(data.id)) {
-                    const spawned = spawnAnimal(data.mob, data.x, data.y, data.z, true, data.id, false, data.slimeSize ? { slimeSize: data.slimeSize } : {});
-                    
-                    
-                    if (spawned && data.mob === 'villager' && data.profession) assignVillagerProfession(spawned, data.profession);
-                }
+                const ap = animalById.get(data.id);
+                if (ap && ap.type === 'villager' && data.profession) assignVillagerProfession(ap, data.profession);
             } else if (data.type === 'animal_damage') {
                 const a = animalById.get(data.id);
                 if (a) applyAnimalDamage(a, data.amount, 0, 0); 
@@ -13711,7 +13819,7 @@ let lastFrameDelta = 0.016;
 
 
 const SETTINGS_KEY = 'mc_settings_v1';
-const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, language: 'vi', chatVisible: true, chatOpacity: 1 };
+const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, language: 'vi', chatVisible: true, chatOpacity: 1, shadows: true };
 applyAccessibilitySettings(); 
 try { Object.assign(gameSettings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) {}
 function saveGameSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings)); } catch (e) {} }
@@ -14200,6 +14308,11 @@ let settingsOpen = false, keybindsOpen = false;
 function applyClouds() {
     try { if (typeof clouds !== 'undefined' && clouds) clouds.visible = !!gameSettings.clouds; } catch (e) {}
 }
+
+
+function applyShadowSetting() {
+    try { if (typeof sunLight !== 'undefined' && sunLight) sunLight.castShadow = gameSettings.shadows !== false; } catch (e) {}
+}
 function applyChatSettings() {
     const box = document.getElementById('chat-box');
     const vis = gameSettings.chatVisible !== false;
@@ -14211,6 +14324,7 @@ function applyAllSettings() {
     applyCalmColors();
     applyAccessibilitySettings();
     applyClouds();
+    applyShadowSetting();
     applyChatSettings();
     applyLanguage();
 }
@@ -14293,6 +14407,7 @@ function renderSettingsBody() {
         brightness: lang === 'en' ? 'Brightness' : 'Độ sáng',
         fontSize: lang === 'en' ? 'Font size' : 'Cỡ chữ',
         clouds: lang === 'en' ? 'Clouds' : 'Mây',
+        shadows: lang === 'en' ? 'Shadows (costs FPS)' : 'Đổ bóng (tốn FPS)',
         particles: lang === 'en' ? 'Particles' : 'Hạt hiệu ứng',
         colorblind: lang === 'en' ? 'Colorblind mode' : 'Chế độ mù màu',
         reduceMotion: lang === 'en' ? 'Reduce motion' : 'Giảm chuyển động',
@@ -14320,6 +14435,7 @@ function renderSettingsBody() {
         + slider('set-bright', L.brightness, 0.2, 1.5, 0.05, gameSettings.brightness, v => Math.round(v * 100) + '%')
         + slider('set-font', L.fontSize, 10, 20, 1, gameSettings.fontSize, v => v + 'px')
         + check('set-clouds', L.clouds, gameSettings.clouds)
+        + check('set-shadows', L.shadows, gameSettings.shadows !== false)
         + check('set-particles', L.particles, gameSettings.particles)
         + check('set-colorblind', L.colorblind, gameSettings.colorblind)
         + check('set-reduceMotion', L.reduceMotion, gameSettings.reduceMotion)
@@ -14351,6 +14467,7 @@ function renderSettingsBody() {
     bindSlider('set-bright', v => Math.round(v * 100) + '%', v => { gameSettings.brightness = v; saveGameSettings(); applyCalmColors(); });
     bindSlider('set-font', v => v + 'px', v => { gameSettings.fontSize = v; saveGameSettings(); applyAccessibilitySettings(); });
     bindCheck('set-clouds', on => { gameSettings.clouds = on; saveGameSettings(); applyClouds(); });
+    bindCheck('set-shadows', on => { gameSettings.shadows = on; saveGameSettings(); applyShadowSetting(); });
     bindCheck('set-particles', on => { gameSettings.particles = on; saveGameSettings(); });
     bindCheck('set-colorblind', on => { gameSettings.colorblind = on; saveGameSettings(); applyAccessibilitySettings(); });
     bindCheck('set-reduceMotion', on => { gameSettings.reduceMotion = on; saveGameSettings(); applyAccessibilitySettings(); });
@@ -14365,7 +14482,7 @@ function renderSettingsBody() {
     const rsBtn = document.getElementById('set-reset');
     if (rsBtn) rsBtn.onclick = () => {
         const keepLang = gameSettings.language;
-        Object.assign(gameSettings, { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, chatVisible: true, chatOpacity: 1, language: keepLang });
+        Object.assign(gameSettings, { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, chatVisible: true, chatOpacity: 1, shadows: true, language: keepLang });
         saveGameSettings();
         applyDifficulty('normal');
         RENDER_DISTANCE = 3;
@@ -15623,7 +15740,14 @@ function findNearbyJobBlock(x, y, z, r = 10) {
 function assignVillagerProfession(animal, profId, jobBlock = null) {
     if (!animal || animal.type !== 'villager') return;
     if (!VILLAGER_PROFESSIONS[profId]) profId = 'none';
+    const oldProf = animal.profession;
     animal.profession = profId;
+    
+    
+    
+    if (oldProf !== profId && playMode === 'multiplayer' && isAdmin && animalById.has(animal.id)) {
+        sendNetwork({ type: 'animal_profession', id: animal.id, profession: profId });
+    }
     animal.villagerLevel = animal.villagerLevel || 1;
     animal.tradesDone = animal.tradesDone || 0;
     animal.jobBlock = jobBlock || null;
@@ -15655,6 +15779,10 @@ function initVillagerProfession(animal) {
 
 function updateVillagerJob(animal) {
     if (!animal || animal.type !== 'villager') return;
+    
+    
+    
+    if (animal.fromNetwork && playMode === 'multiplayer' && !isAdmin) { maybeRestockVillager(animal); return; }
     if (!animal.profession) { initVillagerProfession(animal); return; }
     
     if (animal.profession === 'nitwit') return;
@@ -21709,9 +21837,11 @@ function gapfillDecorateChunk(chunk, ox, oz, colH, colB, colIdx, cx, cz) {
     const DEEP = {};
     const pairs = [['COAL_ORE', 'DEEPSLATE_COAL_ORE'], ['IRON_ORE', 'DEEPSLATE_IRON_ORE'], ['GOLD_ORE', 'DEEPSLATE_GOLD_ORE'], ['DIAMOND_ORE', 'DEEPSLATE_DIAMOND_ORE'], ['COPPER_ORE', 'DEEPSLATE_COPPER_ORE'], ['EMERALD_ORE', 'DEEPSLATE_EMERALD_ORE'], ['REDSTONE_ORE', 'DEEPSLATE_REDSTONE_ORE'], ['LAPIS_ORE', 'DEEPSLATE_LAPIS_ORE']];
     for (const [a, b] of pairs) if (BLOCK_TYPES[a] !== undefined && BLOCK_TYPES[b] !== undefined) DEEP[BLOCK_TYPES[a]] = BLOCK_TYPES[b];
-    for (const [key, t] of [...chunk.blocks]) {
-        const [, y] = key.split(',').map(Number);
-        if (y <= 8 && DEEP[t]) chunk.blocks.set(key, DEEP[t]);
+    
+    for (const [key, t] of chunk.blocks) {
+        if (!DEEP[t]) continue;
+        const c1 = key.indexOf(','), c2 = key.indexOf(',', c1 + 1);
+        if (+key.slice(c1 + 1, c2) <= 8) chunk.blocks.set(key, DEEP[t]);
     }
     for (let dx = 0; dx < CHUNK_SIZE; dx++) for (let dz = 0; dz < CHUNK_SIZE; dz++) {
         const x = ox + dx, z = oz + dz;
@@ -29811,10 +29941,15 @@ function animate() {
                 if (pr > 0.75) { renderer.setPixelRatio(Math.max(0.75, pr - 0.25)); showNotice(`📉 FPS thấp (${currentFps}) — đã giảm độ phân giải render.`); }
                 lowFpsSince = 0;
             } else { lowFpsSince = 0; }
+        } else if (highFpsSince && time - highFpsSince >= 3000) {
             
             
             
-            if (chunkLoadQueue.length === 0) {
+            
+            
+            
+            const maxRd = Math.max(1, Math.min(5, (gameSettings.renderDistance | 0) || 3));
+            if (!entryRampTarget && chunkLoadQueue.length === 0 && dirtyChunks.size === 0 && RENDER_DISTANCE < maxRd) {
                 RENDER_DISTANCE++;
                 highFpsSince = 0;
                 updateChunks(true);
@@ -29856,6 +29991,15 @@ function animate() {
         if (chunkUnloadPending) updateChunks(true);
         processChunkQueue(isTouchMode ? 2 : 4);
         processDirtyChunks(isTouchMode ? 2 : 4);
+        
+        if (entryRampTarget && chunkLoadQueue.length === 0 && dirtyChunks.size === 0) {
+            if (!entryRampAt) entryRampAt = time;
+            else if (time - entryRampAt >= 1000) {
+                RENDER_DISTANCE = entryRampTarget;
+                entryRampTarget = 0; entryRampAt = 0;
+                updateChunks(true);
+            }
+        } else if (entryRampTarget) entryRampAt = 0;
         updateChunkVisibility();
         if (showWorldLoading) {
             updateLoadingOverlay();
