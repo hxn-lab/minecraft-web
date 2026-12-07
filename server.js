@@ -382,6 +382,12 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
     // admin trong game = 1, người thường = 0. Terminal cấp/thu hồi admin
     // bằng op/deop; người chơi KHÔNG có lệnh op/deop.
     const adminSender = sender || { id: 0, name: 'Terminal', isAdmin: true, adminLevel: 2, x: 0, y: 20, z: 0, dimension: 'overworld' };
+    // Tọa độ '~' (tương đối, vd ~ ~1 ~) như phía client — '~' = vị trí người gửi.
+    const resolveCoord = (s, base) => {
+        if (s === '~') return base;
+        if (typeof s === 'string' && s.startsWith('~')) { const n = Number(s.slice(1)); return Number.isFinite(n) ? base + n : null; }
+        const n = Number(s); return Number.isFinite(n) ? n : null;
+    };
     // Gửi 1 tin chat RIÊNG cho người gửi (không phải cả phòng); terminal thì in console.
     const replyChat = (text) => {
         if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'chat', from: 'Server', text }));
@@ -943,11 +949,6 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         if (!PARTICLE_NAMES.includes(name)) { denyAdmin(ws, 'Hạt không có: ' + PARTICLE_NAMES.join(', ')); return; }
         let x = Math.round(adminSender.x), y = Math.round(adminSender.y) + 1, z = Math.round(adminSender.z);
         let count = 10;
-        const resolveCoord = (s, base) => {
-            if (s === '~') return base;
-            if (typeof s === 'string' && s.startsWith('~')) { const n = Number(s.slice(1)); return Number.isFinite(n) ? base + n : null; }
-            const n = Number(s); return Number.isFinite(n) ? n : null;
-        };
         if (parts.length >= 5) {
             const cx = resolveCoord(parts[2], adminSender.x), cy = resolveCoord(parts[3], adminSender.y), cz = resolveCoord(parts[4], adminSender.z);
             if (cx === null || cy === null || cz === null) { denyAdmin(ws, 'Dùng: /particle <loại> [x y z] [số lượng]'); return; }
@@ -1083,8 +1084,8 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         denyAdmin(ws, 'Dùng: /data get block <x> <y> <z> | /data get entity [người chơi] | /data set entity <người chơi> health <số>');
     } else if (cmd === 'fillbiome') {
         // /fillbiome <x1> <z1> <x2> <z2> <biome> — server chỉ phát, máy game tự đổi biome + tải lại chunk.
-        const x1 = Math.round(Number(parts[1])), z1 = Math.round(Number(parts[2]));
-        const x2 = Math.round(Number(parts[3])), z2 = Math.round(Number(parts[4]));
+        const x1 = Math.round(resolveCoord(parts[1], adminSender.x)), z1 = Math.round(resolveCoord(parts[2], adminSender.z));
+        const x2 = Math.round(resolveCoord(parts[3], adminSender.x)), z2 = Math.round(resolveCoord(parts[4], adminSender.z));
         const biome = (parts[5] || '').toLowerCase().replace(/-/g, '_');
         const all = [...A10_BIOMES.overworld, ...A10_BIOMES.nether, ...A10_BIOMES.end];
         if (![x1, z1, x2, z2].every(Number.isFinite) || !all.includes(biome)) {
@@ -1099,7 +1100,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
     } else if (cmd === 'forceload') {
         const sub = (parts[1] || '').toLowerCase();
         if (sub === 'add') {
-            const x = Math.round(Number(parts[2])), z = Math.round(Number(parts[3]));
+            const x = Math.round(resolveCoord(parts[2], adminSender.x)), z = Math.round(resolveCoord(parts[3], adminSender.z));
             if (![x, z].every(Number.isFinite)) { denyAdmin(ws, 'Dùng: /forceload add <x> <z>'); return; }
             const cx = Math.floor(x / 16), cz = Math.floor(z / 16);
             if (serverForcedChunks.has(cx + ',' + cz)) { denyAdmin(ws, `Chunk (${cx}, ${cz}) đã được giữ tải rồi.`); return; }
@@ -1116,7 +1117,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
                 replyChat(`Đã bỏ giữ ${n} chunk.`);
                 return;
             }
-            const x = Math.round(Number(parts[2])), z = Math.round(Number(parts[3]));
+            const x = Math.round(resolveCoord(parts[2], adminSender.x)), z = Math.round(resolveCoord(parts[3], adminSender.z));
             if (![x, z].every(Number.isFinite)) { denyAdmin(ws, 'Dùng: /forceload remove <x> <z> | /forceload remove all'); return; }
             const cx = Math.floor(x / 16), cz = Math.floor(z / 16);
             if (!serverForcedChunks.delete(cx + ',' + cz)) { denyAdmin(ws, `Chunk (${cx}, ${cz}) không nằm trong danh sách giữ tải.`); return; }
@@ -1134,7 +1135,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         return;
     } else if (cmd === 'spreadplayers') {
         // /spreadplayers <x> <z> <khoảng cách> <tầm xa> [người chơi]
-        const cx = Number(parts[1]), cz = Number(parts[2]);
+        const cx = resolveCoord(parts[1], adminSender.x), cz = resolveCoord(parts[2], adminSender.z);
         const spread = Math.max(0, Math.round(Number(parts[3])) || 0);
         const maxRange = Math.max(1, Math.round(Number(parts[4])) || 100);
         if (![cx, cz].every(Number.isFinite) || parts.length < 5) { denyAdmin(ws, 'Dùng: /spreadplayers <x> <z> <khoảng cách tối thiểu> <tầm xa tối đa> [người chơi]'); return; }
@@ -2134,7 +2135,7 @@ const TERMINAL_HELP = [
     '  difficulty <peaceful|easy|normal|hard> - đổi độ khó',
     '  defaultgamemode <creative|survival|adventure|spectator> - chế độ mặc định người mới vào',
     '  bossbar / attribute / damage / data / fillbiome / forceload / place (gõ trong game) / spreadplayers / loot / schedule / trigger / tag / item / ride / rotate / tick / random / return / dialog / test / version / reload / publish / setidletimeout / perf / debug / jfr / transfer - lệnh mới Vòng 17 (gõ /help trong game để xem cú pháp)',
-    '  gamerule [luật] [true|false]      - xem/đổi luật (keepInventory, doDaylightCycle, doMobSpawning)',
+    '  gamerule [luật] [true|false|số]  - xem/đổi luật (29 luật: keepInventory, doDaylightCycle, doMobSpawning, mobGriefing, doFireTick, naturalRegeneration, pvp, spawnRadius, randomTickSpeed...; luật số nhập số nguyên)',
     '  worldtype <loại> [seed]           - đổi loại thế giới (default, superflat, water, large_biomes, amplified, caves) + reset map',
     '  setworldspawn [x y z]             - đặt điểm spawn của thế giới',
     '  spawnpoint <người chơi> [x y z]   - đặt điểm hồi sinh riêng',

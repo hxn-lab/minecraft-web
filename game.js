@@ -7031,7 +7031,12 @@ function updateProjectiles(delta) {
         if (!dead && p.fromPlayer && !p.returning) {
             for (const a of animals) {
                 if (p.hitSet.has(a.id)) continue;
-                if (a.group.position.distanceTo(p.mesh.position) < 1.2) {
+                const _ap = a.group.position, _pp = p.mesh.position;
+                const _dx = _ap.x - _pp.x, _dy = _ap.y - _pp.y, _dz = _ap.z - _pp.z;
+                const _hitFeet = _dx * _dx + _dy * _dy + _dz * _dz < 1.44;
+                const _dyC = _dy + 0.9; // tâm thân (cao ~0.9 trên chân)
+                const _hitBody = _dx * _dx + _dyC * _dyC + _dz * _dz < 1.44;
+                if (_hitFeet || _hitBody) {
                     // Vòng 17 (A5): quả cầu gió chạm quái thì nổ gió (1 máu + hất văng vùng) thay vì sát thương thường.
                     if (p.kind === 'wind_charge' && !p._burst) { burstWindCharge(p.mesh.position.x, p.mesh.position.y, p.mesh.position.z); p._burst = true; dead = true; break; }
                     const wasAlive = animals.includes(a);
@@ -16834,10 +16839,12 @@ function updateWalk(subDelta) {
             // groundBlock tính ở đầu tick (trước khi rơi) nên lúc đáp nó
             // vẫn là không khí; player.position cũng chưa dịch chuyển
             // (va chạm làm bước đi bị hủy) nên phải đọc khối từ newPosY
-            // — vị trí đề xuất đã chạm xuống mặt ruộng.
-            const landBlock = blockAt(newPosY.x, newPosY.y - PLAYER_HEIGHT - 0.1, newPosY.z);
+            // — vị trí đề xuất đã chạm xuống mặt ruộng. Dùng Math.floor
+            // (khối dưới chân), KHÔNG dùng blockAt vì nó Math.round nên
+            // y=50.9 làm tròn lên 51 (không khí) thay vì ruộng ở y=50.
+            const fx = Math.floor(newPosY.x), fy = Math.floor(newPosY.y - PLAYER_HEIGHT - 0.1), fz = Math.floor(newPosY.z);
+            const landBlock = worldBlocks.get(getPosKey(fx, fy, fz)) || 0;
             if (!isFlying && fallStartY !== null && (fallStartY - player.position.y) > 0.5 && landBlock === BLOCK_TYPES.FARMLAND) {
-                const fx = Math.floor(newPosY.x), fy = Math.floor(newPosY.y - PLAYER_HEIGHT - 0.1), fz = Math.floor(newPosY.z);
                 setBlockInternal(fx, fy, fz, BLOCK_TYPES.DIRT);
                 rememberDelta({ action: 'place', x: fx, y: fy, z: fz, blockType: BLOCK_TYPES.DIRT });
                 queueBlockUpdate({ type: 'block_update', action: 'place', x: fx, y: fy, z: fz, blockType: BLOCK_TYPES.DIRT, dimension: currentDimension });
@@ -18496,7 +18503,7 @@ function brushSuspicious(target) {
     brushedSuspicious.add(key);
     const type = worldBlocks.get(key);
     if (worldBlocks.has(key)) removeBlockAt(target.x, target.y, target.z, false, false);
-    addBlock(target.x, target.y, target.z, type === BLOCK_TYPES.SUSPICIOUS_SAND ? BLOCK_TYPES.SAND : BLOCK_TYPES.GRAVEL, false, false, true);
+    setBlockInternal(target.x, target.y, target.z, type === BLOCK_TYPES.SUSPICIOUS_SAND ? BLOCK_TYPES.SAND : BLOCK_TYPES.GRAVEL); // Vòng 17 (gapfill 2): biến đổi trạng thái, không đặt từ kho (addBlock ở Sinh tồn đòi cát trong kho)
     spawnDrop('pottery_sherd', target.x + 0.5, target.y + 1.2, target.z + 0.5, 1 + Math.floor(Math.random() * 2));
     playSound('pickup');
     showNotice('🏺 Chải ra mảnh gốm!');
@@ -20120,7 +20127,7 @@ function comparatorOutput(x, y, z) {
     if (fam === 'chest' || fam === 'hopper' || fam === 'dispenser' || fam === 'dropper' || fam === 'shulker' || fam === 'ender_chest') {
         const store = getStoreFor(getPosKey(x - 1, y, z));
         let total = 0;
-        for (const v of store.values()) if (v > 0) total += Math.min(v, 64);
+        for (const v of store.values()) if (v > 0) total += v; // Vòng 17 (gapfill 2): kho là item->số lượng, không capping 64/loại — 1728 món = 27 stack = rương đầy (15).
         const capSlots = (fam === 'dispenser' || fam === 'dropper') ? 9 : 27;
         input = Math.min(15, Math.ceil((total / (capSlots * 64)) * 15));
         if (total > 0 && input === 0) input = 1;
@@ -20519,7 +20526,7 @@ function updateCopperOxidation() {
 // ============================================================
 const armorStandState = new Map(); // posKey -> {helmet, chestplate, leggings, boots}
 const itemFrameState = new Map(); // posKey -> {item, rotation}
-const flowerPotState = new Map(); // posKey -> plantId
+const flowerPotState = new Map(); // posKey -> {plant} (id block hoa/cây đã cắm)
 const bookshelfState = new Map(); // posKey -> {slots: Array(6), lastSlot}
 const bundleStore = new Map(); // túi đựng chung của người chơi (xem ghi chú ở openBundlePanel)
 const suspiciousState = new Map(); // posKey -> {progress, loot}
@@ -20758,7 +20765,7 @@ function useItemFrame(target) {
     const st = itemFrameState.get(key) || { item: null, rotation: 0 };
     itemFrameState.set(key, st);
     if (!st.item) {
-        const held = selectedTool;
+        const held = selectedTool ?? selectedBlockType; // Vòng 17 (gapfill 2): block cầm ở tay nằm ở selectedBlockType, không phải selectedTool
         if (!held) { showNotice('🖼️ Khung đang trống — cầm một món đồ rồi chuột phải để gắn vào.'); return; }
         if (!consumeOneFromPlayer(held)) return;
         st.item = held; st.rotation = 0;
@@ -20774,18 +20781,18 @@ function useFlowerPot(target) {
     const key = getPosKey(target.x, target.y, target.z);
     const cur = flowerPotState.get(key);
     if (!cur) {
-        const held = selectedTool;
+        const held = selectedTool ?? selectedBlockType; // Vòng 17 (gapfill 2): hoa là block, cầm ở tay nằm ở selectedBlockType
         const heldType = typeof held === 'number' ? held : null;
         const fam = heldType ? blockFam(heldType) : null;
         const ok = heldType && (fam === 'plant' || fam === 'flower' || fam === 'sapling' || heldType === BLOCK_TYPES.TORCHFLOWER || heldType === BLOCK_TYPES.PITCHER_PLANT || heldType === BLOCK_TYPES.AZALEA || heldType === BLOCK_TYPES.FLOWERING_AZALEA);
         if (!ok) { showNotice('🪴 Chậu hoa: cầm hoa / cây non / đỗ quyên rồi chuột phải để cắm vào.'); return; }
         if (!consumeOneFromPlayer(heldType)) return;
-        flowerPotState.set(key, heldType);
+        flowerPotState.set(key, { plant: heldType });
         showNotice(`🪴 Đã cắm ${getItemDef(heldType).name} vào chậu!`);
     } else {
         flowerPotState.delete(key);
-        giveOneToPlayer(cur);
-        showNotice(`🪴 Đã lấy ${getItemDef(cur).name} ra khỏi chậu.`);
+        giveOneToPlayer(cur.plant);
+        showNotice(`🪴 Đã lấy ${getItemDef(cur.plant).name} ra khỏi chậu.`);
     }
     playSound('place');
 }
@@ -20808,7 +20815,7 @@ function useBrushOnSuspicious(target) {
     playSound('dig');
     if (st.progress < 4) { showNotice(`🏺 Đang chải... ${st.progress}/4`); return true; }
     removeBlockAt(target.x, target.y, target.z, false, false);
-    addBlock(target.x, target.y, target.z, type === BLOCK_TYPES.SUSPICIOUS_SAND ? BLOCK_TYPES.SAND : BLOCK_TYPES.GRAVEL, false, false, true);
+    setBlockInternal(target.x, target.y, target.z, type === BLOCK_TYPES.SUSPICIOUS_SAND ? BLOCK_TYPES.SAND : BLOCK_TYPES.GRAVEL); // Vòng 17 (gapfill 2): biến đổi trạng thái, không đặt từ kho (addBlock ở Sinh tồn đòi cát trong kho)
     suspiciousState.delete(key);
     if (st.loot === 'sniffer_egg_block') {
         addBlock(target.x, target.y + 1, target.z, BLOCK_TYPES.SNIFFER_EGG, true, false);
@@ -20930,19 +20937,20 @@ function updateR17FinalMisc() {
         // --- Rùa mang thai: đứng trên cát (bãi biển) thì đẻ trứng. ---
         if (a.type === 'turtle' && a.pregnant && !a.isBaby) {
             const p = a.group.position;
-            const g = (typeof getGroundBelow === 'function') ? getGroundBelow(Math.round(p.x), Math.round(p.z), 90) : null;
-            if (g) {
-                const groundBlock = worldBlocks.get(getPosKey(Math.round(p.x), g.y, Math.round(p.z)));
-                const aboveBlock = worldBlocks.get(getPosKey(Math.round(p.x), g.y + 1, Math.round(p.z)));
-                if (groundBlock === BLOCK_TYPES.SAND && !aboveBlock) {
-                    const ex = Math.round(p.x), ez = Math.round(p.z), ey = g.y + 1;
-                    setBlockInternal(ex, ey, ez, BLOCK_TYPES.TURTLE_EGG);
-                    turtleEggState.set(getPosKey(ex, ey, ez), { hatchIn: 60 }); // rút gọn: 60s thay vì vài phút vanilla
-                    a.pregnant = false;
-                    showNotice('🐢 Rùa đã đẻ trứng trên bãi cát! Trứng sẽ nở thành rùa con sau ~60 giây — đừng phá nó nhé.');
-                    spawnParticles(ex + 0.5, ey + 0.5, ez + 0.5, 10, '#fff9c4', 1.5, 0.6);
-                    playSound('pickup');
-                }
+            // Khối ngay dưới chân rùa (không dùng getGroundBelow: nó trả y
+            // dạng số thực y+0.5 nên tra worldBlocks không bao giờ khớp).
+            const bx = Math.round(p.x), bz = Math.round(p.z);
+            const groundY = Math.floor(p.y) - 1;
+            const groundBlock = worldBlocks.get(getPosKey(bx, groundY, bz));
+            const aboveBlock = worldBlocks.get(getPosKey(bx, groundY + 1, bz));
+            if (groundBlock === BLOCK_TYPES.SAND && !aboveBlock) {
+                const ex = bx, ez = bz, ey = groundY + 1;
+                setBlockInternal(ex, ey, ez, BLOCK_TYPES.TURTLE_EGG);
+                turtleEggState.set(getPosKey(ex, ey, ez), { hatchIn: 60 }); // rút gọn: 60s thay vì vài phút vanilla
+                a.pregnant = false;
+                showNotice('🐢 Rùa đã đẻ trứng trên bãi cát! Trứng sẽ nở thành rùa con sau ~60 giây — đừng phá nó nhé.');
+                spawnParticles(ex + 0.5, ey + 0.5, ez + 0.5, 10, '#fff9c4', 1.5, 0.6);
+                playSound('pickup');
             }
         }
         // --- Ong thụ phấn: bay qua hoa thì mang phấn; qua cây trồng thì cây lớn nhanh hơn. ---
@@ -21044,8 +21052,12 @@ function updateGapfill2(delta) {
         const ram = goatRamState.get(a.id);
         if (ram && ram.until) {
             if (performance.now() < ram.until) {
-                ap.x += ram.dirX * 3.5 * 1; ap.z += ram.dirZ * 3.5 * 1;
-                if (checkVoxelCollision(new THREE.Vector3(ap.x, ap.y + 1, ap.z))) {
+                let _hit = false;
+                for (let _s = 0; _s < 7 && !_hit; _s++) {
+                    ap.x += ram.dirX * 0.5; ap.z += ram.dirZ * 0.5;
+                    if (checkVoxelCollision(new THREE.Vector3(ap.x, ap.y + 1, ap.z))) _hit = true;
+                }
+                if (_hit) {
                     spawnDrop('goat_horn', ap.x, ap.y + 1, ap.z, 1);
                     showNotice('🐐 Dê húc vào block và rơi Sừng dê!');
                     playSound('goat');
