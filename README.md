@@ -14,13 +14,24 @@ Mở trình duyệt vào `http://localhost:3000`. Chơi mạng LAN: máy khác c
 
 Yêu cầu: Node.js (đã kèm sẵn thư viện `ws`, không cần `npm install`).
 
+### Chạy trên Windows
+
+1. Tải Node.js bản LTS ở [nodejs.org](https://nodejs.org/) (file `.msi`), cài như phần mềm bình thường, cứ bấm Next.
+2. Mở Command Prompt (gõ `cmd` ở Start), chạy `node -v` — nếu hiện số phiên bản là xong.
+3. Giải nén file zip của bản mới nhất (ví dụ `minecraft-v5.2.zip`).
+4. Vào thư mục `minecraft` vừa giải nén, gõ `cmd` vào thanh địa chỉ của File Explorer rồi Enter (mở Command Prompt đúng thư mục đó).
+5. Chạy `npm start`, rồi mở trình duyệt vào `http://localhost:3000`.
+6. Muốn tắt server thì bấm `Ctrl + C` trong cửa sổ cmd đó.
+
+Lưu ý: nếu máy báo cổng 3000 bận thì chạy `set PORT=3001 && npm start` rồi mở `http://localhost:3001`. Bạn bè cùng WiFi muốn chơi chung thì mở `http://<IP-máy-bạn>:3000` — lấy IP bằng lệnh `ipconfig` trong cmd, tìm dòng IPv4 Address.
+
 ## Cách chơi
 
 - **Chế độ:** Sinh tồn và Sáng tạo (đổi bằng phím `G` khi là admin, hoặc lệnh `/gamemode`)
 - **Thế giới:** Overworld, Nether (cổng Obsidian + bật lửa), The End (cổng End + 12 Mắt Ender, Rồng Ender); 56 biome Overworld + 5 Nether + 4 End; làng, đền, ngục, thành trì, pháo đài, Bastion, End City / End Ship
 - **1.519 ID block**, quặng, cây, nước, dung nham, redstone, piston, lò nung, rương, bàn chế tạo, bàn phù phép, bàn pha thuốc...
 - **Kho Sáng tạo kiểu Java:** 11 tab + tìm kiếm (tiếng Việt + tiếng Anh), 2.099 món; hình nhân vật mặc giáp trong kho đồ
-- **Công thức:** ~1.861 công thức (chế tạo 3×3 khớp đúng hình dạng, lò 4 loại, máy cắt đá 351/351 vanilla, bàn rèn, pha thuốc 198)
+- **Công thức:** 2.034 công thức (chế tạo 3×3 khớp đúng hình dạng, lò 4 loại, máy cắt đá 370 cặp, bàn rèn, pha thuốc 198)
 - **Thành tựu:** 127 thành tựu đúng tên và điều kiện như Minecraft thật (5 nhánh); thanh XP, tọa độ, đếm ngày chơi
 - **Dân làng:** 11 nghề + ngư dân / chăn cừu / nitwit, bảng trao đổi riêng từng nghề, lên cấp, giảm giá Hero / chữa zombie / tăng theo nhu cầu
 - **Lệnh `/` đầy đủ kiểu vanilla:** xem `/help` trong game; khối đặc biệt chỉ lấy bằng lệnh (xem dưới)
