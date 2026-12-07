@@ -17121,15 +17121,21 @@ let lavaHurtTimer = 0;
 
 function checkVoxelCollision(pos) {
     // Hộp va chạm THẬT của người chơi (bán kính 0.35, cao 1.7, mắt ở pos.y):
-    // ô nào giao với hộp mới tính. Bản cũ cộng thêm 0.5 mọi hướng nên người
-    // chơi rộng 1.7 block (không lọt khe 1 block, đứng cách tường 0.5 ô) và
-    // chìm 0.5 block xuống đất, onGround nhấp nháy ở đúng biên.
-    const minX = Math.floor(pos.x - player.radius);
-    const maxX = Math.ceil(pos.x + player.radius) - 1;
-    const minY = Math.floor(pos.y - player.height);
-    const maxY = Math.ceil(pos.y) - 1;
-    const minZ = Math.floor(pos.z - player.radius);
-    const maxZ = Math.ceil(pos.z + player.radius) - 1;
+    // ô nào giao với hộp mới tính.
+    // Vòng 20: thế giới dùng tọa độ round (block b chiếm [b-0.5, b+0.5);
+    // getPosKey/blockAt/addBlock đều Math.round, và ô đặt block cũng
+    // kiểm tra chồng lấn bằng ±0.5) nên ô giao với hộp phải tính bằng
+    // Math.round. Bản cũ dùng floor() ở đầu min và ceil()-1 ở đầu max:
+    // đầu min tính THỪA 1 ô kề (va chạm giả với tường/thang kề bên ->
+    // auto-unstuck mỗi tick đẩy người chơi lên nóc; leo thang bị hất lên
+    // thay vì leo; đứng cạnh tường thì lơ lửng cao hơn mặt đất), đầu max
+    // tính THIẾU ô đầu (đầu lọt vào block mà không phát hiện).
+    const minX = Math.round(pos.x - player.radius);
+    const maxX = Math.round(pos.x + player.radius);
+    const minY = Math.round(pos.y - player.height);
+    const maxY = Math.round(pos.y);
+    const minZ = Math.round(pos.z - player.radius);
+    const maxZ = Math.round(pos.z + player.radius);
 
     for (let x = minX; x <= maxX; x++) {
         for (let y = minY; y <= maxY; y++) {
@@ -21352,6 +21358,13 @@ function giveOneToPlayer(id) {
     if (SPECIAL_ITEMS[id]) {
         const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
         if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = id; updateHotbarUI(); return true; }
+        // Vòng 20: hotbar đầy thì vào kho 27 ô rồi mới rơi ra đất (giống
+        // /give ở Vòng 19 và craft3x3ReturnItem — bản cũ rơi thẳng ra đất
+        // dù kho còn chỗ, vd tháo giáp khỏi giá đỡ khi hotbar đầy).
+        if (typeof invSlots !== 'undefined') {
+            const fi = invSlots.findIndex(s => !s);
+            if (fi >= 0) { invSlots[fi] = { id, count: 1 }; return true; }
+        }
         spawnDrop(id, player.position.x, player.position.y - 1.2, player.position.z, 1);
         return true;
     }
