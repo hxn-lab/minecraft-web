@@ -1,0 +1,15 @@
+{
+  "name": "minecraft",
+  "version": "1.0.0",
+  "description": "Web Minecraft 3D multiplayer PvP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check game.js && node --check server.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

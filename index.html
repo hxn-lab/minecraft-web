@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="icon" href="data:,">
+    <title>Web Minecraft 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            height: 100vh;
+            height: 100dvh; /* điện thoại: lấp đầy màn hình kể cả khi thanh công cụ trình duyệt hiện */
+            overflow: hidden;
+            background-color: #1a1a1a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-touch-callout: none;
+            overscroll-behavior: none;
+            touch-action: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        canvas {
+            display: block;
+            touch-action: none;
+        }
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        #crosshair::before, #crosshair::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+        }
+        #crosshair::before {
+            top: 7px;
+            left: 0;
+            width: 16px;
+            height: 2px;
+        }
+        #crosshair::after {
+            top: 0;
+            left: 7px;
+            width: 2px;
+            height: 16px;
+        }
+        #blocker {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            z-index: 20;
+            cursor: pointer;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+        }
+        #instructions {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 30px 40px;
+            border-radius: 12px;
+            border: 2px solid #555;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        #instructions h1 {
+            font-size: 38px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #000;
+        }
+        #instructions p {
+            font-size: 16px;
+            color: #ccc;
+            margin: 8px 0;
+        }
+        .key-badge {
+            display: inline-block;
+            background: #333;
+            border: 1px solid #777;
+            border-radius: 4px;
+            padding: 2px 8px;
+            color: #ffeb3b;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        #hotbar {
+            position: absolute;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            z-index: 10;
+            gap: 5px;
+            max-width: calc(100vw - 16px);
+            overflow: hidden;
+        }
+        #hotbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hotbar-slot {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #a0a0a0;
+            border-radius: 2px;
+            background-color: rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .hotbar-slot.drag-over {
+            border-color: #ffd54f !important;
+            box-shadow: 0 0 0 2px #ffd54f, 0 0 12px rgba(255, 213, 79, 0.8);
+        }
+        .inv-item.dragging { opacity: 0.45; }
+        #drag-ghost {
+            position: fixed;
+            z-index: 200;
+            width: 44px;
+            height: 44px;
+            pointer-events: none;
+            display: none;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            background-size: cover;
+            background-position: center;
+            image-rendering: pixelated;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            text-shadow: 0 1px 2px #000;
+        }
+        body.inv-open #hotbar { z-index: 60; }
+        .hotbar-slot.active {
+            border-color: #ffffff;
+            box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(255, 255, 255, 0.6);
+            background-color: rgba(70, 70, 70, 0.9);
+        }
+        .slot-key {
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            font-size: 11px;
+            color: #aaa;
+            font-family: monospace;
+        }
+        .slot-preview {
+            width: 26px;
+            height: 26px;
+            border-radius: 3px;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px #000;
+        }
+        .slot-preview, .inv-preview, .recipe-result {
+            background-size: cover;
+            background-position: center;
+            image-rendering: pixelated;
+        }
+        .slot-name {
+            font-size: 9px;
+            color: #ddd;
+            margin-top: 2px;
+        }
+        #title-screen { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; overflow-y: auto;
+            background: linear-gradient(180deg, #6d4c41 0%, #5d4037 30%, #3e2723 55%, #2e7d32 55%, #33691e 100%); font-family: monospace; }
+        #title-panel { text-align: center; background: rgba(0,0,0,0.55); padding: 28px 36px; border-radius: 12px; border: 3px solid #222; max-width: 520px; width: 92%; color: #fff; margin: auto; }
+        #game-title { font-size: 52px; letter-spacing: 4px; margin: 0; color: #e8e8e8; text-shadow: 4px 4px 0 #3e2723, 8px 8px 0 rgba(0,0,0,0.5); }
+        #title-sub { color: #ffd54f; margin: 6px 0 18px; }
+        #username-input { font-size: 18px; padding: 8px 12px; border-radius: 6px; border: 2px solid #888; width: 240px; text-align: center; font-family: monospace; }
+        #username-hint { font-size: 12px; color: #ccc; max-width: 420px; margin: 8px auto; }
+        #skin-picker { margin: 10px 0; display: flex; gap: 8px; justify-content: center; align-items: center; }
+        .skin-option { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+        .skin-option.selected { border-color: #fff; transform: scale(1.15); }
+        .title-btn { display: block; width: 300px; margin: 10px auto; padding: 12px; font-size: 18px; font-family: monospace; cursor: pointer;
+            background: linear-gradient(#7cb342, #558b2f); color: #fff; border: 2px solid #1b5e20; border-radius: 6px; }
+        .title-btn.small { font-size: 14px; padding: 8px; background: linear-gradient(#78909c, #455a64); border-color: #263238; }
+        #title-note { font-size: 12px; color: #ccc; }
+        #boss-bar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 420px; max-width: 80vw; z-index: 25; text-align: center; color: #fff; font-family: monospace; }
+        #boss-track { background: #222; border: 2px solid #555; height: 12px; border-radius: 6px; overflow: hidden; }
+        #boss-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #7b1fa2, #e53935); }
+        #dimension-badge { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); z-index: 25; background: rgba(0,0,0,0.6); color: #ffd54f; padding: 4px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; pointer-events: none; }
+        #pause-menu { position: absolute; inset: 0; z-index: 55; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); font-family: monospace; }
+        #pause-panel { text-align: center; background: #c6c6c6; border: 2px solid #000; padding: 28px 36px; border-radius: 4px; color: #3f3f3f; }
+        #pause-panel h2 { color: #3f3f3f; text-shadow: 1px 1px 0 #fff; }
+        /* Chế độ dịu: tắt hiệu ứng nhấp nháy liên tục (màn hình chết), chớp sáng mờ dần chậm hơn. */
+        body.calm-mode #death-screen { animation: none; }
+        body.calm-mode #damage-flash, body.calm-mode #explosion-flash, body.calm-mode #lightning-flash { transition: opacity 0.4s ease; }
+        #stats {
+            position: absolute;
+            top: 42px;
+            left: 8px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: monospace;
+            z-index: 30;
+            pointer-events: none;
+            line-height: 1.35;
+            max-width: 300px;
+        }
+        #stats.collapsed > *:nth-child(n+3) { display: none !important; }
+        /* Tọa độ kiểu Bedrock, chỉ hiện trên điện thoại (xem #mobile-pos). */
+        #mobile-pos {
+            display: none;
+            position: absolute;
+            z-index: 30;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: monospace;
+            line-height: 1.35;
+            max-width: 240px;
+            white-space: nowrap;
+        }
+        /* Màn hình debug F3 (desktop): toggleDebugOverlay() bật/tắt. */
+        #debug-overlay {
+            display: none;
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 40;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: monospace;
+            pointer-events: none;
+            white-space: pre;
+            line-height: 1.4;
+            max-width: calc(100vw - 16px);
+        }
+        /* Màn hình "Đang tạo thế giới..." khi vào game (chunk tải dần theo
+           đợt, không chặn nút bấm): chỉ là chỉ báo, không chặn chạm. */
+        #loading-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.45);
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            font-family: monospace;
+        }
+        #loading-overlay.show { display: flex; }
+        #loading-box { text-align: center; color: #fff; width: min(320px, 80vw); }
+        #loading-text { font-size: 15px; margin-bottom: 10px; text-shadow: 1px 1px 0 #000; }
+        #loading-track { height: 12px; background: #333; border: 1px solid #777; border-radius: 6px; overflow: hidden; }
+        #loading-fill { height: 100%; width: 0%; background: #4CAF50; transition: width 0.15s; }
+        #btn-stats-toggle {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 31;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border: 1px solid #777;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-family: monospace;
+            cursor: pointer;
+        }
+        #btn-craft-hud {
+            position: absolute;
+            top: 150px;
+            right: 15px;
+            z-index: 30;
+            background: rgba(20, 20, 20, 0.6);
+            color: #fff;
+            border: 1px solid #777;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        body.touch-device #btn-craft-hud { display: none; }
+        #btn-admin {
+            position: absolute;
+            top: 108px;
+            right: 15px;
+            z-index: 30;
+            display: none;
+            background: linear-gradient(135deg, #f1c40f, #e67e22);
+            color: #000;
+            border: 1px solid #f39c12;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #rotate-warning {
+            display: none;
+            position: absolute;
+            top: calc(52px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 26;
+            background: rgba(0, 0, 0, 0.65);
+            color: #ffd54f;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: monospace;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        @media (pointer: coarse) and (orientation: portrait) {
+            #rotate-warning { display: block; }
+        }
+        #chat-box {
+            position: absolute;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            display: none;
+            width: min(92vw, 520px);
+            gap: 6px;
+        }
+        #chat-input {
+            flex: 1;
+            font-size: 15px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 2px solid #888;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            font-family: monospace;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        #admin-panel {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 56;
+        }
+        #admin-panel.open { display: flex; }
+        #admin-panel-box {
+            background: #2b2b2b;
+            border: 2px solid #f1c40f;
+            border-radius: 12px;
+            padding: 18px;
+            width: min(94vw, 560px);
+            max-height: 86vh;
+            overflow: auto;
+            touch-action: pan-y;
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+        #admin-panel-box h2 { font-size: 20px; color: #f1c40f; text-align: center; margin-bottom: 12px; }
+        #admin-panel-box h3 { font-size: 14px; color: #ffd54f; margin: 12px 0 6px; }
+        .admin-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .admin-row select, .admin-row input {
+            flex: 1 1 auto;
+            min-width: 0;
+            font-size: 14px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #777;
+            background: #333;
+            color: #fff;
+            min-height: 40px;
+        }
+        .admin-btn {
+            background: #4CAF50;
+            color: #fff;
+            border: 1px solid #2e7d32;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            min-height: 40px;
+        }
+        .admin-btn.warn { background: #e67e22; border-color: #a04000; }
+        .admin-btn.danger { background: #c0392b; border-color: #7b241c; }
+        .admin-btn.gray { background: #555; border-color: #777; }
+        #inv-search {
+            width: 100%;
+            font-size: 15px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border-radius: 0;
+            border: 2px solid #373737;
+            background: #fff;
+            color: #000;
+            font-family: monospace;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        #players-hud {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            font-family: monospace;
+            z-index: 10;
+            pointer-events: none;
+            min-width: 170px;
+        }
+        .player-item {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            gap: 8px;
+        }
+        .player-badge {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        #chat-notif {
+            position: absolute;
+            bottom: 165px;
+            left: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            pointer-events: none;
+        }
+        .chat-msg {
+            background: rgba(0, 0, 0, 0.65);
+            color: #eee;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: monospace;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #hearts-container {
+            position: absolute;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(calc(-100% - 10px));
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .heart {
+            font-size: 20px;
+            color: #e74c3c;
+            text-shadow: 0 0 3px #000;
+            transition: transform 0.15s ease;
+        }
+        .heart.empty {
+            color: #555;
+            filter: grayscale(1);
+        }
+        #hunger-container {
+            position: absolute;
+            bottom: 88px;
+            left: calc(50% + 10px);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .hunger-icon {
+            font-size: 20px;
+            text-shadow: 0 0 3px #000;
+        }
+        .hunger-icon.empty {
+            filter: grayscale(1);
+            opacity: 0.4;
+        }
+        #air-container {
+            position: absolute;
+            bottom: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            font-size: 13px;
+            text-shadow: 0 1px 2px #000;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .air-bubble { margin: 0 1px; }
+        .air-bubble.empty { opacity: 0.25; }
+        #food-val {
+            position: absolute;
+            bottom: 136px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd54f;
+            font-size: 12px;
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2px 8px;
+            border-radius: 4px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        #lightning-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            z-index: 13;
+        }
+        #break-progress {
+            position: absolute;
+            top: calc(50% + 22px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 7px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 10;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #break-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #fff;
+        }
+        #water-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 12;
+        }
+        #gamemode-badge {
+            margin-top: 6px;
+            display: inline-block;
+            background: rgba(76, 175, 80, 0.85);
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .slot-count {
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 1px 2px #000;
+            font-family: monospace;
+        }
+        #damage-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,0,0,0) 40%, rgba(255,0,0,0.65) 100%);
+            opacity: 0;
+            transition: opacity 0.1s ease;
+            z-index: 15;
+        }
+        #death-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(180, 0, 0, 0.65);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-family: sans-serif;
+            z-index: 25;
+            text-shadow: 2px 2px 4px #000;
+        }
+        #death-screen h2 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        #btn-reset-map {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+            border: 1px solid #ff7675;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            justify-content: center;
+        }
+        #btn-reset-map:hover {
+            background: linear-gradient(135deg, #ff7675, #d63031);
+            transform: translateY(-1px);
+        }
+        #btn-reset-map:active {
+            transform: translateY(1px);
+        }
+        #fly-badge {
+            display: none;
+            margin-top: 6px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            from { opacity: 0.8; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1.02); }
+        }
+        #explosion-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255, 230, 120, 0.95), rgba(255, 90, 0, 0.65) 45%, rgba(0, 0, 0, 0) 78%);
+            opacity: 0;
+            transition: opacity 0.14s ease;
+            z-index: 14;
+        }
+        #inventory {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 50;
+        }
+        #inventory.open {
+            display: flex;
+        }
+        #inventory-panel {
+            background: #c6c6c6;
+            border: 2px solid #000;
+            border-radius: 4px;
+            padding: 18px;
+            width: min(94vw, 820px);
+            max-height: 85vh;
+            overflow: auto;
+            touch-action: pan-y;
+            color: #3f3f3f;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+        #inventory-panel h2 {
+            font-size: 22px;
+            color: #3f3f3f;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 #fff;
+        }
+        #armor-slots { display: flex; gap: 8px; margin: 8px 0; }
+        .armor-slot { flex: 1; min-height: 64px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; color: #fff; font-family: sans-serif; padding: 6px 2px; }
+        .armor-slot.has-item { border-color: #4CAF50; background: rgba(76,175,80,0.18); }
+        .armor-slot .armor-icon { font-size: 22px; }
+        .armor-slot .armor-name { font-size: 11px; text-align: center; }
+        .armor-slot .durability-bar { width: 80%; height: 4px; background: rgba(0,0,0,0.5); border-radius: 2px; overflow: hidden; }
+        .armor-slot .durability-fill { height: 100%; width: 0%; background: #4CAF50; }
+        #btn-open-crafting { margin: 4px 0 8px; padding: 10px 16px; font-size: 15px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.35); background: rgba(76,175,80,0.25); color: #fff; cursor: pointer; font-family: sans-serif; }
+        /* --- Kho đồ kiểu vanilla (Vòng 16): 27 ô lưu trữ 9x3 + 9 ô hotbar, ô giáp, tay phụ, chế tạo 2x2 --- */
+        #inv-top { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin: 6px 0 10px; flex-wrap: wrap; }
+        #inv-armor-col { display: flex; flex-direction: column; gap: 8px; }
+        #inv-armor-col #armor-slots { display: grid; grid-template-columns: repeat(4, 52px); gap: 6px; margin: 0; }
+        #inv-armor-col .armor-slot { min-height: 52px; }
+        #inv-offhand { width: 52px; height: 52px; }
+        #inv-craft2x2 { display: flex; align-items: center; gap: 10px; }
+        #craft2-grid { display: grid; grid-template-columns: repeat(2, 52px); grid-template-rows: repeat(2, 52px); gap: 4px; }
+        #craft2-arrow { font-size: 22px; color: #3f3f3f; font-weight: bold; }
+        #inv-craft-result { width: 52px; height: 52px; }
+        #inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 4px;
+            margin-top: 8px;
+        }
+        #inv-hotbar-row {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 4px;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 2px solid rgba(0,0,0,0.25);
+        }
+        .inv-slot {
+            position: relative;
+            aspect-ratio: 1;
+            min-height: 44px;
+            border: 2px solid;
+            border-color: #373737 #fff #fff #373737;
+            background: #8b8b8b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .inv-slot:hover { outline: 2px solid #fff; background: #9d9d9d; }
+        #inventory-grid .inv-slot.active { outline: 2px solid #fff; outline-offset: -2px; }
+        #inv-pager { display: none; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 2px; color: #ddd; }
+        #inv-pager button { background: #5b5b5b; color: #fff; border: 2px outset #a9a9a9; padding: 4px 10px; cursor: pointer; border-radius: 3px; }
+        #inv-pager button:hover { background: #6d6d6d; }
+        .inv-slot.drag-over { outline: 2px solid #4CAF50; background: #a5cfa5; }
+        .inv-slot.filtered-out { opacity: 0.15; pointer-events: none; }
+        .inv-slot .inv-preview {
+            width: 70%;
+            height: 70%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px #000;
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+        .inv-slot .inv-count {
+            position: absolute;
+            right: 2px;
+            bottom: 1px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 0 #000;
+            pointer-events: none;
+        }
+        .inv-slot .inv-slot-name {
+            position: absolute;
+            bottom: 1px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 9px;
+            color: #fff;
+            text-shadow: 0 1px 2px #000;
+            pointer-events: none;
+        }
+        #inv-hotbar-row .inv-slot.active { outline: 3px solid #fff; background: #a8d8a8; }
+        #inv-cursor {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            z-index: 200;
+            pointer-events: none;
+            border: 2px solid #fff;
+            background: #8b8b8b;
+            align-items: center;
+            justify-content: center;
+        }
+        #inv-cursor .inv-preview { width: 70%; height: 70%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: bold; text-shadow: 0 1px 2px #000; border: 1px solid rgba(0,0,0,0.35); }
+        #inv-cursor .inv-count { position: absolute; right: 2px; bottom: 1px; font-size: 12px; font-weight: bold; color: #fff; text-shadow: 1px 1px 0 #000; }
+        @media (max-width: 560px) {
+            #inventory-panel { padding: 10px; }
+            #inv-armor-col #armor-slots { grid-template-columns: repeat(4, 40px); }
+            #inv-armor-col .armor-slot { min-height: 40px; }
+            #inv-offhand, #inv-craft-result { width: 40px; height: 40px; }
+            #craft2-grid { grid-template-columns: repeat(2, 40px); grid-template-rows: repeat(2, 40px); }
+            .inv-slot { min-height: 34px; }
+            #inv-cursor { width: 36px; height: 36px; }
+        }
+        .inv-item {
+            min-width: 0;
+            min-height: 70px;
+            border: 2px solid;
+            border-color: #373737 #fff #fff #373737;
+            border-radius: 0;
+            background: #8b8b8b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 3px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #222;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+        .inv-item:hover, .inv-item.active {
+            border-color: #fff #373737 #373737 #fff;
+            background: #9d9d9d;
+            outline: 2px solid #fff;
+        }
+        .inv-preview {
+            width: 36px;
+            height: 36px;
+            border-radius: 0;
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px #000;
+        }
+        #inventory-close {
+            display: block;
+            margin: 16px auto 0;
+            background: #7d7d7d;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 0;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        #inventory-close:hover {
+            background: #555;
+        }
+        #crafting {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 55;
+        }
+        #crafting.open {
+            display: flex;
+        }
+        #crafting-panel {
+            background: #c6c6c6;
+            border: 2px solid #000;
+            border-radius: 4px;
+            padding: 18px;
+            width: min(94vw, 560px);
+            max-height: 86vh;
+            overflow: auto;
+            touch-action: pan-y;
+            color: #3f3f3f;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+        #crafting-panel h2 {
+            font-size: 22px;
+            color: #3f3f3f;
+            margin-bottom: 6px;
+            text-align: center;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 #fff;
+        }
+        #crafting-hint {
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        #crafting-search {
+            width: 100%;
+            font-size: 14px;
+            padding: 9px 10px;
+            margin-bottom: 12px;
+            border-radius: 0;
+            border: 2px solid #373737;
+            background: #fff;
+            color: #000;
+            font-family: monospace;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .recipe-cat-header {
+            font-size: 14px;
+            font-weight: bold;
+            color: #3f3f3f;
+            border-bottom: 2px solid #8b8b8b;
+            padding: 4px 2px;
+            margin-top: 6px;
+            text-shadow: 1px 1px 0 #fff;
+        }
+        #crafting-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .recipe-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid;
+            border-color: #555 #fff #fff #555;
+            border-radius: 4px;
+            background: #b8b8b8;
+            padding: 8px 10px;
+        }
+        .recipe-card.locked {
+            border-color: #8a6a3a;
+        }
+        .recipe-result {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 auto;
+            border-radius: 0;
+            border: 2px solid #373737;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px #000;
+        }
+        .recipe-info {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .recipe-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #222;
+        }
+        .recipe-ingredients {
+            font-size: 11px;
+            color: #444;
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+        .ingredient-missing {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+        .recipe-craft {
+            flex: 0 0 auto;
+            background: linear-gradient(#7cbf4d, #5a9e2f);
+            color: #fff;
+            border: 2px solid #2e5b1e;
+            border-radius: 0;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        .recipe-craft:hover:not(:disabled) {
+            background: #66bb6a;
+        }
+        .recipe-craft:disabled {
+            background: #444;
+            border-color: #666;
+            color: #888;
+            cursor: not-allowed;
+        }
+        #crafting-close {
+            display: block;
+            margin: 16px auto 0;
+            background: #7d7d7d;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 0;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        #crafting-close:hover {
+            background: #555;
+        }
+        #mobile-controls {
+            display: none;
+        }
+        body.touch-device #mobile-controls {
+            display: block;
+        }
+        /* Hàng nút trên cùng giữa màn hình (kiểu Bedrock): người chơi, chat, menu. */
+        #topbar-touch {
+            display: none;
+        }
+        body.touch-device #topbar-touch {
+            display: flex;
+            position: fixed;
+            top: calc(8px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            gap: 6px;
+            z-index: 12;
+        }
+        #topbar-touch .top-btn {
+            position: static;
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+        #dpad {
+            position: fixed;
+            left: calc(12px + env(safe-area-inset-left, 0px));
+            bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+            width: 150px;
+            height: 150px;
+            z-index: 12;
+        }
+        .touch-btn {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 20px;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            user-select: none;
+        }
+        .touch-btn:active {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: #fff;
+        }
+        #btn-forward { left: 51px; top: 0; }
+        #btn-left { left: 0; top: 51px; }
+        #btn-right { right: 0; top: 51px; }
+        #btn-back { left: 51px; bottom: 0; }
+        #touch-actions {
+            position: fixed;
+            right: calc(12px + env(safe-area-inset-right, 0px));
+            bottom: calc(164px + env(safe-area-inset-bottom, 0px));
+            display: grid;
+            grid-template-columns: repeat(2, 46px);
+            gap: 6px;
+            z-index: 12;
+        }
+        #touch-actions .touch-btn {
+            position: static;
+        }
+        /* Nút nhảy tròn to, đứng riêng góc phải dưới (kiểu Bedrock). */
+        #btn-jump {
+            position: fixed;
+            right: calc(14px + env(safe-area-inset-right, 0px));
+            bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            font-size: 13px;
+            z-index: 12;
+        }
+        #btn-mine, #btn-place, #btn-inventory, #btn-sneak {
+            width: 46px;
+            height: 46px;
+            font-size: 12px;
+        }
+        #btn-throw, #btn-craft, #btn-offhand, #btn-gamemode {
+            width: 46px;
+            height: 46px;
+            font-size: 18px;
+        }
+        /* Đang giữ nút ném ≥500ms: viền vàng báo "nhả ra sẽ ném cả stack". */
+        #btn-throw.throw-holding { outline: 2px solid #ffeb3b; outline-offset: 1px; }
+        body.touch-device #hotbar {
+            bottom: 6px;
+            gap: 3px;
+            padding: 4px;
+            max-width: 100vw;
+            overflow-x: auto;
+            touch-action: pan-x;
+        }
+        body.touch-device .hotbar-slot {
+            width: 34px;
+            height: 42px;
+            border-width: 2px;
+            border-radius: 4px;
+            flex: 0 0 auto;
+        }
+        body.touch-device .slot-preview {
+            width: 18px;
+            height: 18px;
+            font-size: 7px;
+        }
+        body.touch-device .slot-name {
+            display: none;
+        }
+        body.touch-device .slot-key {
+            font-size: 8px;
+            top: 0;
+            left: 2px;
+        }
+        body.touch-device #stats {
+            top: 8px;
+            left: 8px;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+        /* Điện thoại: gọn góc trái chỉ còn FPS + Vị trí + XP (Vị trí phải
+           luôn thấy được như Bedrock); Số block / giờ / ping thì ẩn để
+           hàng nút trên cùng giữa màn hình không bị đè. */
+        body.touch-device .touch-hide {
+            display: none;
+        }
+        body.touch-device #crafting-panel {
+            padding: 12px;
+        }
+        body.touch-device .recipe-card {
+            gap: 7px;
+            padding: 6px;
+        }
+        body.touch-device .recipe-craft {
+            padding: 6px 8px;
+            font-size: 11px;
+        }
+        body.touch-device #players-hud {
+            top: 8px;
+            right: 8px;
+            padding: 6px 8px;
+            font-size: 10px;
+            min-width: 100px;
+        }
+        /* Menu tạm dừng trên điện thoại: vừa màn hình 390px. */
+        body.touch-device #pause-panel {
+            padding: 16px;
+            max-width: calc(100vw - 24px);
+            box-sizing: border-box;
+        }
+        body.touch-device #comfort-settings {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        body.touch-device #hearts-container {
+            bottom: 74px;
+            left: 50%;
+            transform: translateX(calc(-100% - 6px));
+            gap: 2px;
+        }
+        body.touch-device .heart { font-size: 14px; }
+        body.touch-device #hunger-container {
+            bottom: 74px;
+            left: calc(50% + 6px);
+            right: auto;
+            transform: none;
+            gap: 2px;
+        }
+        body.touch-device .hunger-icon { font-size: 13px; }
+        body.touch-device #food-val { bottom: 92px; font-size: 11px; }
+        body.touch-device #air-container { bottom: 116px; font-size: 11px; }
+        body.touch-device #btn-admin { top: auto; bottom: 260px; right: 12px; }
+        body.touch-device #btn-stats-toggle { top: calc(8px + env(safe-area-inset-top, 0px)); }
+        /* Điện thoại: tọa độ Bedrock luôn thấy ở góc trái, ngay dưới hàng nút
+           trên cùng (nút cao 38px + khe 8px); #stats dời xuống dưới nó. */
+        body.touch-device #mobile-pos {
+            display: block;
+            top: calc(54px + env(safe-area-inset-top, 0px));
+            left: 8px;
+            font-size: 11px;
+        }
+        /* Stats nằm dưới hàng nút trên cùng (nút cao 38px + khe 8px) để
+           không đè lên nút 👤 ngoài cùng bên trái của hàng nút. */
+        body.touch-device #stats { top: calc(88px + env(safe-area-inset-top, 0px)); max-width: 240px; }
+        /* Điện thoại: danh sách người chơi thu gọn chỉ còn dòng tiêu đề
+           (👤 bấm để mở rộng) — để hàng nút trên cùng không bị đè. */
+        body.touch-device #players-hud .player-item { display: none; }
+        body.touch-device #players-hud.show-all .player-item { display: flex; }
+        body.touch-device #inventory-panel, body.touch-device #crafting-panel, body.touch-device #admin-panel-box {
+            width: min(96vw, 820px);
+            max-height: 88vh;
+        }
+        body.touch-device #inventory-grid {
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 6px;
+        }
+        body.touch-device .inv-item { min-height: 56px; padding: 4px 2px; font-size: 9px; }
+        body.touch-device .inv-preview { width: 28px; height: 28px; }
+        body.touch-device .recipe-craft, body.touch-device .admin-btn, body.touch-device #inventory-close, body.touch-device #crafting-close {
+            min-height: 44px;
+        }
+        body.touch-device #chat-notif {
+            top: 112px;
+            bottom: auto;
+            left: 8px;
+            right: 8px;
+            align-items: center;
+        }
+        body.touch-device .chat-msg {
+            font-size: 11px;
+            max-width: 92vw;
+        }
+        @media (max-width: 700px) {
+            #instructions {
+                padding: 18px 20px;
+            }
+            #instructions h1 {
+                font-size: 24px;
+            }
+            #instructions p {
+                font-size: 13px;
+            }
+            #game-title { font-size: 34px; letter-spacing: 2px; }
+            #title-panel { padding: 16px 14px; width: 94%; max-height: 92vh; overflow-y: auto; }
+            .title-btn { width: 100%; max-width: 300px; padding: 14px; }
+            #username-input { width: 100%; max-width: 260px; font-size: 16px; padding: 12px; }
+            #boss-bar { top: calc(48px + env(safe-area-inset-top, 0px)); }
+        }
+    </style>
+    
+    <script src="three.min.js"></script>
+    <script>
+        if (!window.THREE) {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+        }
+    </script>
+</head>
+<body>
+    <div id="crosshair"></div>
+    <div id="break-progress"><div id="break-progress-fill"></div></div>
+    <div id="water-overlay"></div>
+    <div id="damage-flash"></div>
+    <div id="explosion-flash"></div>
+    <div id="inventory">
+        <div id="inventory-panel">
+            <h2>KHO ĐỒ</h2>
+            
+            <div id="inv-top">
+                <div id="inv-armor-col">
+                    <div id="armor-slots">
+                        <div class="armor-slot" data-slot="helmet" title="Mũ — bấm để lấy ra / mặc vào"><span class="armor-icon">🪖</span><span class="armor-name">Mũ</span><div class="durability-bar"><div class="durability-fill"></div></div></div>
+                        <div class="armor-slot" data-slot="chestplate" title="Áo giáp — bấm để lấy ra / mặc vào"><span class="armor-icon">🦺</span><span class="armor-name">Áo</span><div class="durability-bar"><div class="durability-fill"></div></div></div>
+                        <div class="armor-slot" data-slot="leggings" title="Quần — bấm để lấy ra / mặc vào"><span class="armor-icon">👖</span><span class="armor-name">Quần</span><div class="durability-bar"><div class="durability-fill"></div></div></div>
+                        <div class="armor-slot" data-slot="boots" title="Giày — bấm để lấy ra / mặc vào"><span class="armor-icon">🥾</span><span class="armor-name">Giày</span><div class="durability-bar"><div class="durability-fill"></div></div></div>
+                    </div>
+                    <div id="inv-offhand" class="inv-slot inv-equip-slot" title="Tay phụ — khiên, totem... (không mặc được giáp)"><span class="inv-preview">🛡</span><span class="inv-slot-name">Tay phụ</span></div>
+                </div>
+                <div id="inv-craft2x2">
+                    <div id="craft2-grid">
+                        <div class="inv-slot inv-craft-slot" data-craft="0"><span class="inv-preview"></span></div>
+                        <div class="inv-slot inv-craft-slot" data-craft="1"><span class="inv-preview"></span></div>
+                        <div class="inv-slot inv-craft-slot" data-craft="2"><span class="inv-preview"></span></div>
+                        <div class="inv-slot inv-craft-slot" data-craft="3"><span class="inv-preview"></span></div>
+                    </div>
+                    <div id="craft2-arrow">➜</div>
+                    <div id="inv-craft-result" class="inv-slot" title="Kết quả chế tạo — bấm để lấy (Shift+click lấy hết)"><span class="inv-preview"></span><span class="inv-count"></span></div>
+                </div>
+            </div>
+            <button id="btn-open-crafting">🛠 Mở chế tạo</button>
+            <input id="inv-search" type="text" placeholder="🔍 Tìm đồ... (bấm: nhấc/đặt · chuột phải: lấy nửa · Shift+click: chuyển nhanh sang hotbar)" autocomplete="off">
+            <div id="inventory-grid"></div>
+            <div id="inv-pager"><button id="inv-page-prev" type="button">◀ Trước</button><span id="inv-page-label">Trang 1/1</span><button id="inv-page-next" type="button">Sau ▶</button></div>
+            <div id="inv-hotbar-row"></div>
+            <button id="inventory-close">Đóng (E)</button>
+        </div>
+        <div id="inv-cursor" style="display:none"><span class="inv-preview"></span><span class="inv-count"></span></div>
+    </div>
+
+    <div id="crafting">
+        <div id="crafting-panel">
+            <h2 id="crafting-title">🛠 BÀN CHẾ TẠO</h2>
+            <p id="crafting-hint">Phá block để nhận nguyên liệu, rồi chế tạo vật phẩm mới.</p>
+            <input id="crafting-search" type="text" placeholder="🔍 Tìm công thức... (vd: bàn, kiếm, đuốc)" autocomplete="off">
+            <div id="crafting-grid"></div>
+            <button id="crafting-close">Đóng (Esc)</button>
+        </div>
+    </div>
+    <div id="mobile-controls">
+        <div id="topbar-touch">
+            <button class="touch-btn top-btn" id="btn-players" title="Danh sách người chơi (Tab)">👤</button>
+            <button class="touch-btn top-btn" id="btn-chat" title="Chat (T)">💬</button>
+            <button class="touch-btn top-btn" id="btn-menu" title="Menu / Tạm dừng (Esc)">☰</button>
+        </div>
+        <div id="dpad">
+            <button class="touch-btn" id="btn-forward" aria-label="Tiến">▲</button>
+            <button class="touch-btn" id="btn-left" aria-label="Trái">◀</button>
+            <button class="touch-btn" id="btn-right" aria-label="Phải">▶</button>
+            <button class="touch-btn" id="btn-back" aria-label="Lùi">▼</button>
+        </div>
+        <div id="touch-actions">
+            <button class="touch-btn" id="btn-mine">Mỏ</button>
+            <button class="touch-btn" id="btn-place">Đặt</button>
+            <button class="touch-btn" id="btn-inventory">Kho</button>
+            <button class="touch-btn" id="btn-craft" title="Chế tạo nhanh (không cần bàn)">🛠</button>
+            <button class="touch-btn" id="btn-throw" title="Ném đồ (giữ để ném cả stack)">📤</button>
+            <button class="touch-btn" id="btn-offhand" title="Tay phụ (F)">🛡</button>
+            <button class="touch-btn" id="btn-gamemode" title="Đổi chế độ chơi (G)">🎨</button>
+            <button class="touch-btn" id="btn-sneak" title="Lén (Shift) — giữ để đi chậm, không rơi khỏi mép">Lén</button>
+        </div>
+        <button class="touch-btn" id="btn-jump">Nhảy</button>
+    </div>
+    <div id="death-screen">
+        <h2>BẠN ĐÃ BỊ HẠ GỤC!</h2>
+        <p id="death-msg">Bạn đã chết!</p>
+        <p id="death-score"></p>
+        <button id="btn-death-respawn" class="title-btn">🔄 Hồi sinh</button>
+        <button id="btn-death-title" class="title-btn">🏠 Về menu chính</button>
+    </div>
+
+    <button id="btn-stats-toggle" title="Thu gọn / mở rộng thông số">📊 Stats</button>
+    <div id="rotate-warning">📱 Xoay ngang điện thoại để chơi tốt hơn</div>
+    <button id="btn-craft-hud" title="Mở chế tạo nhanh (không cần bàn)">🛠 Chế tạo</button>
+    <button id="btn-admin" title="Bảng điều khiển Admin">👑 Admin</button>
+    <div id="mobile-pos">Position: 0, 0, 0</div>
+    <div id="stats">
+        <div>FPS: <span id="fps-val" style="color: #4CAF50; font-weight: bold;">60</span></div>
+        <div class="touch-hide">Vị trí: <span id="pos-val">0, 0, 0</span></div>
+        <div class="touch-hide">Số Block: <span id="blocks-count">0</span></div>
+        <div><span id="xp-val">⭐ Cấp 0 (0/5 XP)</span></div>
+        <div class="touch-hide">Thời gian: <span id="time-val">☀ 12:00</span> · Ngày <span id="day-val">1</span> <span id="moon-val">🌕</span> · <span id="weather-val">☀ Quang</span></div>
+        <div id="gamemode-badge" style="display:none">🎨 SÁNG TẠO (G)</div>
+        <div class="touch-hide">Ping Server: <span id="net-status" style="color: #4CAF50;">Đang kết nối...</span></div>
+        <div id="fly-badge">🕊️ ĐANG BAY (FLY MODE)</div>
+        <button id="btn-reset-map" style="display:none" title="Bấm phím R hoặc click vào đây để Reset toàn bộ map">🔄 RESET LẠI MAP (Phím R)</button>
+    </div>
+    <div id="debug-overlay"></div>
+    <div id="loading-overlay"><div id="loading-box"><div id="loading-text">⛏️ Đang tạo thế giới...</div><div id="loading-track"><div id="loading-fill"></div></div></div></div>
+
+    <div id="players-hud">
+        <div style="font-weight: bold; border-bottom: 1px solid #555; padding-bottom: 4px; color: #4CAF50;">👥 ONLINE (<span id="online-count">1</span>)</div>
+        <div id="player-list"></div>
+    </div>
+
+    <div id="hearts-container"></div>
+    <div id="hunger-container"></div>
+    <div id="air-container"></div>
+    <div id="food-val"></div>
+    <div id="lightning-flash"></div>
+    <div id="chat-notif"></div>
+    <div id="chat-box">
+        <input id="chat-input" type="text" maxlength="200" placeholder="Nhắn tin... (lệnh admin bắt đầu bằng /)" autocomplete="off">
+    </div>
+    <div id="admin-panel">
+        <div id="admin-panel-box">
+            <h2>👑 BẢNG ADMIN</h2>
+            <h3>👥 Người chơi</h3>
+            <div class="admin-row">
+                <select id="admin-player-select"></select>
+            </div>
+            <h3>🎮 Chế độ chơi</h3>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-gm-creative">Sáng tạo</button>
+                <button class="admin-btn" id="admin-gm-survival">Sinh tồn</button>
+            </div>
+            <h3>🕐 Thời gian &amp; thời tiết</h3>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-time-day">Ngày</button>
+                <button class="admin-btn" id="admin-time-noon">Trưa</button>
+                <button class="admin-btn" id="admin-time-night">Đêm</button>
+                <button class="admin-btn" id="admin-time-midnight">Nửa đêm</button>
+            </div>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-weather-clear">☀ Nắng</button>
+                <button class="admin-btn" id="admin-weather-rain">🌧 Mưa</button>
+                <button class="admin-btn" id="admin-weather-thunder">⛈ Sấm</button>
+            </div>
+            <h3>🌀 Dịch chuyển</h3>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-tp-to">Dịch chuyển mình tới người này</button>
+                <button class="admin-btn" id="admin-tp-here">Kéo người này tới chỗ mình</button>
+            </div>
+            <h3>🎁 Vật phẩm</h3>
+            <div class="admin-row">
+                <select id="admin-block-select"></select>
+                <input id="admin-amount" type="number" min="1" max="64" value="64">
+            </div>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-give-me">Cho mình</button>
+                <button class="admin-btn" id="admin-give-player">Cho người chơi đã chọn</button>
+            </div>
+            <h3>⚔️ Người chơi</h3>
+            <div class="admin-row">
+                <button class="admin-btn" id="admin-heal">💚 Hồi máu</button>
+                <button class="admin-btn warn" id="admin-kill">💀 Kill</button>
+                <button class="admin-btn danger" id="admin-kick">🚪 Kick</button>
+                <button class="admin-btn danger" id="admin-ban">🚫 Ban</button>
+                <input id="admin-pardon-name" type="text" maxlength="16" placeholder="Tên cần gỡ ban..." style="width:130px">
+                <button class="admin-btn gray" id="admin-pardon">✔ Gỡ ban</button>
+            </div>
+            <h3>👾 Thế giới</h3>
+            <div class="admin-row">
+                <select id="admin-mob-select"></select>
+                <button class="admin-btn" id="admin-spawn">Spawn quái</button>
+                <button class="admin-btn warn" id="admin-clearmobs">Xóa hết quái</button>
+                <button class="admin-btn danger" id="admin-reset">🔄 Reset map</button>
+            </div>
+            <button class="admin-btn gray" id="admin-close" style="display:block; margin: 14px auto 0;">Đóng (Esc)</button>
+        </div>
+    </div>
+
+    <div id="hotbar"></div>
+    <div id="drag-ghost"></div>
+
+    <div id="boss-bar" style="display:none"><div id="boss-name">🐉 Rồng Ender</div><div id="boss-track"><div id="boss-fill"></div></div></div>
+    <div id="dimension-badge">🌍 OVERWORLD</div>
+    <div id="title-screen">
+        <div id="title-panel">
+            <h1 id="game-title">MINECRAFT</h1>
+            <p id="title-sub">Web Edition · 1000 blocks · Địa Ngục &amp; The End</p>
+            <label for="username-input" id="username-label">Tên người chơi</label>
+            <input id="username-input" type="text" maxlength="16" placeholder="Steve_1234" autocomplete="off">
+            <p id="username-hint">3–16 ký tự, chỉ chữ/số/gạch dưới. Lưu trên máy của bạn — đây là tên hiển thị, không phải tài khoản Mojang/Microsoft.</p>
+            <div id="skin-picker"><span>Màu nhân vật:</span>
+                <button class="skin-option" data-color="#e74c3c" style="background:#e74c3c" aria-label="Đỏ"></button>
+                <button class="skin-option" data-color="#3498db" style="background:#3498db" aria-label="Xanh dương"></button>
+                <button class="skin-option" data-color="#f1c40f" style="background:#f1c40f" aria-label="Vàng"></button>
+                <button class="skin-option" data-color="#9b59b6" style="background:#9b59b6" aria-label="Tím"></button>
+                <button class="skin-option" data-color="#1abc9c" style="background:#1abc9c" aria-label="Xanh ngọc"></button>
+                <button class="skin-option" data-color="#e67e22" style="background:#e67e22" aria-label="Cam"></button>
+            </div>
+            <button id="btn-singleplayer" class="title-btn">▶ Chơi đơn</button>
+            <button id="btn-multiplayer" class="title-btn">👥 Chơi mạng</button>
+            <button id="btn-howto" class="title-btn small">📖 Hướng dẫn</button>
+            <p id="title-note">Chơi mạng = vào phòng chung của máy chủ đang chạy trang này. Không có danh sách máy chủ.</p>
+        </div>
+    </div>
+    <div id="pause-menu" style="display:none">
+        <div id="pause-panel">
+            <h2>⏸ Tạm dừng</h2>
+            <button id="btn-resume" class="title-btn">▶ Tiếp tục chơi</button>
+            <button id="btn-quit-to-title" class="title-btn">🏠 Quay lại menu chính</button>
+            <button id="btn-pause-gamemode" class="title-btn">🎨 Đổi chế độ chơi (Sáng tạo ⇄ Sinh tồn)</button>
+            <button id="btn-pause-fullscreen" class="title-btn">⛶ Toàn màn hình</button>
+            <div id="comfort-settings" style="text-align:left; margin: 16px auto 0; padding: 12px 14px; background: #e8e8e8; border: 2px solid #888; border-radius: 6px; font-size: 14px; line-height: 1.9; max-width: 340px;">
+                <b>⚙️ Cài đặt thoải mái (chống mỏi mắt / chóng mặt)</b><br>
+                <label><input type="checkbox" id="set-headbob"> Lắc đầu khi đi</label><br>
+                <label><input type="checkbox" id="set-flashes"> Chớp sáng mạnh (sét / bị đánh / nổ)</label><br>
+                <label><input type="checkbox" id="set-shake"> Rung màn hình khi bị đánh/nổ</label><br>
+                <label><input type="checkbox" id="set-calm"> Màu dịu hơn (giảm chói)</label><br>
+                <label>Góc nhìn (FOV): <input type="range" id="set-fov" min="60" max="85" step="1" style="width:120px; vertical-align:middle;"> <span id="set-fov-val"></span></label>
+            </div>
+        </div>
+    </div>
+    <div id="blocker" style="display:none">
+        <div id="instructions">
+            <h1>MINECRAFT 3D (PvP BATTLE)</h1>
+            <p><strong>Chạm / bấm chuột vào đây để BẮT ĐẦU CHƠI</strong></p>
+            <p style="margin-top: 10px; background: #7a5c2e; border: 2px solid #ffb74d; border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 15px;">🛠 <b>BÀN CHẾ TẠO Ở ĐÂU?</b> — Mở kho (<span class="key-badge">E</span>), gõ “bàn” vào ô tìm kiếm để lấy <b>Bàn chế tạo</b> (hoặc chế từ 4 Ván gỗ: chặt gỗ → chế Ván → chế Bàn). Đặt bàn xuống đất rồi <b>chuột phải vào bàn</b> để mở công thức chế tạo (đuốc, kiếm, cúp, giường...).</p>
+            <div style="margin-top: 15px; text-align: left; display: inline-block;">
+                <p><span class="key-badge">W, A, S, D</span> : Di chuyển (Tiến, Trái, Lùi, Phải)</p>
+                <p><span class="key-badge">Space</span> : Nhảy</p>
+                <p><span class="key-badge">Shift</span> : Lén (đi chậm, không rơi khỏi mép) — khi bay: hạ độ cao</p>
+                <p><span class="key-badge">Ctrl</span> hoặc <span class="key-badge">W x 2</span> : Chạy nhanh (Sprint)</p>
+                <p><span class="key-badge">Space x 2</span> (Sáng tạo) : 🕊️ Bật / Tắt chế độ bay — khi bay, <span class="key-badge">Space</span> bay lên, <span class="key-badge">Shift</span> hạ xuống</p>
+                <p><span class="key-badge">F</span> : Đổi vật đang cầm sang tay phụ (khiên...)</p>
+                <p><span class="key-badge">Chuột Trái</span> : ⚔️ Đánh người chơi / <b>GIỮ</b> để phá block dần (đá lâu, đất nhanh)</p>
+                <p><span class="key-badge">Chuột Phải</span> : Đặt block / Dùng bật lửa, xô, cần câu...</p>
+                <p><span class="key-badge">Chuột giữa</span> : Lấy block đang ngắm vào tay</p>
+                <p><span class="key-badge">Cuộn chuột</span> : Đổi ô hotbar &nbsp;·&nbsp; <span class="key-badge">Phím 1 - 9</span> : 9 ô hotbar</p>
+                <p><span class="key-badge">Phím G</span> : Đổi Sáng tạo ⇄ Sinh tồn (chơi mạng: chỉ admin mới đổi được)</p>
+                <p><span class="key-badge">Phím E</span> : Mở / đóng kho đồ — trong kho, bấm block để gán vào ô hotbar đang chọn</p>
+                <p><span class="key-badge">Phím T</span> : Chat &nbsp;·&nbsp; <span class="key-badge">/</span> : Gõ lệnh &nbsp;·&nbsp; <span class="key-badge">Tab</span> : Danh sách người chơi</p>
+                <p><span class="key-badge">L</span> : Tiến bộ (Advancements) &nbsp;·&nbsp; <span class="key-badge">C</span> : Hướng dẫn &nbsp;·&nbsp; <span class="key-badge">F3</span> : Màn hình debug &nbsp;·&nbsp; <span class="key-badge">F5</span> : Đổi góc nhìn</p>
+                <p><span class="key-badge">Chuột Phải</span> vào <b>Bàn chế tạo</b> : Mở giao diện chế tạo (đuốc, đèn lồng...)</p>
+                <p><span class="key-badge">Phím Q</span> : Ném 1 vật phẩm đang chọn ra đất (nhặt lại được) — <span class="key-badge">Ctrl + Q</span> : Ném cả chồng</p>
+                <p><span class="key-badge">Phím X</span> : GIỮ để ăn thức ăn (táo/thịt) khi đói — đói = 0 sẽ mất máu dần</p>
+                <p><span class="key-badge">Phím U</span> : Thoát kẹt khi bị kẹt trong block (hoặc gõ /unstuck trong chat)</p>
+                <p><span class="key-badge">Phá lá cây</span> : Rơi mầm cây (5%), hiếm khi rơi táo. Đào sâu xuống đất để tìm quặng than/sắt/vàng/kim cương</p>
+                <p><span class="key-badge">Phá block</span> : Nhận nguyên liệu để chế tạo</p>
+                <p><span class="key-badge">Phím R</span> : 🔄 Mở hộp xác nhận reset toàn bộ map</p>
+                <p><span class="key-badge">ESC</span> : Tạm dừng / Nhả chuột</p>
+            </div>
+            <p style="margin-top: 15px; color: #ffd54f; font-size: 14px;">🧱 Cát, sỏi rơi khi không có khối đỡ và đáp xuống thành khối (như Minecraft thật). TNT phát nổ sau 4 giây, phá block và gây sát thương.</p>
+            <p style="margin-top: 4px; color: #ffcc80; font-size: 14px;">🌗 Ngày đêm luân phiên. Ban đêm trời tối, hãy chế tạo đuốc hoặc đèn lồng để thắp sáng.</p>
+            <p style="margin-top: 4px; color: #a5d6a7; font-size: 14px;">🐷 Lợn, bò, gà, cừu đi lang thang quanh bạn. Đánh chúng để lấy thịt. 🧟 Zombie chỉ xuất hiện ban đêm và sẽ đuổi theo cắn bạn, ban ngày còn cháy nắng! 💥 Creeper cũng chỉ xuất hiện ban đêm — nó lại gần sẽ xì xì rồi tự nổ!</p>
+            <p style="margin-top: 4px; color: #4fc3f7; font-size: 14px;">🌊 Có biển, hồ, hang động, sa mạc, biome tuyết và rừng. Bơi bằng phím Space để ngoi lên, tránh xa dung nham trong hang!</p>
+            <p style="margin-top: 4px; color: #4fc3f7; font-size: 14px;">📱 Trên điện thoại: kéo màn hình để nhìn, dùng D-pad / nút Nhảy / Mỏ / Đặt / Kho.</p>
+            <p style="margin-top: 20px; color: #ff5252; font-size: 14px;">⚔️ Đã bật PvP: Bạn có thể đánh và đẩy lùi (Knockback) người chơi khác!</p>
+            <p style="margin-top: 4px; color: #4CAF50; font-size: 14px;">🌍 Map mở rộng vô tận - tha hồ khám phá!</p>
+            <p style="margin-top: 4px; color: #ff8a5c; font-size: 14px;">🔥 CỔNG ĐỊA NGỤC: xếp khung obsidian 4x5 rồi châm bằng bật lửa, đứng trong cổng 3 giây (tọa độ /8). CỔNG END: đặt 12 khung cổng End thành vòng 5x5 (lỗ 3x3, góc trống), chuột phải từng khung bằng Mắt Ender (chế từ Ngọc Ender + Bột Blaze), đứng trong cổng để tới The End. Đánh bại Rồng Ender để mở cổng về!</p>
+            <p style="margin-top: 4px; color: #ce93d8; font-size: 14px;">🧱 1000 BLOCK: chọn trong kho (E) — bê tông/đất nung/kính nhuộm 16 màu, gỗ 8 loại, đá đánh bóng/cầu thang/tường, lò nung, rương, bàn phù phép, đe, máy cắt đá, piston, đèn đá đỏ... Chuột phải để dùng: lò nung quặng thành thỏi, rương cất đồ, bàn phù phép tốn XP, đe sửa công cụ, cửa/cần gạt bật tắt.</p>
+            <p style="margin-top: 4px; color: #ffd54f; font-size: 14px;">👾 Quái mới: Skeleton bắn tên (cháy nắng), Enderman dịch chuyển (rơi Ngọc Ender), Nhện ban đêm, Blaze &amp; Ghast ở Địa Ngục, Piglin thây ma, Rồng Ender (boss 200 máu). Công cụ có độ bền, giết quái nhận XP lên cấp, nước/dung nham chảy, cát/sỏi/bột bê tông rơi, bọt biển hút nước.</p>
+            <p style="margin-top: 4px; color: #a5d6a7; font-size: 14px;">⛏️ Đào đúng công cụ mới rơi đồ: quặng cần cúp, obsidian &amp; mảnh vỡ cổ đại cần cúp kim cương, cỏ rơi đất, quặng kim cương rơi kim cương, sỏi rơi đá lửa.</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+    (function () {
+        var input = document.getElementById('username-input');
+        var saved = null;
+        try { saved = localStorage.getItem('mc_username'); } catch (e) {}
+        if (!saved || !/^[A-Za-z0-9_]{3,16}$/.test(saved)) saved = 'Steve_' + Math.floor(1000 + Math.random() * 9000);
+        if (input) input.value = saved;
+        var savedSkin = null;
+        try { savedSkin = localStorage.getItem('mc_skin'); } catch (e) {}
+        function markSkin(color) {
+            document.querySelectorAll('.skin-option').forEach(function (b) { b.classList.toggle('selected', b.dataset.color === color); });
+        }
+        markSkin(savedSkin || '#3498db');
+        document.querySelectorAll('.skin-option').forEach(function (b) {
+            b.addEventListener('click', function () {
+                try { localStorage.setItem('mc_skin', b.dataset.color); } catch (e) {}
+                if (typeof mySkinColor !== 'undefined') mySkinColor = b.dataset.color;
+                markSkin(b.dataset.color);
+            });
+        });
+        function validName() {
+            var v = input ? input.value.trim() : '';
+            if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) {
+                if (input) { input.style.borderColor = '#f44336'; input.focus(); }
+                alert('Tên người chơi phải 3-16 ký tự, chỉ gồm chữ, số và gạch dưới (_).');
+                return null;
+            }
+            return v;
+        }
+        function saveName(v) { try { localStorage.setItem('mc_username', v); } catch (e) {} if (typeof myPlayerName !== 'undefined') myPlayerName = v; }
+        var sp = document.getElementById('btn-singleplayer');
+        if (sp) sp.addEventListener('click', function () { var v = validName(); if (!v) return; saveName(v); startGame('single'); });
+        var mp = document.getElementById('btn-multiplayer');
+        if (mp) mp.addEventListener('click', function () { var v = validName(); if (!v) return; saveName(v); startGame('multiplayer'); });
+        var hw = document.getElementById('btn-howto');
+        if (hw) hw.addEventListener('click', function () {
+            document.getElementById('title-screen').style.display = 'none';
+            var b = document.getElementById('blocker'); if (b) b.style.display = 'flex';
+        });
+        var rs = document.getElementById('btn-resume');
+        if (rs) rs.addEventListener('click', function () { resumeGame(); });
+        var qt = document.getElementById('btn-quit-to-title');
+        if (qt) qt.addEventListener('click', function () { returnToTitle(); });
+        var pg = document.getElementById('btn-pause-gamemode');
+        if (pg) pg.addEventListener('click', function () { toggleGamemode(); });
+        var fsb = document.getElementById('btn-pause-fullscreen');
+        if (fsb) fsb.addEventListener('click', function () { toggleFullscreen(); });
+    })();
+    </script>
+</body>
+</html>
