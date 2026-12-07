@@ -97,6 +97,7 @@ const MAX_BLOCK_TYPE = 1519; // Vòng 17 tích hợp: 1427-1474 (r17-recipes2: t
 const TNT_DAMAGE_RADIUS = 5;
 const players = new Map();
 const worldDeltas = new Map();
+const serverMobs = new Map(); // Vòng 18: mob đang tồn tại trên map (để máy mới vào thấy mob cũ).
 const bannedNames = new Set(); // tên (lowercase) bị ban — chỉ lưu trong bộ nhớ
 const playerMemory = new Map(); // tên (lowercase) -> { gameMode, wasAdmin }: nhớ admin + chế độ khi mất kết nối rồi vào lại
 // Vòng 17: đủ mọi mob trong ANIMAL_TYPES (kể cả mob agent mob thêm sau:
@@ -269,6 +270,7 @@ function applyServerWorld(cfg, byName) {
         }
     }
     worldDeltas.clear();
+    serverMobs.clear(); // Vòng 18: thế giới mới không còn mob của thế giới cũ
     commandBlockData.clear();
     serverWorldSpawn = null; // map mới: điểm spawn tính lại theo địa hình
     sleepers.clear();
@@ -546,6 +548,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         if (t && t.id !== adminSender.id) {
             adminSender.gameMode = 'spectator';
             adminSender.x = t.x; adminSender.y = t.y; adminSender.z = t.z;
+            adminSender.acceptNextMove = true; // Vòng 18: gói move sau /spectate được chấp nhận (landSafelyAt có thể chỉnh vị trí)
             broadcast({ type: 'gamemode_changed', id: adminSender.id, name: adminSender.name, gamemode: 'spectator' });
             broadcast({ type: 'teleport', id: adminSender.id, name: adminSender.name, x: t.x, y: t.y, z: t.z });
             adminLog(`${adminSender.name} spectate ${t.name} (#${t.id})`);
@@ -578,6 +581,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
             // /tp <x> <y> <z> — dịch chuyển chính mình (admin).
             if (isTerminal) { denyAdmin(ws, 'Terminal: dùng tp <người chơi> <x> <y> <z>.'); return; }
             adminSender.x = nums[0]; adminSender.y = nums[1]; adminSender.z = nums[2];
+            adminSender.acceptNextMove = true; // Vòng 18: gói move sau dịch chuyển được chấp nhận bất kể tốc độ (landSafelyAt có thể chỉnh vị trí)
             broadcast({ type: 'teleport', id: adminSender.id, name: adminSender.name, x: nums[0], y: nums[1], z: nums[2] });
             adminLog(`${adminSender.name} dịch chuyển tới ${nums.join(', ')}`);
             return;
@@ -587,17 +591,20 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         if (parts.length >= 5 && [2, 3, 4].every(i => Number.isFinite(Number(parts[i])))) {
             // /tp <người chơi> <x> <y> <z>
             a.x = Number(parts[2]); a.y = Number(parts[3]); a.z = Number(parts[4]);
+            a.acceptNextMove = true; // Vòng 18: gói move sau dịch chuyển được chấp nhận bất kể tốc độ (landSafelyAt có thể chỉnh vị trí)
             broadcast({ type: 'teleport', id: a.id, name: a.name, x: a.x, y: a.y, z: a.z });
             adminLog(`${adminSender.name} dịch chuyển ${a.name} (#${a.id}) tới ${a.x}, ${a.y}, ${a.z}`);
         } else if (parts[2]) {
             const b = target(2);
             if (!b) return;
             a.x = b.x; a.y = b.y; a.z = b.z;
+            a.acceptNextMove = true; // Vòng 18: gói move sau dịch chuyển được chấp nhận bất kể tốc độ (landSafelyAt có thể chỉnh vị trí)
             broadcast({ type: 'teleport', id: a.id, name: a.name, x: a.x, y: a.y, z: a.z });
             adminLog(`${adminSender.name} dịch chuyển ${a.name} (#${a.id}) tới chỗ ${b.name} (#${b.id})`);
         } else {
             if (isTerminal) { denyAdmin(ws, 'Terminal: dùng tp <người chơi> <x> <y> <z> hoặc tp <người chơi> <người chơi>.'); return; }
             adminSender.x = a.x; adminSender.y = a.y; adminSender.z = a.z;
+            adminSender.acceptNextMove = true; // Vòng 18: gói move sau dịch chuyển được chấp nhận bất kể tốc độ (landSafelyAt có thể chỉnh vị trí)
             broadcast({ type: 'teleport', id: adminSender.id, name: adminSender.name, x: adminSender.x, y: adminSender.y, z: adminSender.z });
             adminLog(`${adminSender.name} dịch chuyển tới chỗ ${a.name} (#${a.id})`);
         }
@@ -1158,6 +1165,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
                 ok = placed.every(q => Math.hypot(q.x - x, q.z - z) >= spread);
             }
             p.x = x; p.y = 20; p.z = z; // y=20: máy nhận tự hạ cánh an toàn xuống mặt đất
+            p.acceptNextMove = true; // Vòng 18: gói move sau dịch chuyển được chấp nhận bất kể tốc độ (landSafelyAt có thể chỉnh vị trí)
             placed.push({ x, z });
             broadcast({ type: 'teleport', id: p.id, name: p.name, x, y: 20, z });
         }
@@ -1394,6 +1402,7 @@ function resetMap(byName) {
     }
     lastResetAt = now;
     worldDeltas.clear();
+    serverMobs.clear(); // mob theo map — reset thì xóa hết
     commandBlockData.clear(); // lệnh khối lệnh đi theo block — reset map thì xóa hết
     sleepers.clear();
     console.log(`[!] Bản đồ đã được reset bởi ${byName}`);
@@ -1550,6 +1559,7 @@ wss.on('connection', (ws) => {
         yourGameMode: playerState.gameMode,
         players: Array.from(players.values()).map(publicPlayer),
         worldDeltas: Array.from(worldDeltas.values()),
+        animals: Array.from(serverMobs.values()),
         timePhase: serverTimePhase,
         dayCount: serverDayCount,
         weather: serverWeatherRaining ? 'rain' : 'clear',
@@ -1656,9 +1666,17 @@ wss.on('connection', (ws) => {
             const nowMove = Date.now();
             const dtMove = (nowMove - (player.lastMoveAt || nowMove)) / 1000;
             const distMove = Math.hypot(x - lastPos.x, y - lastPos.y, z - lastPos.z);
-            if (dtMove > 0 && distMove > 60) {
+            // Vòng 18 (T5): gói move đầu tiên sau /tp /spectate /spreadplayers
+            // (cờ acceptNextMove) hoặc sau khi đổi chiều được chấp nhận bất kể
+            // tốc độ — client có thể chỉnh lại vị trí do landSafelyAt (vd: /tp
+            // vào trong núi thì bị đẩy lên mặt đất, lệch hàng chục block). Nếu
+            // không chấp nhận, server giữ vị trí cũ (trong núi) và từ chối oan
+            // mọi block người chơi đặt gần vị trí thật của mình.
+            const teleported = player.acceptNextMove || moveDim !== player.dimension;
+            if (teleported) player.acceptNextMove = false;
+            if (!teleported && dtMove > 0 && distMove > 60) {
                 // Dịch chuyển qua cổng / /tp: chấp nhận vị trí mới.
-            } else if (dtMove > 0.02 && distMove / dtMove > MAX_MOVE_SPEED) {
+            } else if (!teleported && dtMove > 0.02 && distMove / dtMove > MAX_MOVE_SPEED) {
                 return; // quá nhanh: bỏ gói, giữ vị trí cũ
             }
             player.lastMoveAt = nowMove;
@@ -2026,6 +2044,7 @@ wss.on('connection', (ws) => {
             ws.send(JSON.stringify({
                 type: 'world_state',
                 worldDeltas: Array.from(worldDeltas.values()),
+                animals: Array.from(serverMobs.values()),
                 worldChecksum: computeWorldChecksum(),
                 deltaCount: worldDeltas.size,
                 // Vòng 17: resync cũng gửi kèm luật + lệnh khối lệnh (để máy
@@ -2051,13 +2070,29 @@ wss.on('connection', (ws) => {
                 const sx = Number(data.x), sy = Number(data.y), sz = Number(data.z);
                 if (![sx, sy, sz].every(Number.isFinite)) return;
                 if (Math.abs(sx) > 1000000 || Math.abs(sz) > 1000000 || sy < -128 || sy > 512) return;
-                broadcast({ type: 'animal_spawn', id, mob, x: sx, y: sy, z: sz, by: playerId }, ws);
+                // Vòng 18: nhớ mob để máy mới vào thấy mob cũ (init/resync gửi kèm);
+                // đồng bộ cả chiều + nghề dân làng + cỡ slime (bản cũ làm rơi 3 trường này).
+                const dim = ['overworld', 'nether', 'end'].includes(data.dimension) ? data.dimension : (player.dimension || 'overworld');
+                const prof = typeof data.profession === 'string' ? data.profession.slice(0, 40) : undefined;
+                const slimeSize = Number.isFinite(Number(data.slimeSize)) ? Number(data.slimeSize) : undefined;
+                serverMobs.set(id, { id, mob, x: sx, y: sy, z: sz, dimension: dim, profession: prof, slimeSize });
+                broadcast({ type: 'animal_spawn', id, mob, x: sx, y: sy, z: sz, dimension: dim, profession: prof, slimeSize, by: playerId }, ws);
             } else if (data.type === 'animal_damage') {
                 const dmg = Math.max(0, Math.min(20, Math.round(Number(data.amount)) || 0));
                 broadcast({ type: 'animal_damage', id, amount: dmg, by: playerId }, ws);
             } else {
+                serverMobs.delete(id);
                 broadcast({ type: 'animal_remove', id, by: playerId }, ws);
             }
+        } else if (data.type === 'animal_profession') {
+            // Vòng 18: nghề dân làng đổi sau khi spawn — cập nhật sổ mob + báo các máy khác.
+            if (!player.isAdmin) return;
+            const pid = Math.round(Number(data.id));
+            const prof = typeof data.profession === 'string' ? data.profession.slice(0, 40) : undefined;
+            if (!Number.isFinite(pid) || pid < 0) return;
+            const rec = serverMobs.get(pid);
+            if (rec) rec.profession = prof;
+            broadcast({ type: 'animal_profession', id: pid, profession: prof, by: playerId }, ws);
         } else if (data.type === 'ping') {
             ws.send(JSON.stringify({ type: 'pong', t: data.t }));
         }

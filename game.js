@@ -29,7 +29,7 @@ const SPRINT_SPEED = 5.6; // vanilla: chạy nhanh 5.6 m/s (bản cũ 11)
 const FLY_SPEED = 14;
 const PLAYER_HEIGHT = 1.7;
 const MAX_HEALTH = 20;
-const BLOCK_REACH = 4.5; // vanilla: tầm phá/đặt 4.5 block (bản cũ 5.5)
+const BLOCK_REACH = 4.5; // vanilla Sinh tồn: tầm phá/đặt 4.5 block (bản cũ 5.5). Sáng tạo là 5 — xem getTarget (Vòng 19).
 const PLAYER_REACH = 3.0; // vanilla: tầm đánh 3.0 block (bản cũ 4.0)
 const TNT_FUSE_MS = 4000; // vanilla: TNT nổ sau 4 giây
 const TNT_RADIUS = 3.2;
@@ -1565,6 +1565,10 @@ function isSolidBlock(type) {
     if (type === BLOCK_TYPES.NETHER_PORTAL || type === BLOCK_TYPES.END_PORTAL) return false;
     // Vòng 17: khối ánh sáng KHÔNG rắn (vanilla: đi xuyên qua được, chỉ phát sáng).
     if (type === BLOCK_TYPES.LIGHT) return false;
+    // Vòng 19: thang + giàn giáo KHÔNG rắn (vanilla: đi xuyên qua được để leo;
+    // dây leo đã không rắn nhờ họ 'plant' ở dưới). Giàn giáo trong vanilla
+    // đứng được trên mặt, nhưng game đơn giản hóa: leo xuyên như thang.
+    if (type === BLOCK_TYPES.LADDER || type === BLOCK_TYPES.SCAFFOLDING) return false;
     // Vòng 17: cây cỏ/hoa/dây leo/mầm/lúa KHÔNG rắn (vanilla: đi xuyên qua
     // được) — cần cho hoa/cỏ tall grass sinh theo biome mà không chặn đường.
     // Ngoại lệ: xương rồng + cây/hoa chorus RẮN như vanilla.
@@ -5459,6 +5463,20 @@ function spawnAnimal(type, x, y, z, quiet = false, forcedId = null, ignoreDim = 
     return animal;
 }
 
+// Vòng 18: spawn mob từ mạng (tin animal_spawn, danh sách mob trong init /
+// world_state resync) — máy mới vào cũng thấy mob đã có từ trước.
+function spawnNetworkMob(d) {
+    if (!d || !Number.isFinite(d.id) || !ANIMAL_TYPES[d.mob] || animalById.has(d.id)) return;
+    if (d.dimension && d.dimension !== currentDimension) return;
+    const spawned = spawnAnimal(d.mob, d.x, d.y, d.z, true, d.id, false, d.slimeSize ? { slimeSize: d.slimeSize } : {});
+    // Vòng 18: mob từ mạng do admin mô phỏng — máy thường không tự đổi nghề
+    // của nó (xem updateVillagerJob), nghề chỉ đổi khi admin báo sang.
+    if (spawned) spawned.fromNetwork = true;
+    // Vòng 17: đồng bộ nghề dân làng từ host (spawnAnimal đã gán nghề ngẫu
+    // nhiên — ghi đè bằng nghề host gửi sang).
+    if (spawned && d.mob === 'villager' && d.profession) assignVillagerProfession(spawned, d.profession);
+}
+
 function removeAnimal(animal) {
     if (!animal) return;
     if (animal.group.parent) animal.group.parent.remove(animal.group);
@@ -6273,15 +6291,63 @@ function attachMountRiders(animal) {
 }
 // --- Xây golem đồng + triệu hồi Wither (nhóm C) ---
 function checkGolemAndWitherConstruction(px, py, pz, blockType) {
+    // Vòng 19: golem dựng bằng block (vanilla) — bí ngô thường hoặc bí ngô khắc
+    // đều được (game có CARVED_PUMPKIN nhưng bí ngô thường vẫn dùng được,
+    // giống golem đồng từ trước). Khối bị tiêu thụ dùng removeBlockAt để
+    // đồng bộ sang các client khác (setBlockInternal chỉ sửa local).
+    const isPumpkinHead = t => t === BLOCK_TYPES.PUMPKIN || t === BLOCK_TYPES.CARVED_PUMPKIN;
+    // Iron Golem: bí ngô ở (hx,hy,hz), dưới là khối sắt, hàng dưới nữa là
+    // 3 khối sắt chữ T (dọc X hoặc dọc Z).
+    const tryIronGolem = (hx, hy, hz) => {
+        if (!isPumpkinHead(worldBlocks.get(getPosKey(hx, hy, hz)))) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 1, hz)) !== BLOCK_TYPES.IRON_BLOCK) return false;
+        for (const [dx, dz] of [[1, 0], [0, 1]]) {
+            if (worldBlocks.get(getPosKey(hx - dx, hy - 2, hz - dz)) === BLOCK_TYPES.IRON_BLOCK &&
+                worldBlocks.get(getPosKey(hx, hy - 2, hz)) === BLOCK_TYPES.IRON_BLOCK &&
+                worldBlocks.get(getPosKey(hx + dx, hy - 2, hz + dz)) === BLOCK_TYPES.IRON_BLOCK) {
+                removeBlockAt(hx, hy, hz); removeBlockAt(hx, hy - 1, hz);
+                removeBlockAt(hx - dx, hy - 2, hz - dz); removeBlockAt(hx, hy - 2, hz); removeBlockAt(hx + dx, hy - 2, hz + dz);
+                const g = spawnAnimal('iron_golem', hx + 0.5, hy - 1, hz + 0.5, true);
+                if (g) showNotice('🗿 Iron Golem đã sống dậy! (4 khối sắt chữ T + bí ngô)');
+                return true;
+            }
+        }
+        return false;
+    };
+    // Snow Golem: bí ngô trên 2 khối tuyết xếp chồng.
+    const trySnowGolem = (hx, hy, hz) => {
+        if (!isPumpkinHead(worldBlocks.get(getPosKey(hx, hy, hz)))) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 1, hz)) !== BLOCK_TYPES.SNOW_BLOCK) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 2, hz)) !== BLOCK_TYPES.SNOW_BLOCK) return false;
+        removeBlockAt(hx, hy, hz); removeBlockAt(hx, hy - 1, hz); removeBlockAt(hx, hy - 2, hz);
+        const g = spawnAnimal('snow_golem', hx + 0.5, hy - 1, hz + 0.5, true);
+        if (g) showNotice('⛄ Snow Golem đã sống dậy! (2 khối tuyết + bí ngô)');
+        return true;
+    };
     // Golem đồng: bí ngô đặt lên khối đồng (vanilla dùng bí ngô KHẮC — game chưa có nên dùng bí ngô thường).
-    if (blockType === BLOCK_TYPES.PUMPKIN) {
+    if (isPumpkinHead(blockType)) {
         const below = worldBlocks.get(getPosKey(px, py - 1, pz));
         if (below === BLOCK_TYPES.COPPER_BLOCK) {
-            setBlockInternal(px, py, pz, 0); setBlockInternal(px, py - 1, pz, 0);
+            removeBlockAt(px, py, pz); removeBlockAt(px, py - 1, pz);
             const g = spawnAnimal('copper_golem', px + 0.5, py, pz + 0.5, true);
             if (g) showNotice('🤖 Golem đồng đã sống dậy! (bí ngô thường thay cho bí ngô khắc — game chưa có)');
             return;
         }
+        if (tryIronGolem(px, py, pz)) return;
+        if (trySnowGolem(px, py, pz)) return;
+    } else if (blockType === BLOCK_TYPES.IRON_BLOCK) {
+        // Đặt khối sắt cuối cùng mới hoàn thành chữ T → bí ngô có thể ở trên
+        // khối vừa đặt (thân), ở trên hàng T (tâm/cánh), dọc X hoặc Z.
+        if (tryIronGolem(px, py + 1, pz)) return;
+        if (tryIronGolem(px, py + 2, pz)) return;
+        if (tryIronGolem(px - 1, py + 2, pz)) return;
+        if (tryIronGolem(px + 1, py + 2, pz)) return;
+        if (tryIronGolem(px, py + 2, pz - 1)) return;
+        if (tryIronGolem(px, py + 2, pz + 1)) return;
+    } else if (blockType === BLOCK_TYPES.SNOW_BLOCK) {
+        // Đặt khối tuyết cuối cùng mới hoàn thành chồng 2 tuyết + bí ngô.
+        if (trySnowGolem(px, py + 1, pz)) return;
+        if (trySnowGolem(px, py + 2, pz)) return;
     }
     // Wither: 4 cát linh hồn chữ T + 3 đầu wither skeleton RƠI trên hàng trên
     // (vanilla đặt 3 đầu làm block; game chưa có block đầu lâu — dải block generated đã đầy 893/893 — nên vòng này chấp nhận đầu rơi trên cấu trúc).
@@ -12419,6 +12485,11 @@ function resetLocalWorld() {
     clearPrimedTNT();
     clearParticles();
     generateWorld();
+    // Vòng 18: sinh lại map đã xóa hết mob + delta (generateWorld gọi
+    // clearAnimals) — xin server gửi lại trạng thái thế giới để mob cũ và
+    // công trình hiện lại (world_state sẽ spawn lại mob). Nếu server đang
+    // giới hạn resync (10s), checksum lệch sẽ tự xin lại sau ~10-15s.
+    if (playMode === 'multiplayer') sendNetwork({ type: 'resync_request' });
 }
 
 if (btnResetMap) {
@@ -13123,6 +13194,9 @@ function connectMultiplayer() {
 
                 updatePlayersHUD();
 
+                // Vòng 18: máy mới vào cũng thấy mob đã có từ trước (server gửi kèm init).
+                if (Array.isArray(data.animals)) for (const m of data.animals) spawnNetworkMob(m);
+
                 showNotice(`Chào mừng bạn! Bạn là ${knownPlayers.get(myPlayerId)?.name || 'Player'}`);
             } else if (data.type === 'map_reset') {
                 worldDeltas.clear();
@@ -13133,6 +13207,8 @@ function connectMultiplayer() {
                 // Xóa cả trạng thái theo vị trí (rương, spawner, cửa...):
                 // không thì rương mới đặt đúng tọa độ cũ sẽ hiện lại đồ cũ.
                 clearPositionState();
+                // Vòng 18: reset map cũng xóa hết mob (server đã xóa sổ mob).
+                clearAnimals();
                 player.position.copy(SPAWN_POSITION);
                 player.velocity.set(0, 0, 0);
                 camera.position.copy(player.position);
@@ -13446,16 +13522,15 @@ function connectMultiplayer() {
                 // Vòng 17: resync cũng đồng bộ luật + lệnh khối lệnh từ server.
                 if (data.gameRules) Object.assign(gameRules, data.gameRules);
                 if (Array.isArray(data.commandBlocks)) for (const cb of data.commandBlocks) commandBlockData.set(commandBlockKey(cb.x, cb.y, cb.z, cb.dimension), { command: cb.command, powered: false, lastOutput: '' });
+                // Vòng 18: resync cũng đồng bộ mob (máy mới vào / lệch map thấy mob cũ).
+                if (Array.isArray(data.animals)) for (const m of data.animals) spawnNetworkMob(m);
                 showNotice('🔄 Đã đồng bộ map với server (giữ nguyên công trình của bạn).');
             } else if (data.type === 'animal_spawn') {
-                // Mob do admin (host) mô phỏng: spawn theo đúng id của host để mọi máy đồng nhất.
-                if (data.dimension && data.dimension !== currentDimension) { /* mob ở chiều khác, bỏ qua */ }
-                else if (ANIMAL_TYPES[data.mob] && !animalById.has(data.id)) {
-                    const spawned = spawnAnimal(data.mob, data.x, data.y, data.z, true, data.id, false, data.slimeSize ? { slimeSize: data.slimeSize } : {});
-                    // Vòng 17: đồng bộ nghề dân làng từ host (spawnAnimal đã gán
-                    // nghề ngẫu nhiên — ghi đè bằng nghề host gửi sang).
-                    if (spawned && data.mob === 'villager' && data.profession) assignVillagerProfession(spawned, data.profession);
-                }
+                spawnNetworkMob(data);
+            } else if (data.type === 'animal_profession') {
+                // Vòng 18: nghề dân làng đổi sau khi spawn (admin báo sang).
+                const ap = animalById.get(data.id);
+                if (ap && ap.type === 'villager' && data.profession) assignVillagerProfession(ap, data.profession);
             } else if (data.type === 'animal_damage') {
                 const a = animalById.get(data.id);
                 if (a) applyAnimalDamage(a, data.amount, 0, 0); // áp dụng trực tiếp, KHÔNG gửi lại (tránh vòng lặp relay)
@@ -14883,7 +14958,10 @@ function getTarget(includeLiquids = false) {
         }
     }
 
-    const blockHit = raycastBlocks(raycaster.ray, BLOCK_REACH, includeLiquids);
+    // Vòng 19: tầm với block theo vanilla — Sinh tồn 4.5, Sáng tạo 5 (bản cũ
+    // dùng 4.5 cho cả 2 chế độ).
+    const blockReach = gameMode === 'creative' ? 5 : BLOCK_REACH;
+    const blockHit = raycastBlocks(raycaster.ray, blockReach, includeLiquids);
 
     const candidates = [];
     if (playerHit) {
@@ -15717,7 +15795,14 @@ function findNearbyJobBlock(x, y, z, r = 10) {
 function assignVillagerProfession(animal, profId, jobBlock = null) {
     if (!animal || animal.type !== 'villager') return;
     if (!VILLAGER_PROFESSIONS[profId]) profId = 'none';
+    const oldProf = animal.profession;
     animal.profession = profId;
+    // Vòng 18: nghề đổi sau khi spawn (tìm bàn làm việc / mất bàn) thì báo
+    // cho các máy khác — nếu không, nghề mỗi máy một kiểu. Chỉ báo khi nghề
+    // thật sự đổi và mob đã tồn tại (lúc spawn thì tin animal_spawn đã kèm nghề).
+    if (oldProf !== profId && playMode === 'multiplayer' && isAdmin && animalById.has(animal.id)) {
+        sendNetwork({ type: 'animal_profession', id: animal.id, profession: profId });
+    }
     animal.villagerLevel = animal.villagerLevel || 1;
     animal.tradesDone = animal.tradesDone || 0;
     animal.jobBlock = jobBlock || null;
@@ -15749,6 +15834,10 @@ function initVillagerProfession(animal) {
 // Dân làng có nghề nhưng chưa từng trade mà bàn bị phá → mất nghề.
 function updateVillagerJob(animal) {
     if (!animal || animal.type !== 'villager') return;
+    // Vòng 18: mob từ mạng do admin mô phỏng — máy thường không tự đổi nghề
+    // (tìm bàn / mất bàn) kẻo nghề mỗi máy một kiểu; nghề chỉ đổi khi admin
+    // báo sang (tin animal_profession). Vẫn restock như thường.
+    if (animal.fromNetwork && playMode === 'multiplayer' && !isAdmin) { maybeRestockVillager(animal); return; }
     if (!animal.profession) { initVillagerProfession(animal); return; }
     // Vòng 17 (r17-final): nitwit không nhận nghề, không đi tìm bàn.
     if (animal.profession === 'nitwit') return;
@@ -17228,6 +17317,23 @@ function updateWalk(subDelta) {
     const forward = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
     const right = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
     const liquid = playerLiquidState();
+    // Vòng 19: leo thang/dây leo/giàn giáo (vanilla) — kiểm tra cột block người
+    // chơi đang đứng, từ dưới chân -1 (độ chễ 1 ô để leo lên tới mép trên) tới mắt.
+    const climbableAt19 = (bx, by, bz) => {
+        const t = worldBlocks.get(getPosKey(Math.floor(bx), Math.floor(by), Math.floor(bz)));
+        return t === BLOCK_TYPES.LADDER || t === BLOCK_TYPES.VINE || t === BLOCK_TYPES.TWISTING_VINES || t === BLOCK_TYPES.WEEPING_VINES || t === BLOCK_TYPES.SCAFFOLDING;
+    };
+    const feetY19 = player.position.y - PLAYER_HEIGHT;
+    const isClimbing = !liquid.inWater && !isFlying && !ridingEntity && (
+        climbableAt19(player.position.x, feetY19 - 1, player.position.z) ||
+        climbableAt19(player.position.x, feetY19 + 0.5, player.position.z) ||
+        climbableAt19(player.position.x, feetY19 + 1.2, player.position.z) ||
+        climbableAt19(player.position.x, player.position.y - 0.2, player.position.z));
+    // Vòng 19: đã leo lên tới mép trên của thang (chỉ còn thang dưới chân)
+    // thì được đi ngang để bước lên mép; còn leo giữa thang thì W/S chỉ
+    // leo lên/tụt xuống, không trôi ngang (thang trong game không có tường
+    // chặn như vanilla nên không chặn thì người chơi trôi khỏi cột thang).
+    const climbTopGrace = isClimbing && !climbableAt19(player.position.x, feetY19 + 0.5, player.position.z) && climbableAt19(player.position.x, feetY19 - 1, player.position.z);
     const feetBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT + 0.2, player.position.z);
     const groundBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT - 0.1, player.position.z);
     // Chạy nhanh: Ctrl giữ hoặc bấm 2 lần W; Sinh tồn cần đói > 6 (vanilla).
@@ -17270,6 +17376,10 @@ function updateWalk(subDelta) {
     if (keyDown('left')) moveDir.x -= 1;
     if (keyDown('right')) moveDir.x += 1;
     moveDir.normalize();
+    // Vòng 19: đang leo thang (chưa tới mép trên) thì W/S chỉ leo lên/tụt
+    // xuống, không trôi ngang khỏi cột thang; Strafe (A/D) vẫn đi ngang
+    // được để bước ra khỏi thang. Tới mép trên thì đi ngang bình thường.
+    if (isClimbing && !climbTopGrace) moveDir.z = 0;
 
     const targetVelocityX = (forward.x * -moveDir.z + right.x * moveDir.x) * moveSpeed;
     const targetVelocityZ = (forward.z * -moveDir.z + right.z * moveDir.x) * moveSpeed;
@@ -17283,6 +17393,15 @@ function updateWalk(subDelta) {
         if (keyDown('jump')) player.velocity.y = Math.min(4.2, player.velocity.y + 26 * subDelta);
         if (keyDown('sneak')) player.velocity.y = Math.max(-3.5, player.velocity.y - 20 * subDelta);
         if (player.velocity.y < -3.5) player.velocity.y = -3.5;
+    } else if (isClimbing) {
+        // Vòng 19: leo thang/dây leo/giàn giáo — giữ W hoặc Space để leo lên,
+        // S tụt xuống nhanh, Shift đứng yên, không bấm gì thì trượt xuống chậm.
+        // Leo thang không gây sát thương ngã (vanilla).
+        if (keyDown('jump') || keyDown('forward')) player.velocity.y = 2.5;
+        else if (keyDown('back')) player.velocity.y = -2;
+        else if (keyDown('sneak')) player.velocity.y = 0;
+        else player.velocity.y = Math.max(player.velocity.y - GRAVITY * 0.15 * subDelta, -0.5);
+        fallStartY = null;
     } else {
         if (keyDown('jump') && player.onGround) {
             playerStats.jumps++; // r17-final-2: thống kê số lần nhảy
@@ -21222,7 +21341,7 @@ function consumeOneFromPlayer(id) {
     if (SPECIAL_ITEMS[id]) {
         for (let i = 0; i < hotbarSlots.length; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; updateHotbarUI(); return true; }
         if (offhandItem === id) { offhandItem = null; updateOffhandUI(); return true; }
-        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id) { invSlots[i] = null; return true; }
+        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; return true; }
         return false;
     }
     if (getCraftingMaterialCount(id) <= 0) return false;
@@ -24452,6 +24571,10 @@ const V17_STONECUTTING = [
     { input: BLOCK_TYPES.CONCRETE_WHITE, output: BLOCK_TYPES.CONCRETE_WHITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CONCRETE_YELLOW, output: BLOCK_TYPES.CONCRETE_YELLOW_SLAB, count: 2 },
     { input: BLOCK_TYPES.CONCRETE_YELLOW, output: BLOCK_TYPES.CONCRETE_YELLOW_STAIRS, count: 1 },
+    // Vòng 19 (rà soát đợt 3): 2 cặp cắt vanilla còn thiếu — prismarine thành
+    // gạch prismarine, gạch tuff thành tuff chạm khắc (cả 2 đều 1:1).
+    { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.CHISELED_TUFF, count: 1 },
 ];
 // Vòng 17 (r17-recipes2): block mới vào kho Sáng tạo để /give + đặt được.
 ITEM_ORDER.push(BLOCK_TYPES.WOOL_SLAB, BLOCK_TYPES.WOOL_STAIRS, BLOCK_TYPES.ORANGE_WOOL_SLAB, BLOCK_TYPES.ORANGE_WOOL_STAIRS, BLOCK_TYPES.MAGENTA_WOOL_SLAB, BLOCK_TYPES.MAGENTA_WOOL_STAIRS, BLOCK_TYPES.LIGHT_BLUE_WOOL_SLAB, BLOCK_TYPES.LIGHT_BLUE_WOOL_STAIRS, BLOCK_TYPES.YELLOW_WOOL_SLAB, BLOCK_TYPES.YELLOW_WOOL_STAIRS, BLOCK_TYPES.LIME_WOOL_SLAB, BLOCK_TYPES.LIME_WOOL_STAIRS, BLOCK_TYPES.PINK_WOOL_SLAB, BLOCK_TYPES.PINK_WOOL_STAIRS, BLOCK_TYPES.GRAY_WOOL_SLAB, BLOCK_TYPES.GRAY_WOOL_STAIRS, BLOCK_TYPES.LIGHT_GRAY_WOOL_SLAB, BLOCK_TYPES.LIGHT_GRAY_WOOL_STAIRS, BLOCK_TYPES.CYAN_WOOL_SLAB, BLOCK_TYPES.CYAN_WOOL_STAIRS, BLOCK_TYPES.PURPLE_WOOL_SLAB, BLOCK_TYPES.PURPLE_WOOL_STAIRS, BLOCK_TYPES.BLUE_WOOL_SLAB, BLOCK_TYPES.BLUE_WOOL_STAIRS, BLOCK_TYPES.BROWN_WOOL_SLAB, BLOCK_TYPES.BROWN_WOOL_STAIRS, BLOCK_TYPES.GREEN_WOOL_SLAB, BLOCK_TYPES.GREEN_WOOL_STAIRS, BLOCK_TYPES.RED_WOOL_SLAB, BLOCK_TYPES.RED_WOOL_STAIRS, BLOCK_TYPES.BLACK_WOOL_SLAB, BLOCK_TYPES.BLACK_WOOL_STAIRS, BLOCK_TYPES.OAK_SHELF, BLOCK_TYPES.SPRUCE_SHELF, BLOCK_TYPES.BIRCH_SHELF, BLOCK_TYPES.JUNGLE_SHELF, BLOCK_TYPES.ACACIA_SHELF, BLOCK_TYPES.DARK_OAK_SHELF, BLOCK_TYPES.MANGROVE_SHELF, BLOCK_TYPES.CHERRY_SHELF, BLOCK_TYPES.PALE_OAK_SHELF, BLOCK_TYPES.POPLAR_SHELF, BLOCK_TYPES.BAMBOO_SHELF, BLOCK_TYPES.CRIMSON_SHELF, BLOCK_TYPES.WARPED_SHELF);
@@ -24614,14 +24737,14 @@ function countSpecialItemInInventory(id) {
     let n = 0;
     for (const s of hotbarSlots) if (s === id) n++;
     if (offhandItem === id) n++;
-    for (const s of (typeof invSlots !== 'undefined' ? invSlots : [])) if (s === id) n++;
+    for (const s of (typeof invSlots !== 'undefined' ? invSlots : [])) if (s === id || (s && s.id === id)) n++;
     return n;
 }
 function consumeSpecialItem(id, count) {
     let left = count;
     for (let i = 0; i < hotbarSlots.length && left > 0; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; left--; }
     if (left > 0 && offhandItem === id) { offhandItem = null; left--; updateOffhandUI(); }
-    if (left > 0 && typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length && left > 0; i++) if (invSlots[i] === id) { invSlots[i] = null; left--; }
+    if (left > 0 && typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length && left > 0; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; left--; }
     if (left <= 0) { selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
     return left <= 0;
 }
@@ -25013,7 +25136,7 @@ function craft3x3TakeFromStock(id) {
         if (countSpecialItemInInventory(id) <= 0) return null;
         for (let i = 0; i < hotbarSlots.length; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; updateHotbarUI(); return { id, count: 1 }; }
         if (offhandItem === id) { offhandItem = null; updateOffhandUI(); return { id, count: 1 }; }
-        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id) { invSlots[i] = null; return { id, count: 1 }; }
+        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; return { id, count: 1 }; }
         return null;
     }
     if (getCraftingMaterialCount(id) <= 0) return null;
@@ -28455,12 +28578,22 @@ function executeLocalAdmin(cmd) {
             updateHotbarUI();
             showNotice(`🎁 Đã cho bạn ${amt}x ${MATERIAL_DEFS[g.id].name}!`);
         } else if (g && g.kind === 'item' && SPECIAL_ITEMS[g.id]) {
-            // Dụng cụ: cho vào ô hotbar trống (không nằm trong sổ cái nguyên liệu).
+            // Dụng cụ: vào ô hotbar trống (không nằm trong sổ cái nguyên liệu);
+            // hotbar đầy thì vào kho 27 ô, kho cũng đầy thì rơi ra đất (vanilla:
+            // /give không bao giờ nuốt đồ chỉ vì hết chỗ). Cùng đường đi như
+            // craft3x3ReturnItem để không mất đồ.
             const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-            if (emptyIdx < 0) { showNotice('⛔ Hotbar đã đầy — dọn 1 ô trống rồi /give lại.'); return; }
-            hotbarSlots[emptyIdx] = g.id;
-            selectHotbarSlot(emptyIdx);
-            showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name}!`);
+            if (emptyIdx >= 0) {
+                hotbarSlots[emptyIdx] = g.id;
+                selectHotbarSlot(emptyIdx);
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name}!`);
+            } else if (typeof invSlots !== 'undefined' && invSlots.findIndex(s => !s) >= 0) {
+                invSlots[invSlots.findIndex(s => !s)] = { id: g.id, count: 1 };
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name} (hotbar đầy — đã cất vào kho đồ, mở kho E để lấy${gameMode === 'creative' ? ' (đang Sáng tạo: chuyển sang Sinh tồn sẽ thấy)' : ''})!`);
+            } else {
+                spawnDrop(g.id, player.position.x, player.position.y + 0.5, player.position.z, 1);
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name} (hotbar + kho đều đầy — đồ rơi ra đất)!`);
+            }
         } else showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1426, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
     } else if (c === 'heal') {
         myHealth = attrMaxHealth; hunger = MAX_HEALTH;
