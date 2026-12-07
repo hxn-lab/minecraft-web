@@ -521,7 +521,28 @@ const BLOCK_TYPES = {
     WEATHERED_CUT_COPPER_STAIRS: 1376,
     WILDFLOWERS: 1377,
     WITHER_SKELETON_SKULL: 1378,
-    ZOMBIE_HEAD: 1379
+    ZOMBIE_HEAD: 1379,
+    // Vòng 17 (r17-items): 45 block thật còn thiếu theo audit (D) + thân
+    // dưa/bí (cần để gieo melon_seeds/pumpkin_seeds) — ID 1380-1426.
+    WHITE_STAINED_GLASS_PANE: 1380, ORANGE_STAINED_GLASS_PANE: 1381,
+    MAGENTA_STAINED_GLASS_PANE: 1382, LIGHT_BLUE_STAINED_GLASS_PANE: 1383,
+    YELLOW_STAINED_GLASS_PANE: 1384, LIME_STAINED_GLASS_PANE: 1385,
+    PINK_STAINED_GLASS_PANE: 1386, GRAY_STAINED_GLASS_PANE: 1387,
+    LIGHT_GRAY_STAINED_GLASS_PANE: 1388, CYAN_STAINED_GLASS_PANE: 1389,
+    PURPLE_STAINED_GLASS_PANE: 1390, BLUE_STAINED_GLASS_PANE: 1391,
+    BROWN_STAINED_GLASS_PANE: 1392, GREEN_STAINED_GLASS_PANE: 1393,
+    RED_STAINED_GLASS_PANE: 1394, BLACK_STAINED_GLASS_PANE: 1395,
+    END_STONE_BRICK_SLAB: 1396, END_STONE_BRICK_STAIRS: 1397, END_STONE_BRICK_WALL: 1398,
+    MOSSY_COBBLESTONE_SLAB: 1399, MOSSY_COBBLESTONE_STAIRS: 1400, MOSSY_COBBLESTONE_WALL: 1401,
+    MOSSY_STONE_BRICK_SLAB: 1402, MOSSY_STONE_BRICK_STAIRS: 1403, MOSSY_STONE_BRICK_WALL: 1404,
+    NETHER_BRICK_SLAB: 1405, NETHER_BRICK_STAIRS: 1406, NETHER_BRICK_WALL: 1407,
+    STONE_BRICK_SLAB: 1408, STONE_BRICK_STAIRS: 1409, STONE_BRICK_WALL: 1410,
+    CHISELED_POLISHED_BLACKSTONE: 1411, CHISELED_QUARTZ_BLOCK: 1412,
+    CRACKED_DEEPSLATE_BRICKS: 1413, CRACKED_POLISHED_BLACKSTONE_BRICKS: 1414,
+    MANGROVE_PROPAGULE: 1415, PALE_HANGING_MOSS: 1416, PETRIFIED_OAK_SLAB: 1417,
+    POLISHED_BLACKSTONE_BRICKS: 1418, SHORT_DRY_GRASS: 1419, SMALL_AMETHYST_BUD: 1420,
+    TINTED_GLASS: 1421, WAXED_EXPOSED_COPPER: 1422, WAXED_OXIDIZED_COPPER: 1423,
+    WAXED_WEATHERED_COPPER: 1424, MELON_STEM: 1425, PUMPKIN_STEM: 1426
 };
 
 const BLOCK_DEFS = {
@@ -1016,6 +1037,54 @@ const BLOCK_DEFS = {
     [1377]: { name: 'Hoa dại', color: '#fdd835', icon: 'WW' },
     [1378]: { name: 'Đầu lâu Wither', color: '#212121', icon: 'WS' },
     [1379]: { name: 'Đầu Zombie', color: '#4a7c2e', icon: 'ZH' },
+    // Vòng 17 (r17-items): 45 block thiếu (D) + thân dưa/bí.
+    [1380]: { name: 'Tấm kính nhuộm Trắng', color: '#f5f5f5', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1381]: { name: 'Tấm kính nhuộm Cam', color: '#e67e22', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1382]: { name: 'Tấm kính nhuộm Đỏ tươi', color: '#c2185b', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1383]: { name: 'Tấm kính nhuộm Xanh lơ', color: '#4fc3f7', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1384]: { name: 'Tấm kính nhuộm Vàng', color: '#fdd835', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1385]: { name: 'Tấm kính nhuộm Xanh lá sáng', color: '#8bc34a', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1386]: { name: 'Tấm kính nhuộm Hồng', color: '#f48fb1', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1387]: { name: 'Tấm kính nhuộm Xám', color: '#757575', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1388]: { name: 'Tấm kính nhuộm Xám nhạt', color: '#bdbdbd', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1389]: { name: 'Tấm kính nhuộm Xanh ngọc', color: '#00acc1', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1390]: { name: 'Tấm kính nhuộm Tím', color: '#7b1fa2', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1391]: { name: 'Tấm kính nhuộm Xanh dương', color: '#1e88e5', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1392]: { name: 'Tấm kính nhuộm Nâu', color: '#795548', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1393]: { name: 'Tấm kính nhuộm Xanh lá', color: '#43a047', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1394]: { name: 'Tấm kính nhuộm Đỏ', color: '#e53935', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1395]: { name: 'Tấm kính nhuộm Đen', color: '#212121', icon: 'KT', transparent: true, opacity: 0.5 },
+    [1396]: { name: 'Tấm gạch đá End', color: '#d7d7a0', icon: 'TB' },
+    [1397]: { name: 'Cầu thang gạch đá End', color: '#d7d7a0', icon: 'TB' },
+    [1398]: { name: 'Tường gạch đá End', color: '#d7d7a0', icon: 'TB' },
+    [1399]: { name: 'Tấm đá cuội rêu', color: '#6f8a58', icon: 'TB' },
+    [1400]: { name: 'Cầu thang đá cuội rêu', color: '#6f8a58', icon: 'TB' },
+    [1401]: { name: 'Tường đá cuội rêu', color: '#6f8a58', icon: 'TB' },
+    [1402]: { name: 'Tấm gạch đá rêu', color: '#6f8a58', icon: 'TB' },
+    [1403]: { name: 'Cầu thang gạch đá rêu', color: '#6f8a58', icon: 'TB' },
+    [1404]: { name: 'Tường gạch đá rêu', color: '#6f8a58', icon: 'TB' },
+    [1405]: { name: 'Tấm gạch địa ngục', color: '#5d4037', icon: 'TB' },
+    [1406]: { name: 'Cầu thang gạch địa ngục', color: '#5d4037', icon: 'TB' },
+    [1407]: { name: 'Tường gạch địa ngục', color: '#5d4037', icon: 'TB' },
+    [1408]: { name: 'Tấm gạch đá', color: '#7a7a7a', icon: 'TB' },
+    [1409]: { name: 'Cầu thang gạch đá', color: '#7a7a7a', icon: 'TB' },
+    [1410]: { name: 'Tường gạch đá', color: '#7a7a7a', icon: 'TB' },
+    [1411]: { name: 'Đá đen bóng chạm khắc', color: '#3a3a3a', icon: 'DB' },
+    [1412]: { name: 'Khối thạch anh chạm khắc', color: '#e8e0d0', icon: 'TA' },
+    [1413]: { name: 'Gạch đá sâu nứt', color: '#5d5d5d', icon: 'GD' },
+    [1414]: { name: 'Gạch đá đen bóng nứt', color: '#3a3a3a', icon: 'GD' },
+    [1415]: { name: 'Mầm đước', color: '#558b2f', icon: 'MD' },
+    [1416]: { name: 'Rêu nhạt treo', color: '#9e9d8a', icon: 'RT' },
+    [1417]: { name: 'Tấm gỗ sồi hóa đá', color: '#8d6e63', icon: 'TB' },
+    [1418]: { name: 'Gạch đá đen bóng', color: '#3a3a3a', icon: 'GD' },
+    [1419]: { name: 'Cỏ khô ngắn', color: '#b8a05a', icon: 'CK' },
+    [1420]: { name: 'Nụ thạch anh tím nhỏ', color: '#b39ddb', icon: 'NT' },
+    [1421]: { name: 'Kính nhuộm đen (tinted)', color: '#3a3a3a', icon: 'KN', transparent: true, opacity: 0.75 },
+    [1422]: { name: 'Khối đồng phơi đã sáp', color: '#a67c52', icon: 'DB' },
+    [1423]: { name: 'Khối đồng oxy hóa đã sáp', color: '#4f8a6b', icon: 'DB' },
+    [1424]: { name: 'Khối đồng phong hóa đã sáp', color: '#7ba05b', icon: 'DB' },
+    [1425]: { name: 'Thân dưa hấu', color: '#4caf50', icon: 'TD' },
+    [1426]: { name: 'Thân bí ngô', color: '#558b2f', icon: 'TD' },
     // Vòng 17 (A3/A5/A12): cổng End + kho báu đáng sợ.
     [1053]: { name: 'Cổng End', color: '#b388eb', icon: 'EG', transparent: true, opacity: 0.75 },
     [1054]: { name: 'Kho báu đáng sợ', color: '#5e35b1', icon: 'KB' },
@@ -1119,10 +1188,62 @@ const SPECIAL_ITEMS = {
     horse_armor_iron: { id: 'horse_armor_iron', name: 'Giáp ngựa sắt', color: '#cfd8dc', icon: 'HI', kind: 'horse_armor', armorValue: 5 },
     horse_armor_gold: { id: 'horse_armor_gold', name: 'Giáp ngựa vàng', color: '#ffd54f', icon: 'HG', kind: 'horse_armor', armorValue: 7 },
     horse_armor_diamond: { id: 'horse_armor_diamond', name: 'Giáp ngựa kim cương', color: '#4dd0e1', icon: 'HD', kind: 'horse_armor', armorValue: 11 },
-    spear: { id: 'spear', name: 'Giáo', color: '#b0bec5', icon: 'SP', damage: 7, kind: 'spear', durability: 250 },
+    spear: { id: 'spear', name: 'Giáo', color: '#b0bec5', icon: 'SP', damage: 3, kind: 'spear', durability: 250, chargeMult: 0.95 }, // Vòng 17 (r17-items): 'spear' = giáo sắt vanilla (đâm 3, bền 250); đã tách đủ 7 cấp wooden/stone/copper/golden/iron/diamond/netherite_spear.
     brush: { id: 'brush', name: 'Bàn chải', color: '#d7ccc8', icon: 'BR', kind: 'brush', durability: 64 },
     tadpole_bucket: { id: 'tadpole_bucket', name: 'Xô nòng nọc', color: '#558b2f', icon: 'TB2', kind: 'bucket' },
-    powder_snow_bucket: { id: 'powder_snow_bucket', name: 'Xô tuyết bột', color: '#f5f5f5', icon: 'PB', kind: 'bucket' }
+    powder_snow_bucket: { id: 'powder_snow_bucket', name: 'Xô tuyết bột', color: '#f5f5f5', icon: 'PB', kind: 'bucket' },
+    // --- Vòng 17 (r17-items A2/A3/A4/B): giáp xích, đồ đồng, giáo 7 cấp,
+    // giáp nautilus (mặc cho nautilus), xe mỏ biến thể, xô cá. ---
+    // Giáp xích vanilla: 2/5/4/1, bền bằng sắt (165/240/225/195).
+    chainmail_helmet: { id: 'chainmail_helmet', name: 'Mũ xích', color: '#9e9e9e', icon: 'MX', kind: 'armor', armor: 2, armorSlot: 'helmet', toughness: 0, durability: 165 },
+    chainmail_chestplate: { id: 'chainmail_chestplate', name: 'Áo xích', color: '#9e9e9e', icon: 'AX', kind: 'armor', armor: 5, armorSlot: 'chestplate', toughness: 0, durability: 240 },
+    chainmail_leggings: { id: 'chainmail_leggings', name: 'Quần xích', color: '#9e9e9e', icon: 'QX', kind: 'armor', armor: 4, armorSlot: 'leggings', toughness: 0, durability: 225 },
+    chainmail_boots: { id: 'chainmail_boots', name: 'Giày xích', color: '#9e9e9e', icon: 'GX', kind: 'armor', armor: 1, armorSlot: 'boots', toughness: 0, durability: 195 },
+    // Đồ đồng 1.21.9: sát thương = đá, tốc độ 5, cấp đào 1 (đá), bền 190;
+    // giáp đồng 2/4/3/1, bền 121/176/165/143.
+    copper_sword: { id: 'copper_sword', name: 'Kiếm đồng', color: '#b87333', icon: 'CS', damage: 5, kind: 'sword', tier: 1, durability: 190 },
+    copper_pickaxe: { id: 'copper_pickaxe', name: 'Cúp đồng', color: '#b87333', icon: 'CP', damage: 3, kind: 'pickaxe', tier: 1, speed: 5, durability: 190 },
+    copper_axe: { id: 'copper_axe', name: 'Rìu đồng', color: '#b87333', icon: 'CA2', damage: 9, kind: 'axe', tier: 1, speed: 5, durability: 190 },
+    copper_shovel: { id: 'copper_shovel', name: 'Xẻng đồng', color: '#b87333', icon: 'CV', damage: 3.5, kind: 'shovel', tier: 1, speed: 5, durability: 190 },
+    copper_hoe: { id: 'copper_hoe', name: 'Cuốc đồng', color: '#b87333', icon: 'CH', damage: 1, kind: 'hoe', tier: 1, speed: 5, durability: 190 },
+    copper_helmet: { id: 'copper_helmet', name: 'Mũ đồng', color: '#b87333', icon: 'MH2', kind: 'armor', armor: 2, armorSlot: 'helmet', toughness: 0, durability: 121 },
+    copper_chestplate: { id: 'copper_chestplate', name: 'Áo đồng', color: '#b87333', icon: 'AC', kind: 'armor', armor: 4, armorSlot: 'chestplate', toughness: 0, durability: 176 },
+    copper_leggings: { id: 'copper_leggings', name: 'Quần đồng', color: '#b87333', icon: 'QC', kind: 'armor', armor: 3, armorSlot: 'leggings', toughness: 0, durability: 165 },
+    copper_boots: { id: 'copper_boots', name: 'Giày đồng', color: '#b87333', icon: 'GC', kind: 'armor', armor: 1, armorSlot: 'boots', toughness: 0, durability: 143 },
+    // Giáo 1.21.11: sát thương đâm vanilla (gỗ 1 / vàng 1 / đá 2 / đồng 2 /
+    // sắt 3 / kim cương 4 / netherite 5), chargeMult = hệ số xung kích.
+    wooden_spear: { id: 'wooden_spear', name: 'Giáo gỗ', color: '#a1887f', icon: 'GS2', damage: 1, kind: 'spear', durability: 59, chargeMult: 0.7 },
+    stone_spear: { id: 'stone_spear', name: 'Giáo đá', color: '#9e9e9e', icon: 'SS2', damage: 2, kind: 'spear', durability: 131, chargeMult: 0.82 },
+    copper_spear: { id: 'copper_spear', name: 'Giáo đồng', color: '#b87333', icon: 'CS2', damage: 2, kind: 'spear', durability: 190, chargeMult: 0.82 },
+    golden_spear: { id: 'golden_spear', name: 'Giáo vàng', color: '#ffd54f', icon: 'GS3', damage: 1, kind: 'spear', durability: 32, chargeMult: 0.7 },
+    iron_spear: { id: 'iron_spear', name: 'Giáo sắt', color: '#b0bec5', icon: 'IS', damage: 3, kind: 'spear', durability: 250, chargeMult: 0.95 },
+    diamond_spear: { id: 'diamond_spear', name: 'Giáo kim cương', color: '#4dd0e1', icon: 'DS2', damage: 4, kind: 'spear', durability: 1561, chargeMult: 1.075 },
+    netherite_spear: { id: 'netherite_spear', name: 'Giáo netherite', color: '#463a44', icon: 'NS2', damage: 5, kind: 'spear', durability: 2031, chargeMult: 1.2 },
+    // Giáp nautilus 1.21.11: mặc cho nautilus đã thuần (như giáp ngựa),
+    // KHÔNG chế được, chỉ loot rương biển; giáp 4/5/7/11/19, không bền.
+    copper_nautilus_armor: { id: 'copper_nautilus_armor', name: 'Giáp ốc anh vũ đồng', color: '#b87333', icon: 'NA2', kind: 'nautilus_armor', armorValue: 4, toughness: 0 },
+    iron_nautilus_armor: { id: 'iron_nautilus_armor', name: 'Giáp ốc anh vũ sắt', color: '#cfd8dc', icon: 'NA3', kind: 'nautilus_armor', armorValue: 5, toughness: 0 },
+    golden_nautilus_armor: { id: 'golden_nautilus_armor', name: 'Giáp ốc anh vũ vàng', color: '#ffd54f', icon: 'NA4', kind: 'nautilus_armor', armorValue: 7, toughness: 0 },
+    diamond_nautilus_armor: { id: 'diamond_nautilus_armor', name: 'Giáp ốc anh vũ kim cương', color: '#4dd0e1', icon: 'NA5', kind: 'nautilus_armor', armorValue: 11, toughness: 2 },
+    netherite_nautilus_armor: { id: 'netherite_nautilus_armor', name: 'Giáp ốc anh vũ netherite', color: '#463a44', icon: 'NA6', kind: 'nautilus_armor', armorValue: 19, toughness: 3 },
+    // Xe mỏ biến thể (kind 'minecart', variant phân biệt hành vi).
+    chest_minecart: { id: 'chest_minecart', name: 'Xe mỏ chở rương', color: '#8d6e63', icon: 'XC', kind: 'minecart', variant: 'chest' },
+    furnace_minecart: { id: 'furnace_minecart', name: 'Xe mỏ lò', color: '#616161', icon: 'XF', kind: 'minecart', variant: 'furnace' },
+    hopper_minecart: { id: 'hopper_minecart', name: 'Xe mỏ phễu', color: '#795548', icon: 'XH', kind: 'minecart', variant: 'hopper' },
+    tnt_minecart: { id: 'tnt_minecart', name: 'Xe mỏ TNT', color: '#e53935', icon: 'XT', kind: 'minecart', variant: 'tnt' },
+    command_block_minecart: { id: 'command_block_minecart', name: 'Xe mỏ khối lệnh', color: '#ef6c00', icon: 'XK', kind: 'minecart', variant: 'command_block' },
+    // Xô cá (múc cá sống bằng xô nước, thả ra được cá sống).
+    axolotl_bucket: { id: 'axolotl_bucket', name: 'Xô Axolotl', color: '#f48fb1', icon: 'XA', kind: 'bucket' },
+    cod_bucket: { id: 'cod_bucket', name: 'Xô cá tuyết', color: '#ff7043', icon: 'XB', kind: 'bucket' },
+    salmon_bucket: { id: 'salmon_bucket', name: 'Xô cá hồi', color: '#e53935', icon: 'XS', kind: 'bucket' },
+    tropical_fish_bucket: { id: 'tropical_fish_bucket', name: 'Xô cá nhiệt đới', color: '#fdd835', icon: 'XN', kind: 'bucket' },
+    pufferfish_bucket: { id: 'pufferfish_bucket', name: 'Xô cá nóc', color: '#e6c34a', icon: 'XP', kind: 'bucket' },
+    // Gậy điều khiển thú cưỡi + dây cương ghast + ma-nơ-canh + gậy gỡ lỗi.
+    carrot_on_a_stick: { id: 'carrot_on_a_stick', name: 'Cà rốt trên gậy', color: '#ff7f2a', icon: 'CG', kind: 'carrot_on_a_stick', durability: 25 },
+    warped_fungus_on_a_stick: { id: 'warped_fungus_on_a_stick', name: 'Nấm Warped trên gậy', color: '#00acc1', icon: 'WG', kind: 'warped_fungus_on_a_stick', durability: 100 },
+    harness: { id: 'harness', name: 'Dây cương Ghast', color: '#f5f5f5', icon: 'HA', kind: 'harness' },
+    mannequin: { id: 'mannequin', name: 'Ma-nơ-canh', color: '#d7ccc8', icon: 'MN2', kind: 'mannequin' },
+    debug_stick: { id: 'debug_stick', name: 'Gậy gỡ lỗi', color: '#00e5ff', icon: 'DG', kind: 'debug_stick' }
 };
 
 const LIGHTER_ITEM = SPECIAL_ITEMS.lighter;
@@ -1226,7 +1347,7 @@ const BLOCK_HARDNESS = {
     [BLOCK_TYPES.MELON]: 1.0, [BLOCK_TYPES.HAY]: 0.5, [BLOCK_TYPES.BOOKSHELF]: 1.5,
     [BLOCK_TYPES.WOOL]: 0.8, [BLOCK_TYPES.CAMPFIRE]: 2.0, [BLOCK_TYPES.BED]: 0.2,
     [BLOCK_TYPES.CACTUS]: 0.4,
-    [34]: 1.4, [35]: 0.6, [36]: 0.6, [37]: 1.6, [38]: 1.6, [39]: 1.5, [40]: 1.5, [41]: 1.1, [42]: 1.1, [43]: 0.6, [44]: 0.6, [45]: 1.4, [46]: 1.6, [47]: 1.6, [48]: 1.5, [49]: 1.5, [50]: 0.5, [51]: 0.5, [52]: 1.0, [54]: 0.6, [55]: 0.6, [56]: 0.55, [57]: 0.6, [58]: 0.6, [59]: 1.1, [60]: 1.1, [61]: 1.1, [62]: 1.1, [63]: 1.1, [64]: 1.5, [65]: 1.5, [66]: 1.5, [67]: 1.4, [68]: 1.4, [69]: 1.4, [70]: 1.4, [71]: 1.4, [72]: 0.55, [73]: 0.6, [74]: 0.6, [75]: 0.6, [76]: 0.6, [77]: 0.6, [78]: 1.6, [79]: 1.8, [80]: 1.6, [81]: 5.0, [82]: 5.0, [83]: 1.8, [84]: 1.8, [85]: 1.8, [86]: 1.8, [87]: 1.8, [88]: 1.8, [89]: 1.2, [90]: 0.4, [91]: 0.4, [92]: 0.8, [93]: 0.8, [94]: 1.5, [95]: 1.5, [96]: 1.5, [97]: 1.5, [98]: 1.6, [99]: 1.5, [100]: 1.4, [1003]: 5.0, [1004]: 5.0, [1005]: 2.0, [1006]: 0.6, [1007]: 0.6, [1008]: 3.5, [1009]: 50.0, [1010]: 3.0, [1011]: 0.6, [1012]: 0.6, [1013]: 0.6, [1014]: 0.6, [1015]: 0.6, [1016]: 0.6, [1017]: 0.6, [1018]: 0.6, [1019]: 0.6, [1020]: 0.6, [1021]: 0.0, [1022]: 0.6, [1023]: 0.3, [1024]: 0.0, [1025]: 1.5, [1026]: 0.6, [1027]: 1.6, [1028]: 0.0, [1029]: 0.0, [1030]: 0.0, [1031]: 1.0, [1032]: 1.6, [1033]: 1.6, [1034]: 1.5, [1035]: 1.5, [1036]: 1.5, [1037]: 1.5, [1038]: 0.5, [1039]: 0.5, [1040]: 0.5, [1041]: 1.0, [1042]: 1.0, [1043]: 1.0, [1044]: 1.0, [1045]: 1.6, [1046]: 0.2, [1047]: 0.3, [1048]: 0.2, [1049]: 1.5, [1050]: 1.6, [1051]: 1.6, [1052]: 1.6, [1053]: 50.0, [1054]: 1.8, [1055]: 0.3, [1056]: 1.5, [1057]: 1.5, [1058]: 2.0, [1059]: 0.2, [1060]: 0.5, [1061]: 0.5, [1062]: 3.0, [1063]: 2.0, [1064]: 2.0, [1065]: 1.0, [1066]: 2.0, [1067]: 2.0, [1068]: 2.0, [1069]: 2.0, [1070]: 0.5, [1071]: 0.5, [1072]: 1.0, [1073]: 2.0, [1074]: 2.0, [1075]: 3.0, [1076]: 2.0, [1077]: 2.0, [1078]: 2.0, [1079]: 2.0, [1080]: 0, [1081]: 0, [1082]: 0.5, [1083]: 1.25, [1084]: 1.25, [1085]: 1.25, [1086]: 1.25, [1087]: 1.5, [1088]: 0.1, [1089]: 1.0, [1090]: 2.0, [1091]: 1.5, [1092]: 0.5, [1093]: 1.5, [1094]: 1.5, [1095]: 1.5, [1096]: 1.5, [1097]: 1.5, [1098]: 1.5, [1099]: 1.5, [1100]: 1.5, [1101]: 1.5, [1102]: 1.5, [1103]: 1.5, [1104]: 1.5, [1105]: 0, [1106]: 3.5, [1107]: 3.5, [1108]: 3.5, [1109]: 3.5, [1110]: 4.0, [1111]: 0.2, [1112]: 5.0, [1113]: 1.5, [1114]: 2.5, [1115]: 2.5, [1116]: 0.3, [1117]: 3.0, [1118]: 3.0, [1119]: 3.0, [1120]: 0, [1121]: 3.0, [1122]: 3.5, [1123]: 1.0, [1124]: 2.0, [1125]: 0, [1126]: 1.0, [1127]: 2.0, [1128]: 0, [1129]: 50.0, [1130]: 0.8, [1131]: 0.8, [1132]: 2.0, [1133]: 1.5, [1134]: 1.5, [1135]: 0, [1136]: 0, [1137]: 0, [1138]: 0, [1139]: 0, [1140]: 0, [1141]: 3.5, [1142]: 3.5, [1143]: 3.5, [1144]: 3.5, [1145]: 3.5, [1146]: 3.5, [1147]: 3.5, [1148]: 0.65, [1149]: 2.0, [1150]: 1.0, [1151]: 1.0, [1152]: 0, [1153]: 0.3, [1154]: 3.0, [1155]: 3.0, [1156]: 2.5, [1157]: 3.0, [1158]: 3.0, [1159]: 3.0, [1160]: 3.0, [1161]: 3.0, [1162]: 3.0, [1163]: 0, [1164]: 0.2, [1165]: 2.0, [1166]: 0.3, [1167]: 0.3, [1168]: 10.0, [1169]: 0.5, [1170]: 0.5, [1171]: 0.75, [1172]: 0.75, [1173]: 0.75, [1174]: 5.0, [1175]: 0.3, [1176]: 2.0, [1177]: 1.5, [1178]: 0, [1179]: 0.5, [1180]: 0.7, [1181]: 2.0, [1182]: 1.5, [1183]: 0.5, [1184]: 2.0, [1185]: 2.0, [1186]: 2.0, [1187]: 1.5, [1188]: 0.7, [1189]: 2.0, [1190]: 0, [1191]: 0, [1192]: 2.0, [1193]: 0.3, [1194]: 0, [1195]: 3.0, [1196]: 3.0, [1197]: 2.5, [1198]: 3.0, [1199]: 3.0, [1200]: 3.0, [1201]: 3.0, [1202]: 3.0, [1203]: 3.0, [1204]: 1.0, [1205]: 0.2, [1206]: 0.1, [1207]: 0.5, [1208]: 0.5, [1209]: 0.5, [1210]: 3.0, [1211]: 2.0, [1212]: 2.0, [1213]: 1.0, [1214]: 0.2, [1215]: 2.0, [1216]: 2.0, [1217]: 0.5, [1218]: 0, [1219]: 1.0, [1220]: 2.0, [1221]: 2.0, [1222]: 3.0, [1223]: 2.0, [1224]: 0.3, [1225]: 1.0, [1226]: 0, [1227]: 1.0, [1228]: 2.0, [1229]: 2.0, [1230]: 2.0, [1231]: 0.5, [1232]: 0.5, [1233]: 1.5, [1234]: 1.5, [1235]: 1.5, [1236]: 0.5, [1237]: 0.5, [1238]: 0.5, [1239]: 2.0, [1240]: 2.0, [1241]: 1.0, [1242]: 0.2, [1243]: 0.5, [1244]: 0, [1245]: 1.0, [1246]: 3.0, [1247]: 2.0, [1248]: 0, [1249]: 0, [1250]: 0, [1251]: 0, [1252]: 0, [1253]: 0, [1254]: 0, [1255]: 0, [1256]: 0, [1257]: 0, [1258]: 0, [1259]: 0, [1260]: 0, [1261]: 0, [1262]: 0, [1263]: 0, [1264]: 0, [1265]: 0, [1266]: 0, [1267]: 0, [1268]: 0, [1269]: 1.5, [1270]: 1.5, [1271]: 1.5, [1272]: 2.0, [1273]: 2.0, [1274]: 2.0, [1275]: 2.0, [1276]: 1.5, [1277]: 1.5, [1278]: 1.5, [1279]: 1.5, [1280]: 1.5, [1281]: 0, [1282]: 0.5, [1283]: 0, [1284]: 1.0, [1285]: 1.0, [1286]: 2.0, [1287]: 2.0, [1288]: 2.0, [1289]: 2.0, [1290]: 2.0, [1291]: 2.0, [1292]: 2.0, [1293]: 1.5, [1294]: 2.0, [1295]: 2.0, [1296]: 2.0, [1297]: 2.0, [1298]: 2.0, [1299]: 2.0, [1300]: 2.0, [1301]: 2.0, [1302]: 2.0, [1303]: 2.0, [1304]: 2.0, [1305]: 2.0, [1306]: 2.0, [1307]: 2.0, [1308]: 2.0, [1309]: 2.0, [1310]: 2.0, [1311]: 2.0, [1312]: 0, [1313]: 0, [1314]: 0, [1315]: 1.25, [1316]: 0, [1317]: 1.5, [1318]: 1.5, [1319]: 1.5, [1320]: 1.5, [1321]: 1.5, [1322]: 1.5, [1323]: 0.5, [1324]: 0.3, [1325]: 2.0, [1326]: 0, [1327]: 1.0, [1328]: 2.0, [1329]: 0, [1330]: 3.0, [1331]: 3.0, [1332]: 2.5, [1333]: 3.0, [1334]: 3.0, [1335]: 3.0, [1336]: 3.0, [1337]: 3.0, [1338]: 3.0, [1339]: 3.0, [1340]: 3.0, [1341]: 2.5, [1342]: 3.0, [1343]: 3.0, [1344]: 3.0, [1345]: 3.0, [1346]: 3.0, [1347]: 3.0, [1348]: 3.0, [1349]: 3.0, [1350]: 3.0, [1351]: 2.5, [1352]: 3.0, [1353]: 3.0, [1354]: 3.0, [1355]: 3.0, [1356]: 3.0, [1357]: 3.0, [1358]: 3.0, [1359]: 3.0, [1360]: 3.0, [1361]: 2.5, [1362]: 3.0, [1363]: 3.0, [1364]: 3.0, [1365]: 3.0, [1366]: 3.0, [1367]: 3.0, [1368]: 3.0, [1369]: 3.0, [1370]: 2.5, [1371]: 3.0, [1372]: 3.0, [1373]: 3.0, [1374]: 3.0, [1375]: 3.0, [1376]: 3.0, [1377]: 0, [1378]: 1.0, [1379]: 1.0, [31]: 0.2, [32]: 0.2,
+    [34]: 1.4, [35]: 0.6, [36]: 0.6, [37]: 1.6, [38]: 1.6, [39]: 1.5, [40]: 1.5, [41]: 1.1, [42]: 1.1, [43]: 0.6, [44]: 0.6, [45]: 1.4, [46]: 1.6, [47]: 1.6, [48]: 1.5, [49]: 1.5, [50]: 0.5, [51]: 0.5, [52]: 1.0, [54]: 0.6, [55]: 0.6, [56]: 0.55, [57]: 0.6, [58]: 0.6, [59]: 1.1, [60]: 1.1, [61]: 1.1, [62]: 1.1, [63]: 1.1, [64]: 1.5, [65]: 1.5, [66]: 1.5, [67]: 1.4, [68]: 1.4, [69]: 1.4, [70]: 1.4, [71]: 1.4, [72]: 0.55, [73]: 0.6, [74]: 0.6, [75]: 0.6, [76]: 0.6, [77]: 0.6, [78]: 1.6, [79]: 1.8, [80]: 1.6, [81]: 5.0, [82]: 5.0, [83]: 1.8, [84]: 1.8, [85]: 1.8, [86]: 1.8, [87]: 1.8, [88]: 1.8, [89]: 1.2, [90]: 0.4, [91]: 0.4, [92]: 0.8, [93]: 0.8, [94]: 1.5, [95]: 1.5, [96]: 1.5, [97]: 1.5, [98]: 1.6, [99]: 1.5, [100]: 1.4, [1003]: 5.0, [1004]: 5.0, [1005]: 2.0, [1006]: 0.6, [1007]: 0.6, [1008]: 3.5, [1009]: 50.0, [1010]: 3.0, [1011]: 0.6, [1012]: 0.6, [1013]: 0.6, [1014]: 0.6, [1015]: 0.6, [1016]: 0.6, [1017]: 0.6, [1018]: 0.6, [1019]: 0.6, [1020]: 0.6, [1021]: 0.0, [1022]: 0.6, [1023]: 0.3, [1024]: 0.0, [1025]: 1.5, [1026]: 0.6, [1027]: 1.6, [1028]: 0.0, [1029]: 0.0, [1030]: 0.0, [1031]: 1.0, [1032]: 1.6, [1033]: 1.6, [1034]: 1.5, [1035]: 1.5, [1036]: 1.5, [1037]: 1.5, [1038]: 0.5, [1039]: 0.5, [1040]: 0.5, [1041]: 1.0, [1042]: 1.0, [1043]: 1.0, [1044]: 1.0, [1045]: 1.6, [1046]: 0.2, [1047]: 0.3, [1048]: 0.2, [1049]: 1.5, [1050]: 1.6, [1051]: 1.6, [1052]: 1.6, [1053]: 50.0, [1054]: 1.8, [1055]: 0.3, [1056]: 1.5, [1057]: 1.5, [1058]: 2.0, [1059]: 0.2, [1060]: 0.5, [1061]: 0.5, [1062]: 3.0, [1063]: 2.0, [1064]: 2.0, [1065]: 1.0, [1066]: 2.0, [1067]: 2.0, [1068]: 2.0, [1069]: 2.0, [1070]: 0.5, [1071]: 0.5, [1072]: 1.0, [1073]: 2.0, [1074]: 2.0, [1075]: 3.0, [1076]: 2.0, [1077]: 2.0, [1078]: 2.0, [1079]: 2.0, [1080]: 0, [1081]: 0, [1082]: 0.5, [1083]: 1.25, [1084]: 1.25, [1085]: 1.25, [1086]: 1.25, [1087]: 1.5, [1088]: 0.1, [1089]: 1.0, [1090]: 2.0, [1091]: 1.5, [1092]: 0.5, [1093]: 1.5, [1094]: 1.5, [1095]: 1.5, [1096]: 1.5, [1097]: 1.5, [1098]: 1.5, [1099]: 1.5, [1100]: 1.5, [1101]: 1.5, [1102]: 1.5, [1103]: 1.5, [1104]: 1.5, [1105]: 0, [1106]: 3.5, [1107]: 3.5, [1108]: 3.5, [1109]: 3.5, [1110]: 4.0, [1111]: 0.2, [1112]: 5.0, [1113]: 1.5, [1114]: 2.5, [1115]: 2.5, [1116]: 0.3, [1117]: 3.0, [1118]: 3.0, [1119]: 3.0, [1120]: 0, [1121]: 3.0, [1122]: 3.5, [1123]: 1.0, [1124]: 2.0, [1125]: 0, [1126]: 1.0, [1127]: 2.0, [1128]: 0, [1129]: 50.0, [1130]: 0.8, [1131]: 0.8, [1132]: 2.0, [1133]: 1.5, [1134]: 1.5, [1135]: 0, [1136]: 0, [1137]: 0, [1138]: 0, [1139]: 0, [1140]: 0, [1141]: 3.5, [1142]: 3.5, [1143]: 3.5, [1144]: 3.5, [1145]: 3.5, [1146]: 3.5, [1147]: 3.5, [1148]: 0.65, [1149]: 2.0, [1150]: 1.0, [1151]: 1.0, [1152]: 0, [1153]: 0.3, [1154]: 3.0, [1155]: 3.0, [1156]: 2.5, [1157]: 3.0, [1158]: 3.0, [1159]: 3.0, [1160]: 3.0, [1161]: 3.0, [1162]: 3.0, [1163]: 0, [1164]: 0.2, [1165]: 2.0, [1166]: 0.3, [1167]: 0.3, [1168]: 10.0, [1169]: 0.5, [1170]: 0.5, [1171]: 0.75, [1172]: 0.75, [1173]: 0.75, [1174]: 5.0, [1175]: 0.3, [1176]: 2.0, [1177]: 1.5, [1178]: 0, [1179]: 0.5, [1180]: 0.7, [1181]: 2.0, [1182]: 1.5, [1183]: 0.5, [1184]: 2.0, [1185]: 2.0, [1186]: 2.0, [1187]: 1.5, [1188]: 0.7, [1189]: 2.0, [1190]: 0, [1191]: 0, [1192]: 2.0, [1193]: 0.3, [1194]: 0, [1195]: 3.0, [1196]: 3.0, [1197]: 2.5, [1198]: 3.0, [1199]: 3.0, [1200]: 3.0, [1201]: 3.0, [1202]: 3.0, [1203]: 3.0, [1204]: 1.0, [1205]: 0.2, [1206]: 0.1, [1207]: 0.5, [1208]: 0.5, [1209]: 0.5, [1210]: 3.0, [1211]: 2.0, [1212]: 2.0, [1213]: 1.0, [1214]: 0.2, [1215]: 2.0, [1216]: 2.0, [1217]: 0.5, [1218]: 0, [1219]: 1.0, [1220]: 2.0, [1221]: 2.0, [1222]: 3.0, [1223]: 2.0, [1224]: 0.3, [1225]: 1.0, [1226]: 0, [1227]: 1.0, [1228]: 2.0, [1229]: 2.0, [1230]: 2.0, [1231]: 0.5, [1232]: 0.5, [1233]: 1.5, [1234]: 1.5, [1235]: 1.5, [1236]: 0.5, [1237]: 0.5, [1238]: 0.5, [1239]: 2.0, [1240]: 2.0, [1241]: 1.0, [1242]: 0.2, [1243]: 0.5, [1244]: 0, [1245]: 1.0, [1246]: 3.0, [1247]: 2.0, [1248]: 0, [1249]: 0, [1250]: 0, [1251]: 0, [1252]: 0, [1253]: 0, [1254]: 0, [1255]: 0, [1256]: 0, [1257]: 0, [1258]: 0, [1259]: 0, [1260]: 0, [1261]: 0, [1262]: 0, [1263]: 0, [1264]: 0, [1265]: 0, [1266]: 0, [1267]: 0, [1268]: 0, [1269]: 1.5, [1270]: 1.5, [1271]: 1.5, [1272]: 2.0, [1273]: 2.0, [1274]: 2.0, [1275]: 2.0, [1276]: 1.5, [1277]: 1.5, [1278]: 1.5, [1279]: 1.5, [1280]: 1.5, [1281]: 0, [1282]: 0.5, [1283]: 0, [1284]: 1.0, [1285]: 1.0, [1286]: 2.0, [1287]: 2.0, [1288]: 2.0, [1289]: 2.0, [1290]: 2.0, [1291]: 2.0, [1292]: 2.0, [1293]: 1.5, [1294]: 2.0, [1295]: 2.0, [1296]: 2.0, [1297]: 2.0, [1298]: 2.0, [1299]: 2.0, [1300]: 2.0, [1301]: 2.0, [1302]: 2.0, [1303]: 2.0, [1304]: 2.0, [1305]: 2.0, [1306]: 2.0, [1307]: 2.0, [1308]: 2.0, [1309]: 2.0, [1310]: 2.0, [1311]: 2.0, [1312]: 0, [1313]: 0, [1314]: 0, [1315]: 1.25, [1316]: 0, [1317]: 1.5, [1318]: 1.5, [1319]: 1.5, [1320]: 1.5, [1321]: 1.5, [1322]: 1.5, [1323]: 0.5, [1324]: 0.3, [1325]: 2.0, [1326]: 0, [1327]: 1.0, [1328]: 2.0, [1329]: 0, [1330]: 3.0, [1331]: 3.0, [1332]: 2.5, [1333]: 3.0, [1334]: 3.0, [1335]: 3.0, [1336]: 3.0, [1337]: 3.0, [1338]: 3.0, [1339]: 3.0, [1340]: 3.0, [1341]: 2.5, [1342]: 3.0, [1343]: 3.0, [1344]: 3.0, [1345]: 3.0, [1346]: 3.0, [1347]: 3.0, [1348]: 3.0, [1349]: 3.0, [1350]: 3.0, [1351]: 2.5, [1352]: 3.0, [1353]: 3.0, [1354]: 3.0, [1355]: 3.0, [1356]: 3.0, [1357]: 3.0, [1358]: 3.0, [1359]: 3.0, [1360]: 3.0, [1361]: 2.5, [1362]: 3.0, [1363]: 3.0, [1364]: 3.0, [1365]: 3.0, [1366]: 3.0, [1367]: 3.0, [1368]: 3.0, [1369]: 3.0, [1370]: 2.5, [1371]: 3.0, [1372]: 3.0, [1373]: 3.0, [1374]: 3.0, [1375]: 3.0, [1376]: 3.0, [1377]: 0, [1378]: 1.0, [1379]: 1.0, [1380]: 0.3, [1381]: 0.3, [1382]: 0.3, [1383]: 0.3, [1384]: 0.3, [1385]: 0.3, [1386]: 0.3, [1387]: 0.3, [1388]: 0.3, [1389]: 0.3, [1390]: 0.3, [1391]: 0.3, [1392]: 0.3, [1393]: 0.3, [1394]: 0.3, [1395]: 0.3, [1396]: 3.0, [1397]: 3.0, [1398]: 3.0, [1399]: 2.0, [1400]: 2.0, [1401]: 2.0, [1402]: 1.5, [1403]: 1.5, [1404]: 1.5, [1405]: 2.0, [1406]: 2.0, [1407]: 2.0, [1408]: 1.5, [1409]: 1.5, [1410]: 1.5, [1411]: 1.5, [1412]: 0.8, [1413]: 3.0, [1414]: 1.5, [1415]: 0, [1416]: 0, [1417]: 2.0, [1418]: 1.5, [1419]: 0, [1420]: 1.5, [1421]: 0.3, [1422]: 3.0, [1423]: 3.0, [1424]: 3.0, [1425]: 0, [1426]: 0, [31]: 0.2, [32]: 0.2,
     // Vòng 17: khối kỹ thuật — độ cứng 0 (Sáng tạo phá tức thì; Sinh tồn
     // bị chặn riêng bằng SURVIVAL_UNBREAKABLE_TYPES, không qua độ cứng).
     [994]: 0, [995]: 0, [996]: 0, [997]: 0, [998]: 0, [999]: 0, [1000]: 0
@@ -1567,7 +1688,11 @@ const BLOCK_FAM = { 1:'grass', 2:'dirt', 3:'stone', 4:'wood', 5:'leaves', 6:'sto
   1352:'door', 1353:'metal', 1354:'trapdoor', 1355:'metal', 1356:'slab', 1357:'stairs', 1358:'metal', 1359:'metal',
   1360:'metal', 1361:'chest', 1362:'door', 1363:'metal', 1364:'trapdoor', 1365:'metal', 1366:'slab', 1367:'stairs',
   1368:'metal', 1369:'metal', 1370:'chest', 1371:'door', 1372:'metal', 1373:'trapdoor', 1374:'metal', 1375:'slab',
-  1376:'stairs', 1377:'plant', 1378:'functional', 1379:'functional' };
+  1376:'stairs', 1377:'plant', 1378:'functional', 1379:'functional',
+  // Vòng 17 (r17-items): họ block mới 1380-1426.
+  1380:'glass', 1381:'glass', 1382:'glass', 1383:'glass', 1384:'glass', 1385:'glass', 1386:'glass', 1387:'glass', 1388:'glass', 1389:'glass', 1390:'glass', 1391:'glass', 1392:'glass', 1393:'glass', 1394:'glass', 1395:'glass',
+  1396:'slab', 1397:'stairs', 1398:'wall', 1399:'slab', 1400:'stairs', 1401:'wall', 1402:'slab', 1403:'stairs', 1404:'wall', 1405:'slab', 1406:'stairs', 1407:'wall', 1408:'slab', 1409:'stairs', 1410:'wall',
+  1411:'stone', 1412:'stone', 1413:'stone', 1414:'stone', 1415:'sapling', 1416:'plant', 1417:'slab', 1418:'stone', 1419:'plant', 1420:'amethyst', 1421:'glass', 1422:'metal', 1423:'metal', 1424:'metal', 1425:'crop', 1426:'crop' };
 const GENERATED_FAM_PAT = {};
 for (let i = 0; i < GENERATED_BLOCK_DATA.length; i++) {
     const [key, name, color, hard, fam, pat] = GENERATED_BLOCK_DATA[i];
@@ -2795,10 +2920,10 @@ const TWO_BY_TWO_ANIMALS = ['armadillo', 'axolotl', 'bee', 'camel', 'cat', 'chic
 const BALANCED_DIET_FOODS = ['apple', 'baked_potato', 'beetroot', 'beetroot_soup', 'bread', 'carrot', 'chorus_fruit', 'cooked_chicken', 'cooked_cod', 'cooked_mutton', 'cooked_porkchop', 'cooked_rabbit', 'cooked_salmon', 'cookie', 'dried_kelp', 'enchanted_golden_apple', 'glow_berries', 'golden_apple', 'golden_carrot', 'honey_bottle', 'melon_slice', 'mushroom_stew', 'poisonous_potato', 'potato', 'pufferfish', 'pumpkin_pie', 'rabbit_stew', 'raw_beef', 'raw_chicken', 'raw_cod', 'raw_mutton', 'raw_porkchop', 'raw_rabbit', 'raw_salmon', 'rotten_flesh', 'spider_eye', 'steak', 'suspicious_stew', 'sweet_berries', 'tropical_fish'];
 // Vòng 17 (A11): đồ ăn trong game ứng với key vanilla của A Balanced Diet
 // (game dùng key riêng: berries = sweet berries, pufferfish_item = pufferfish).
-const GAME_FOOD_TO_DIET = { berries: 'sweet_berries', pufferfish_item: 'pufferfish' };
+const GAME_FOOD_TO_DIET = { berries: 'sweet_berries', pufferfish_item: 'pufferfish', beef: 'raw_beef', cooked_beef: 'steak', chicken: 'raw_chicken', cod: 'raw_cod', mutton: 'raw_mutton', porkchop: 'raw_porkchop', rabbit: 'raw_rabbit', salmon: 'raw_salmon', rottenFlesh: 'rotten_flesh' };
 const FURIOUS_COCKTAIL_EFFECTS = ['fire_resistance', 'invisibility', 'jump_boost', 'night_vision', 'poison', 'regeneration', 'resistance', 'slow_falling', 'slowness', 'speed', 'strength', 'water_breathing', 'weakness', 'infested', 'oozing', 'weaving', 'wind_charged'];
 const ALL_EFFECTS_34 = ['absorption', 'bad_omen', 'blindness', 'breath_of_the_nautilus', 'conduit_power', 'darkness', 'dolphins_grace', 'fire_resistance', 'glowing', 'haste', 'hero_of_the_village', 'hunger', 'infested', 'invisibility', 'jump_boost', 'levitation', 'mining_fatigue', 'nausea', 'night_vision', 'oozing', 'poison', 'raid_omen', 'regeneration', 'resistance', 'slow_falling', 'slowness', 'speed', 'strength', 'trial_omen', 'water_breathing', 'weakness', 'weaving', 'wind_charged', 'wither'];
-const BREED_FOOD = { cow: 'wheat_item', sheep: 'wheat_item', pig: 'carrot', chicken: 'wheat_seeds', horse: 'golden_apple', rabbit: 'carrot', fox: 'berries', wolf: 'rawMeat', cat: 'raw_fish', panda: 'bamboo', bee: 'flower', frog: 'slimeball', axolotl: 'raw_fish', turtle: 'seagrass', goat: 'wheat_item', camel: 'wheat_item', donkey: 'golden_apple', mule: 'golden_apple', llama: 'wheat_item' };
+const BREED_FOOD = { cow: 'wheat_item', sheep: 'wheat_item', pig: 'carrot', chicken: 'wheat_seeds', horse: 'golden_apple', rabbit: 'carrot', fox: 'berries', wolf: 'beef', cat: 'cod', panda: 'bamboo', bee: 'flower', frog: 'slimeball', axolotl: 'tropical_fish', turtle: 'seagrass', goat: 'wheat_item', camel: 'wheat_item', donkey: 'golden_apple', mule: 'golden_apple', llama: 'wheat_item' };
 let unlockedAdvancements = new Set();
 try { unlockedAdvancements = new Set(JSON.parse(localStorage.getItem('mc_advancements') || '[]')); } catch (e) {}
 let visitedBiomes = new Set();
@@ -2855,6 +2980,10 @@ function unlockAdvancement(id) {
     if (gameRules.announceAdvancements) {
         showAdvancementToast(adv);
         showNotice(`🏆 Tiến bộ: ${adv.name}! (+${adv.xp} XP)`);
+        // Vòng 17 (r17-final-2 — tin thành tựu kiểu vanilla trong chat):
+        // "X đã đạt được thành tựu [Y]"; chơi mạng gửi lên server cho mọi người thấy.
+        showSystemChatMessage(`${myPlayerName} đã đạt được thành tựu [${adv.name}]`);
+        if (playMode === 'multiplayer') sendNetwork({ type: 'advancement', advId: id, advName: adv.name });
     }
     if (adv.xp) gainXP(adv.xp);
 }
@@ -3140,6 +3269,7 @@ function getBlockMaterial(type) {
 let audioCtx = null;
 
 let masterGainNode = null;
+let sfxGainNode = null; // Vòng 17 (r17-final-2): kênh hiệu ứng riêng (âm lượng SFX)
 function getAudioContext() {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return null;
@@ -3150,6 +3280,10 @@ function getAudioContext() {
         try { vol = gameSettings.volume; } catch (e) { /* gameSettings chưa khai báo (TDZ) — dùng mặc định */ }
         masterGainNode.gain.value = vol;
         masterGainNode.connect(audioCtx.destination);
+        // Vòng 17 (r17-final-2): kênh hiệu ứng riêng (âm lượng SFX tách khỏi nhạc).
+        sfxGainNode = audioCtx.createGain();
+        try { sfxGainNode.gain.value = (gameSettings.sfxVolume !== undefined ? gameSettings.sfxVolume : 0.8); } catch (e) { sfxGainNode.gain.value = 0.8; }
+        sfxGainNode.connect(masterGainNode);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
@@ -3158,6 +3292,12 @@ function setMasterVolume(v) {
     gameSettings.volume = v;
     saveGameSettings();
     if (masterGainNode) masterGainNode.gain.value = v;
+}
+// Vòng 17 (r17-final-2): áp âm lượng nhạc + hiệu ứng theo cài đặt
+// (nhạc = volume tổng × musicVolume × 0.5; hiệu ứng = volume tổng × sfxVolume).
+function applyVolumes() {
+    if (typeof musicGainNode !== 'undefined' && musicGainNode) musicGainNode.gain.value = 0.5 * (gameSettings.musicVolume !== undefined ? gameSettings.musicVolume : 0.8);
+    if (typeof sfxGainNode !== 'undefined' && sfxGainNode) sfxGainNode.gain.value = (gameSettings.sfxVolume !== undefined ? gameSettings.sfxVolume : 0.8);
 }
 // Trợ năng: cỡ chữ HUD, chế độ mù màu (đổi màu tim/đói + chớp đỏ thành vàng sọc),
 // giảm chuyển động (tắt rung/lắc/bob hẳn).
@@ -3233,7 +3373,7 @@ function startMusicLoop() {
         if (!ctx || !masterGainNode) return;
         if (!musicGainNode) {
             musicGainNode = ctx.createGain();
-            musicGainNode.gain.value = 0.5; // nhạc nhỏ hơn hẳn hiệu ứng
+            musicGainNode.gain.value = 0.5 * (gameSettings.musicVolume !== undefined ? gameSettings.musicVolume : 0.8); // nhạc nhỏ hơn hẳn hiệu ứng (r17-final-2: theo âm lượng nhạc)
             musicGainNode.connect(masterGainNode);
         }
         const now = performance.now();
@@ -3274,9 +3414,137 @@ function syncMusicBtn() {
     if (b) b.innerText = gameSettings.music ? '🎵 Nhạc nền: Bật' : '🔇 Nhạc nền: Tắt';
 }
 
+// --- Vòng 17 (âm thanh): helper tổng hợp tiếng ồn + nốt (WebAudio, không
+// dùng file Mojang). lastPlayedSound ghi tên âm vừa phát (để test/debug).
+let lastPlayedSound = null;
+function soundNoiseBurst(ctx, dest, { dur = 0.2, freq = 1000, q = 1, type = 'bandpass', gain = 0.3, slideTo = null, delay = 0 }) {
+    const t0 = ctx.currentTime + delay;
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(Math.max(20, freq), t0); f.Q.value = q;
+    if (slideTo) f.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(gain, t0); g.gain.exponentialRampToValueAtTime(0.01, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(dest); src.start(t0); src.stop(t0 + dur);
+}
+function soundTone(ctx, dest, { freq = 440, freq2 = null, dur = 0.1, wave = 'sine', gain = 0.2, delay = 0 }) {
+    const t0 = ctx.currentTime + delay;
+    const o = ctx.createOscillator(); o.type = wave; o.frequency.setValueAtTime(Math.max(20, freq), t0);
+    if (freq2) o.frequency.exponentialRampToValueAtTime(Math.max(20, freq2), t0 + dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(gain, t0); g.gain.exponentialRampToValueAtTime(0.01, t0 + dur);
+    o.connect(g); g.connect(dest); o.start(t0); o.stop(t0 + dur);
+}
+// --- Vòng 17 (âm thanh): tiếng theo chất liệu block (phá/đặt/bước).
+// Mỗi chất liệu 1 hồ sơ riêng (sóng + cao độ + tiếng ồn qua lọc) — đá nghe
+// trầm khô, gỗ kêu "cộp", cát xào xạc, kính leng keng, kim loại "keng".
+const MATERIAL_SOUND = {
+    stone: { wave: 'sawtooth', f0: 150, f1: 55, dur: 0.13, noise: 0.35, filter: 700 },
+    wood: { wave: 'triangle', f0: 320, f1: 140, dur: 0.11, noise: 0.2, filter: 1400 },
+    sand: { wave: 'sine', f0: 130, f1: 60, dur: 0.16, noise: 0.45, filter: 500 },
+    gravel: { wave: 'sine', f0: 110, f1: 50, dur: 0.15, noise: 0.5, filter: 900 },
+    dirt: { wave: 'sine', f0: 120, f1: 55, dur: 0.14, noise: 0.4, filter: 450 },
+    grass: { wave: 'sine', f0: 140, f1: 65, dur: 0.13, noise: 0.35, filter: 600 },
+    snow: { wave: 'sine', f0: 200, f1: 110, dur: 0.12, noise: 0.3, filter: 1800 },
+    glass: { wave: 'sine', f0: 1400, f1: 900, dur: 0.16, noise: 0.25, filter: 3500 },
+    metal: { wave: 'square', f0: 520, f1: 300, dur: 0.14, noise: 0.15, filter: 2500 },
+    leaves: { wave: 'triangle', f0: 420, f1: 260, dur: 0.1, noise: 0.35, filter: 2200 },
+    cloth: { wave: 'sine', f0: 260, f1: 150, dur: 0.1, noise: 0.3, filter: 900 },
+    ice: { wave: 'sine', f0: 900, f1: 500, dur: 0.14, noise: 0.2, filter: 3000 }
+};
+function materialKeyOf(type) {
+    const fam = blockFam(type);
+    if (fam === 'ore' || fam === 'redstone' || fam === 'stone') return 'stone';
+    if (fam === 'metal') return 'metal';
+    if (['wood', 'sand', 'dirt', 'grass', 'snow', 'glass', 'leaves', 'plant', 'wool', 'ice'].includes(fam)) {
+        if (fam === 'plant') return 'leaves';
+        if (fam === 'wool') return 'cloth';
+        return fam;
+    }
+    if (fam === 'tnt') return 'wood';
+    return 'stone';
+}
+// Phát tiếng phá/đặt/bước theo chất liệu block (bước nghe nhỏ hơn, đặt vừa).
+function playBlockSound(action, blockType) {
+    const key = materialKeyOf(blockType);
+    const vol = action === 'step' ? 0.4 : action === 'place' ? 0.75 : 1;
+    playSound('break_' + key, vol);
+}
+// Màu hạt vỡ block: lấy màu của block (BLOCK_DEFS có color), không thì xám.
+function blockColorHex(type) {
+    const def = BLOCK_DEFS[type];
+    return (def && def.color) || '#9e9e9e';
+}
+
+// --- Vòng 17 (âm thanh môi trường): vòng lặp mưa + tiếng theo hoàn cảnh ---
+// Vòng lặp mưa: 1 buffer ồn trắng lặp qua lọc thấp, bật/tắt theo thời tiết.
+let rainLoop = null; // {src, gain}
+let ambientNext = { portal: 0, cave: 0, fire: 0, swim: 0 };
+function startRainLoop() {
+    const ctx = getAudioContext();
+    if (!ctx || !masterGainNode || rainLoop) return;
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100;
+    const g = ctx.createGain(); g.gain.value = 0.09;
+    src.connect(f); f.connect(g); g.connect(masterGainNode);
+    src.start();
+    rainLoop = { src, gain: g };
+}
+function stopRainLoop() {
+    if (!rainLoop) return;
+    try { rainLoop.src.stop(); } catch (e) { /* đã dừng */ }
+    try { rainLoop.gain.disconnect(); } catch (e) { /* đã ngắt */ }
+    rainLoop = null;
+}
+// Gọi 1 lần/giây từ animate: mưa/cổng/hang/lửa/bơi theo vị trí người chơi.
+function tickAmbientSounds() {
+    if (!gameStarted || isDead) { if (rainLoop) stopRainLoop(); return; }
+    const now = performance.now();
+    const wantRain = weather.raining && currentDimension === 'overworld';
+    if (wantRain && !rainLoop) startRainLoop();
+    if (!wantRain && rainLoop) stopRainLoop();
+    const px = Math.floor(player.position.x), py = Math.floor(player.position.y - 1), pz = Math.floor(player.position.z);
+    if (now > ambientNext.portal) {
+        ambientNext.portal = now + 4000 + Math.random() * 5000;
+        let near = false;
+        for (let dx = -6; dx <= 6 && !near; dx++) for (let dy = -2; dy <= 3 && !near; dy++) for (let dz = -6; dz <= 6; dz++) {
+            if (blockAt(px + dx, py + dy, pz + dz) === BLOCK_TYPES.NETHER_PORTAL) { near = true; break; }
+        }
+        if (near) playSound('portal', 0.5);
+    }
+    if (now > ambientNext.cave) {
+        ambientNext.cave = now + 45000 + Math.random() * 75000;
+        if (py < 45 && blockAt(px, py + 3, pz)) playSound('cave', 0.7);
+    }
+    if (now > ambientNext.fire) {
+        ambientNext.fire = now + 3000;
+        let found = null;
+        if (typeof fireTimer !== 'undefined' && fireTimer > 0) found = 'fire';
+        if (!found) for (let dx = -5; dx <= 5 && !found; dx++) for (let dy = -2; dy <= 3 && !found; dy++) for (let dz = -5; dz <= 5; dz++) {
+            const t = blockAt(px + dx, py + dy, pz + dz);
+            if (t === BLOCK_TYPES.CAMPFIRE) found = 'fire';
+            else if (t === BLOCK_TYPES.LAVA) found = 'lava';
+        }
+        if (found) playSound(found, 0.4);
+    }
+    if (now > ambientNext.swim) {
+        const feetT = blockAt(px, py, pz);
+        const eyeT = blockAt(px, py + 1, pz);
+        const inWater = feetT === BLOCK_TYPES.WATER || eyeT === BLOCK_TYPES.WATER;
+        const moving = Math.hypot(player.velocity.x, player.velocity.z) > 0.6;
+        if (inWater && moving) { playSound('swim', 0.5); ambientNext.swim = now + 900; }
+    }
+}
+
 function playSound(type, vol = 1) {
     const ctx = getAudioContext();
     if (!ctx) return;
+    lastPlayedSound = type;
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -3286,7 +3554,7 @@ function playSound(type, vol = 1) {
     volGain.gain.value = Math.max(0, Math.min(1.2, vol));
     osc.connect(gain);
     gain.connect(volGain);
-    volGain.connect(masterGainNode || ctx.destination);
+    volGain.connect(sfxGainNode || masterGainNode || ctx.destination); // r17-final-2: hiệu ứng qua kênh SFX riêng
 
     const now = ctx.currentTime;
     if (type === 'break') {
@@ -3557,6 +3825,201 @@ function playSound(type, vol = 1) {
         gain.gain.exponentialRampToValueAtTime(0.01, now + p[3]);
         osc.start(now);
         osc.stop(now + p[3]);
+    } else if (type.startsWith('break_')) {
+        // Tiếng phá/đặt/bước theo chất liệu (xem MATERIAL_SOUND) — nhánh
+        // chính là tiếng tone + tiếng ồn qua lọc riêng từng chất liệu.
+        const m = MATERIAL_SOUND[type.slice(6)] || MATERIAL_SOUND.stone;
+        osc.type = m.wave;
+        osc.frequency.setValueAtTime(m.f0, now);
+        osc.frequency.exponentialRampToValueAtTime(m.f1, now + m.dur);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + m.dur);
+        osc.start(now);
+        osc.stop(now + m.dur);
+        soundNoiseBurst(ctx, volGain, { dur: m.dur, freq: m.filter, gain: m.noise });
+    } else if (type === 'splash') {
+        // Nhảy xuống nước: "bõm" — ồn qua lọc + tone rơi nhanh.
+        soundNoiseBurst(ctx, volGain, { dur: 0.25, freq: 900, slideTo: 300, gain: 0.4 });
+        soundTone(ctx, volGain, { freq: 500, freq2: 150, dur: 0.2, wave: 'sine', gain: 0.25 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'drink') {
+        // Uống thuốc/nước: 3 ngụm "ực" liên tiếp (khác tiếng ăn nhai).
+        for (let i = 0; i < 3; i++) soundTone(ctx, volGain, { freq: 320, freq2: 170, dur: 0.09, wave: 'sine', gain: 0.18, delay: i * 0.11 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'dig') {
+        // Xẻng chải/đào đất: xẻng xúc + đất rơi.
+        soundNoiseBurst(ctx, volGain, { dur: 0.14, freq: 500, gain: 0.35 });
+        soundTone(ctx, volGain, { freq: 130, freq2: 60, dur: 0.12, wave: 'sine', gain: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'click') {
+        // Bấm nút/UI: "tách" ngắn, cao.
+        soundTone(ctx, volGain, { freq: 1050, dur: 0.035, wave: 'square', gain: 0.12 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'throw') {
+        // Ném đồ: vù qua không khí.
+        soundNoiseBurst(ctx, volGain, { dur: 0.16, freq: 500, slideTo: 1400, gain: 0.22 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'bow') {
+        // Bắn cung: dây "tưng" + vút.
+        soundTone(ctx, volGain, { freq: 240, freq2: 90, dur: 0.12, wave: 'triangle', gain: 0.25 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.14, freq: 700, slideTo: 1800, gain: 0.18 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'chest') {
+        // Mở rương: bản lề gỗ két.
+        soundTone(ctx, volGain, { freq: 150, freq2: 95, dur: 0.22, wave: 'sawtooth', gain: 0.14 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.2, freq: 800, gain: 0.1 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'door') {
+        // Mở/đóng cửa: két gỗ + "cạch".
+        soundTone(ctx, volGain, { freq: 190, freq2: 120, dur: 0.16, wave: 'triangle', gain: 0.16 });
+        soundTone(ctx, volGain, { freq: 900, dur: 0.03, wave: 'square', gain: 0.1, delay: 0.16 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'anvil') {
+        // Đe: "keng" kim loại vang (2 hài + ồn kim loại).
+        soundTone(ctx, volGain, { freq: 1250, dur: 0.28, wave: 'square', gain: 0.16 });
+        soundTone(ctx, volGain, { freq: 830, dur: 0.22, wave: 'square', gain: 0.1 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.18, freq: 2800, type: 'bandpass', gain: 0.12 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'enchant') {
+        // Bàn phù phép: chuông ma thuật 3 nốt lên dần.
+        soundTone(ctx, volGain, { freq: 660, dur: 0.3, wave: 'sine', gain: 0.14 });
+        soundTone(ctx, volGain, { freq: 880, dur: 0.3, wave: 'sine', gain: 0.14, delay: 0.1 });
+        soundTone(ctx, volGain, { freq: 1320, dur: 0.35, wave: 'sine', gain: 0.12, delay: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'brew') {
+        // Pha thuốc: bong bóng sôi lục bục.
+        for (let i = 0; i < 4; i++) soundTone(ctx, volGain, { freq: 220 + Math.random() * 280, freq2: 120, dur: 0.07, wave: 'sine', gain: 0.12, delay: i * 0.09 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'fire') {
+        // Lửa cháy: lách tách (3 tiếng ồn ngắn ngẫu nhiên).
+        for (let i = 0; i < 3; i++) soundNoiseBurst(ctx, volGain, { dur: 0.05, freq: 1500 + Math.random() * 1500, gain: 0.16, delay: i * 0.09 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'lava') {
+        // Dung nham: "bụp" trầm + sủi.
+        for (let i = 0; i < 3; i++) soundTone(ctx, volGain, { freq: 95, freq2: 45, dur: 0.12, wave: 'sine', gain: 0.2, delay: i * 0.16 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.3, freq: 300, type: 'lowpass', gain: 0.12 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'waterflow' || type === 'rain') {
+        // Nước chảy / mưa rơi: ồn trắng qua lọc thấp, đều đều.
+        soundNoiseBurst(ctx, volGain, { dur: type === 'rain' ? 0.6 : 0.8, freq: 500, type: 'lowpass', gain: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'portal') {
+        // Cổng Nether: gầm trầm + lấp lánh cao.
+        soundTone(ctx, volGain, { freq: 55, dur: 1.0, wave: 'sine', gain: 0.22 });
+        soundTone(ctx, volGain, { freq: 110, freq2: 90, dur: 1.0, wave: 'triangle', gain: 0.1 });
+        soundTone(ctx, volGain, { freq: 1250, freq2: 900, dur: 0.4, wave: 'sine', gain: 0.05, delay: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'cave') {
+        // Hang động: gầm sâu + 1 giọt nước "tõm".
+        soundTone(ctx, volGain, { freq: 42, dur: 1.2, wave: 'sine', gain: 0.2 });
+        soundTone(ctx, volGain, { freq: 900, freq2: 280, dur: 0.18, wave: 'sine', gain: 0.12, delay: 0.7 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'swim') {
+        // Bơi: quạt nước 1 nhịp.
+        soundNoiseBurst(ctx, volGain, { dur: 0.2, freq: 600, slideTo: 250, gain: 0.22 });
+        soundTone(ctx, volGain, { freq: 240, freq2: 140, dur: 0.16, wave: 'sine', gain: 0.12 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'dive') {
+        // Lặn xuống: "bõm" sâu hơn splash.
+        soundNoiseBurst(ctx, volGain, { dur: 0.35, freq: 700, slideTo: 200, gain: 0.35 });
+        soundTone(ctx, volGain, { freq: 380, freq2: 110, dur: 0.3, wave: 'sine', gain: 0.22 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'villager') {
+        // Dân làng: "hừm" 2 nốt trầm (khác hẳn tiếng bò).
+        soundTone(ctx, volGain, { freq: 175, dur: 0.14, wave: 'sine', gain: 0.16 });
+        soundTone(ctx, volGain, { freq: 150, dur: 0.18, wave: 'sine', gain: 0.16, delay: 0.15 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'meow') {
+        // Mèo: "meo" lên rồi xuống.
+        soundTone(ctx, volGain, { freq: 650, freq2: 980, dur: 0.16, wave: 'sine', gain: 0.14 });
+        soundTone(ctx, volGain, { freq: 980, freq2: 480, dur: 0.18, wave: 'sine', gain: 0.14, delay: 0.16 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'buzz') {
+        // Ong: vo ve cao, rung.
+        soundTone(ctx, volGain, { freq: 190, dur: 0.3, wave: 'sawtooth', gain: 0.08 });
+        soundTone(ctx, volGain, { freq: 210, dur: 0.3, wave: 'sawtooth', gain: 0.06, delay: 0.05 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'croak') {
+        // Ếch: "ộp" 2 nhịp trầm.
+        soundTone(ctx, volGain, { freq: 115, dur: 0.09, wave: 'square', gain: 0.16 });
+        soundTone(ctx, volGain, { freq: 105, dur: 0.11, wave: 'square', gain: 0.16, delay: 0.13 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'blub') {
+        // Cá dưới nước: bong bóng "bụp bụp".
+        for (let i = 0; i < 3; i++) soundTone(ctx, volGain, { freq: 320 - i * 60, freq2: 140, dur: 0.07, wave: 'sine', gain: 0.13, delay: i * 0.08 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'squish') {
+        // Slime/mực: "bẹp" ướt.
+        soundNoiseBurst(ctx, volGain, { dur: 0.12, freq: 350, type: 'lowpass', gain: 0.3 });
+        soundTone(ctx, volGain, { freq: 160, freq2: 70, dur: 0.14, wave: 'sine', gain: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'chime') {
+        // Allay: leng keng nhẹ 2 nốt cao.
+        soundTone(ctx, volGain, { freq: 990, dur: 0.16, wave: 'sine', gain: 0.1 });
+        soundTone(ctx, volGain, { freq: 1320, dur: 0.2, wave: 'sine', gain: 0.09, delay: 0.09 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'snort') {
+        // Piglin: khịt mũi (ồn ngắn + trầm).
+        soundNoiseBurst(ctx, volGain, { dur: 0.08, freq: 900, gain: 0.22 });
+        soundTone(ctx, volGain, { freq: 135, freq2: 85, dur: 0.14, wave: 'square', gain: 0.14, delay: 0.05 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'growl') {
+        // Gấu/gấu trúc: gầm trầm rung 0.4s.
+        soundTone(ctx, volGain, { freq: 82, freq2: 60, dur: 0.4, wave: 'sawtooth', gain: 0.18 });
+        soundTone(ctx, volGain, { freq: 96, freq2: 70, dur: 0.35, wave: 'sawtooth', gain: 0.1, delay: 0.05 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'screech') {
+        // Phantom/Vex: rít cao.
+        soundTone(ctx, volGain, { freq: 1500, freq2: 650, dur: 0.32, wave: 'sawtooth', gain: 0.11 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'gurgle') {
+        // Drowned: ục ục dưới nước.
+        for (let i = 0; i < 3; i++) soundTone(ctx, volGain, { freq: 140 - i * 15, dur: 0.09, wave: 'sine', gain: 0.15, delay: i * 0.1 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'rattle') {
+        // Skeleton: xương lách cách (3 tiếng ồn ngắn qua lọc cao).
+        for (let i = 0; i < 3; i++) soundNoiseBurst(ctx, volGain, { dur: 0.04, freq: 2200, type: 'highpass', gain: 0.2, delay: i * 0.07 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'teleport') {
+        // Enderman dịch chuyển: vo ve lên xuống.
+        soundTone(ctx, volGain, { freq: 300, freq2: 950, dur: 0.16, wave: 'sine', gain: 0.13 });
+        soundTone(ctx, volGain, { freq: 950, freq2: 220, dur: 0.2, wave: 'sine', gain: 0.13, delay: 0.16 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'sniff') {
+        // Sniffer: hít hít 2 nhịp.
+        soundNoiseBurst(ctx, volGain, { dur: 0.07, freq: 1300, gain: 0.18 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.07, freq: 1300, gain: 0.18, delay: 0.11 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'sweep') {
+        // Chém quét (sweep attack): vút ngang.
+        soundNoiseBurst(ctx, volGain, { dur: 0.18, freq: 900, slideTo: 2400, gain: 0.2 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'totem') {
+        // Totem cứu chết: chuông vàng + lấp lánh.
+        soundTone(ctx, volGain, { freq: 784, dur: 0.4, wave: 'sine', gain: 0.14 });
+        soundTone(ctx, volGain, { freq: 1046, dur: 0.4, wave: 'sine', gain: 0.12, delay: 0.08 });
+        soundTone(ctx, volGain, { freq: 1568, dur: 0.5, wave: 'sine', gain: 0.1, delay: 0.16 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'firework') {
+        // Pháo hoa: vút lên + "bốp".
+        soundNoiseBurst(ctx, volGain, { dur: 0.3, freq: 600, slideTo: 2200, gain: 0.16 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.18, freq: 1000, slideTo: 200, gain: 0.3, delay: 0.32 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'fishing') {
+        // Câu cá: dây văng + "tõm" nhẹ.
+        soundNoiseBurst(ctx, volGain, { dur: 0.12, freq: 800, slideTo: 1600, gain: 0.14 });
+        soundTone(ctx, volGain, { freq: 500, freq2: 220, dur: 0.1, wave: 'sine', gain: 0.12, delay: 0.14 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'sonic') {
+        // Sonic boom (Warden): nổ trầm sâu + nứt.
+        soundTone(ctx, volGain, { freq: 60, freq2: 28, dur: 0.7, wave: 'sawtooth', gain: 0.4 });
+        soundNoiseBurst(ctx, volGain, { dur: 0.5, freq: 800, slideTo: 80, gain: 0.35 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
+    } else if (type === 'sculk') {
+        // Sculk: nhịp trầm bí ẩn.
+        soundTone(ctx, volGain, { freq: 70, freq2: 45, dur: 0.35, wave: 'sine', gain: 0.2 });
+        soundTone(ctx, volGain, { freq: 140, freq2: 90, dur: 0.2, wave: 'triangle', gain: 0.08, delay: 0.1 });
+        gain.gain.setValueAtTime(0, now); osc.start(now); osc.stop(now + 0.01);
     } else {
         osc.start(now);
         osc.stop(now + 0.01);
@@ -3923,11 +4386,18 @@ function initWeather() {
 }
 
 function isWeatherlessDimension() { return currentDimension === 'nether' || currentDimension === 'end'; }
+// Vòng 17 (r17-final): biome lạnh thì mưa rơi thành TUYẾT (vanilla: mưa ở
+// biome lạnh là tuyết rơi, không phải mưa).
+const COLD_BIOMES = new Set(['snow', 'snowy_taiga', 'frozen_peaks', 'ice_spikes', 'frozen_ocean', 'deep_frozen_ocean', 'frozen_river', 'snowy_slopes', 'grove', 'snowy_beach', 'jagged_peaks']);
+function isSnowingNow() {
+    if (!weather.raining || isWeatherlessDimension()) return false;
+    try { return COLD_BIOMES.has(biomeAt(Math.round(player.position.x), Math.round(player.position.z))); } catch (e) { return false; }
+}
 function updateWeatherHud() {
     if (!weatherHudEl) return;
     if (currentDimension === 'nether') { weatherHudEl.innerText = '🔥 Khô nóng'; return; }
     if (currentDimension === 'end') { weatherHudEl.innerText = '🌌 Không thời tiết'; return; }
-    weatherHudEl.innerText = weather.raining ? '🌧 Mưa' : '☀ Quang';
+    weatherHudEl.innerText = weather.raining ? (isSnowingNow() ? '❄ Tuyết rơi' : '🌧 Mưa') : '☀ Quang';
 }
 
 function triggerLightningFlash() {
@@ -3969,10 +4439,16 @@ function updateWeatherVisual(delta) {
     if (weather.rainPoints) {
         weather.rainPoints.visible = weather.rainLevel > 0.02;
         weather.rainPoints.material.opacity = 0.75 * weather.rainLevel;
+        // Vòng 17 (r17-final): tuyết rơi ở biome lạnh — hạt trắng, to hơn,
+        // rơi chậm hơn mưa.
+        const snowing = isSnowingNow();
+        weather.isSnowing = snowing;
+        weather.rainPoints.material.color.setHex(snowing ? 0xffffff : 0xaad4ff);
+        weather.rainPoints.material.size = snowing ? 0.22 : 0.13;
     }
     if (weather.rainLevel > 0.02 && weather.rainPositions && weather.rainPoints) {
         const positions = weather.rainPositions;
-        const dropSpeed = 26 * delta;
+        const dropSpeed = (weather.isSnowing ? 8 : 26) * delta;
         for (let i = 0; i < positions.length; i += 3) {
             positions[i + 1] -= dropSpeed;
             if (positions[i + 1] < -4) {
@@ -4116,7 +4592,12 @@ function parseSuperflatLayers(str) {
     const layers = [];
     for (const p of parts) {
         const key = SUPERFLAT_NAME_MAP[p];
-        if (key && BLOCK_TYPES[key] !== undefined) layers.push(key);
+        // Vòng 17: trả về TÊN THƯỜNG (chữ thường, kể cả bí danh 'co'/'dat')
+        // như superflatLayers mặc định — loadChunk tra qua
+        // SUPERFLAT_NAME_MAP nên bí danh vẫn ra đúng block. Bản cũ trả về
+        // khóa HOA ('STONE','BEDROCK') nên tra map ra undefined và mọi lớp
+        // đều rơi về STONE (test: lớp tùy chọn stone,stone,bedrock cho y2=3).
+        if (key && BLOCK_TYPES[key] !== undefined) layers.push(p);
     }
     return layers.length ? layers : null;
 }
@@ -4168,44 +4649,48 @@ const ANIMAL_TYPES = {
     fox: { name: 'Cáo', color: '#e67e22', speed: 2.4, health: 10, sound: 'yip' },
     zombie: { name: 'Zombie', color: '#4c7a3d', speed: 1.7, health: 20, sound: 'zombie', hostile: true },
     creeper: { name: 'Creeper', color: '#4caf50', speed: 1.9, health: 20, sound: 'hiss', hostile: true, creeper: true },
-    skeleton: { name: 'Skeleton', color: '#e8e8e8', speed: 1.6, health: 20, sound: 'skeleton', hostile: true, ranged: true },
-    enderman: { name: 'Enderman', color: '#1a1a1a', speed: 2.6, health: 40, sound: 'enderman', hostile: true, teleporter: true },
+    skeleton: { name: 'Skeleton', color: '#e8e8e8', speed: 1.6, health: 20, sound: 'rattle', hostile: true, ranged: true },
+    enderman: { name: 'Enderman', color: '#1a1a1a', speed: 2.6, health: 40, sound: 'teleport', hostile: true, teleporter: true },
     spider: { name: 'Nhện', color: '#3e2723', speed: 2.2, health: 16, sound: 'spider', hostile: true, nightOnly: true },
     blaze: { name: 'Blaze', color: '#ff8a3d', speed: 2.0, health: 20, sound: 'blaze', hostile: true, flying: true, ranged: true, netherOnly: true },
     ghast: { name: 'Ghast', color: '#f5f5f5', speed: 1.4, health: 10, sound: 'ghast', hostile: true, flying: true, ranged: true, netherOnly: true },
-    piglin: { name: 'Piglin', color: '#d9a066', speed: 1.8, health: 16, sound: 'oink', hostile: false, netherOnly: true },
-    zombified_piglin: { name: 'Piglin thây ma', color: '#d9a6a6', speed: 1.8, health: 20, sound: 'oink', hostile: false, netherOnly: true },
+    // Vòng 17 (r17-items B): Happy Ghast — hiền, bay, cưỡi được khi đeo
+    // dây cương (tối đa 4 người); Ghastling là dạng con, ăn cầu tuyết lớn nhanh.
+    happy_ghast: { name: 'Happy Ghast', color: '#f5f5f5', speed: 1.6, health: 20, sound: 'ghast', flying: true, rideable: true },
+    ghastling: { name: 'Ghastling', color: '#f5f5f5', speed: 1.2, health: 10, sound: 'ghast', flying: true },
+    piglin: { name: 'Piglin', color: '#d9a066', speed: 1.8, health: 16, sound: 'snort', hostile: false, netherOnly: true },
+    zombified_piglin: { name: 'Piglin thây ma', color: '#d9a6a6', speed: 1.8, health: 20, sound: 'snort', hostile: false, netherOnly: true },
     // NPC / động vật mới (dân làng, biển, rừng...): dùng builder chung bên dưới.
-    villager: { name: 'Dân làng', color: '#8d6e63', speed: 1.0, health: 20, sound: 'moo', villager: true },
-    fish: { name: 'Cá', color: '#4fc3f7', speed: 2.0, health: 3, sound: 'squeak', aquatic: true },
-    squid: { name: 'Mực', color: '#37474f', speed: 1.5, health: 10, sound: 'squeak', aquatic: true },
-    glow_squid: { name: 'Mực phát sáng', color: '#4dd0e1', speed: 1.5, health: 10, sound: 'squeak', aquatic: true },
-    pufferfish: { name: 'Cá nóc', color: '#fdd835', speed: 1.2, health: 3, sound: 'squeak', aquatic: true },
-    tropical_fish: { name: 'Cá nhiệt đới', color: '#ff7043', speed: 2.2, health: 3, sound: 'squeak', aquatic: true },
-    axolotl: { name: 'Axolotl', color: '#f48fb1', speed: 1.5, health: 14, sound: 'squeak', aquatic: true },
+    villager: { name: 'Dân làng', color: '#8d6e63', speed: 1.0, health: 20, sound: 'villager', villager: true },
+    fish: { name: 'Cá', color: '#4fc3f7', speed: 2.0, health: 3, sound: 'blub', aquatic: true },
+    squid: { name: 'Mực', color: '#37474f', speed: 1.5, health: 10, sound: 'squish', aquatic: true },
+    glow_squid: { name: 'Mực phát sáng', color: '#4dd0e1', speed: 1.5, health: 10, sound: 'squish', aquatic: true },
+    pufferfish: { name: 'Cá nóc', color: '#fdd835', speed: 1.2, health: 3, sound: 'blub', aquatic: true },
+    tropical_fish: { name: 'Cá nhiệt đới', color: '#ff7043', speed: 2.2, health: 3, sound: 'blub', aquatic: true },
+    axolotl: { name: 'Axolotl', color: '#f48fb1', speed: 1.5, health: 14, sound: 'blub', aquatic: true },
     wolf: { name: 'Sói', color: '#9e9e9e', speed: 2.4, health: 8, sound: 'yip' },
     horse: { name: 'Ngựa', color: '#8d6e63', speed: 2.8, health: 30, sound: 'neigh', rideable: true },
-    cat: { name: 'Mèo', color: '#ffcc80', speed: 2.2, health: 10, sound: 'squeak' },
-    bee: { name: 'Ong', color: '#fdd835', speed: 2.5, health: 10, sound: 'squeak', flying: true },
-    frog: { name: 'Ếch', color: '#558b2f', speed: 1.8, health: 10, sound: 'squeak' },
-    panda: { name: 'Gấu trúc', color: '#f5f5f5', speed: 1.3, health: 20, sound: 'moo' },
-    polar_bear: { name: 'Gấu Bắc cực', color: '#eceff1', speed: 1.8, health: 30, sound: 'moo' },
+    cat: { name: 'Mèo', color: '#ffcc80', speed: 2.2, health: 10, sound: 'meow' },
+    bee: { name: 'Ong', color: '#fdd835', speed: 2.5, health: 10, sound: 'buzz', flying: true },
+    frog: { name: 'Ếch', color: '#558b2f', speed: 1.8, health: 10, sound: 'croak' },
+    panda: { name: 'Gấu trúc', color: '#f5f5f5', speed: 1.3, health: 20, sound: 'growl' },
+    polar_bear: { name: 'Gấu Bắc cực', color: '#eceff1', speed: 1.8, health: 30, sound: 'growl' },
     mooshroom: { name: 'Bò nấm', color: '#a1887f', speed: 1.2, health: 10, sound: 'moo' },
-    ocelot: { name: 'Mèo rừng', color: '#d7ccc8', speed: 2.6, health: 10, sound: 'squeak' },
-    allay: { name: 'Allay', color: '#b3e5fc', speed: 2.0, health: 20, sound: 'squeak', flying: true },
+    ocelot: { name: 'Mèo rừng', color: '#d7ccc8', speed: 2.6, health: 10, sound: 'meow' },
+    allay: { name: 'Allay', color: '#b3e5fc', speed: 2.0, health: 20, sound: 'chime', flying: true },
     armadillo: { name: 'Tatu', color: '#8d6e63', speed: 1.2, health: 12, sound: 'squeak' },
     guardian: { name: 'Guardian', color: '#4dd0e1', speed: 1.8, health: 30, sound: 'guardian', hostile: true, aquatic: true },
-    slime: { name: 'Slime', color: '#7cbf3f', speed: 1.5, health: 4, sound: 'squeak', hostile: true },
-    magma_cube: { name: 'Khối magma', color: '#ff6d00', speed: 1.6, health: 16, sound: 'hiss', hostile: true, netherOnly: true },
-    phantom: { name: 'Phantom', color: '#90a4ae', speed: 2.8, health: 20, sound: 'hiss', hostile: true, flying: true },
-    vex: { name: 'Vex', color: '#90caf9', speed: 2.5, health: 14, sound: 'hiss', hostile: true, flying: true },
-    bogged: { name: 'Bogged', color: '#a1887f', speed: 1.6, health: 16, sound: 'skeleton', hostile: true, ranged: true },
+    slime: { name: 'Slime', color: '#7cbf3f', speed: 1.5, health: 4, sound: 'squish', hostile: true },
+    magma_cube: { name: 'Khối magma', color: '#ff6d00', speed: 1.6, health: 16, sound: 'squish', hostile: true, netherOnly: true },
+    phantom: { name: 'Phantom', color: '#90a4ae', speed: 2.8, health: 20, sound: 'screech', hostile: true, flying: true },
+    vex: { name: 'Vex', color: '#90caf9', speed: 2.5, health: 14, sound: 'screech', hostile: true, flying: true },
+    bogged: { name: 'Bogged', color: '#a1887f', speed: 1.6, health: 16, sound: 'rattle', hostile: true, ranged: true },
     // Vòng 17: mob vanilla còn thiếu (HP/sát thương theo wiki, Normal).
     // Hung dữ Overworld:
     witch: { name: 'Phù thủy', color: '#5d4037', speed: 1.6, health: 26, sound: 'witch', hostile: true, ranged: true },
-    drowned: { name: 'Drowned', color: '#4e7a5a', speed: 1.7, health: 20, sound: 'zombie', hostile: true, aquatic: true, sunImmune: true },
+    drowned: { name: 'Drowned', color: '#4e7a5a', speed: 1.7, health: 20, sound: 'gurgle', hostile: true, aquatic: true, sunImmune: true },
     husk: { name: 'Husk', color: '#c9a86a', speed: 1.7, health: 20, sound: 'zombie', hostile: true, sunImmune: true },
-    stray: { name: 'Stray', color: '#cfd8dc', speed: 1.6, health: 20, sound: 'skeleton', hostile: true, ranged: true },
+    stray: { name: 'Stray', color: '#cfd8dc', speed: 1.6, health: 20, sound: 'rattle', hostile: true, ranged: true },
     cave_spider: { name: 'Nhện hang', color: '#1a237e', speed: 2.4, health: 12, sound: 'spider', hostile: true },
     silverfish: { name: 'Silverfish', color: '#9e9e9e', speed: 2.0, health: 8, sound: 'squeak', hostile: true },
     zombie_villager: { name: 'Dân làng Zombie', color: '#6d8a4f', speed: 1.7, health: 20, sound: 'zombie', hostile: true },
@@ -4215,11 +4700,11 @@ const ANIMAL_TYPES = {
     ravager: { name: 'Ravager', color: '#757575', speed: 1.8, health: 100, sound: 'ravager', hostile: true },
     elder_guardian: { name: 'Elder Guardian', color: '#80cbc4', speed: 1.6, health: 80, sound: 'guardian', hostile: true, aquatic: true },
     // Hung dữ Nether/End:
-    wither_skeleton: { name: 'Wither Skeleton', color: '#212121', speed: 1.7, health: 20, sound: 'skeleton', hostile: true, netherOnly: true },
+    wither_skeleton: { name: 'Wither Skeleton', color: '#212121', speed: 1.7, health: 20, sound: 'rattle', hostile: true, netherOnly: true },
     hoglin: { name: 'Hoglin', color: '#8d6e63', speed: 1.9, health: 40, sound: 'hoglin', hostile: true, netherOnly: true },
-    piglin_brute: { name: 'Piglin Brute', color: '#a1887f', speed: 1.8, health: 50, sound: 'oink', hostile: true, netherOnly: true },
+    piglin_brute: { name: 'Piglin Brute', color: '#a1887f', speed: 1.8, health: 50, sound: 'snort', hostile: true, netherOnly: true },
     zoglin: { name: 'Zoglin', color: '#9c7b54', speed: 1.9, health: 40, sound: 'hoglin', hostile: true, netherOnly: true },
-    endermite: { name: 'Endermite', color: '#6a1b9a', speed: 2.2, health: 8, sound: 'squeak', hostile: true, endOnly: true },
+    endermite: { name: 'Endermite', color: '#6a1b9a', speed: 2.2, health: 8, sound: 'teleport', hostile: true, endOnly: true },
     shulker: { name: 'Shulker', color: '#ce93d8', speed: 0.8, health: 30, sound: 'shulker', hostile: true, ranged: true, endOnly: true, stationary: true },
     // Boss:
     warden: { name: 'Warden', color: '#1565c0', speed: 1.9, health: 500, sound: 'warden', hostile: true, boss: true },
@@ -4922,6 +5407,12 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
         const av = { horse_armor_leather: 3, horse_armor_iron: 5, horse_armor_gold: 7, horse_armor_diamond: 11 }[animal.horseArmor] || 0;
         amount = Math.max(1, Math.round(amount * (1 - av * 0.04)));
     }
+    // Vòng 17 (r17-items B): giáp ốc anh vũ — giảm sát thương theo giáp
+    // (4/5/7/11/19, công thức như giáp ngựa: mỗi điểm giáp giảm 4%).
+    if (animal.nautilusArmor) {
+        const av = animal.nautilusArmorValue || (SPECIAL_ITEMS[animal.nautilusArmor] ? SPECIAL_ITEMS[animal.nautilusArmor].armorValue : 0) || 0;
+        amount = Math.max(1, Math.round(amount * (1 - av * 0.04)));
+    }
     // Vòng 17 (A7): Cướp bóc — vũ khí đang cầm quyết định số lượng rơi
     // khi mob chết (mobDrop đọc biến này).
     currentLootLvl = getHeldEnchant('looting');
@@ -4932,8 +5423,8 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
     }
     // Vòng 17: Shulker đóng vỏ thì giáp cứng — chỉ nhận 20% sát thương (vanilla: giáp 20).
     if (animal.type === 'shulker' && animal.shellOpen !== true) amount = Math.max(1, Math.round(amount * 0.2));
-    // Vòng 17 (A1): Creaking bất khả xâm phạm khi đang bị nhìn thẳng (vanilla: chỉ chết khi phá creaking heart — game chưa có block heart nên khi KHÔNG bị nhìn thì đánh được, xem ghi chú báo cáo).
-    if (animal.type === 'creaking' && isPlayerLookingAt(animal)) { showNotice('👁 Creaking không hề hấn gì khi bạn đang nhìn nó!'); return false; }
+    // Vòng 17 (A1): Creaking BẤT KHẢ XÂM PHẠM hoàn toàn (vanilla) — chỉ chết khi phá Tim Creaking của nó (xem removeBlockAt: phá tim → _heartKill).
+    if (animal.type === 'creaking' && !animal._heartKill) { showNotice('👁 Creaking bất khả xâm phạm — chỉ phá Tim Creaking mới giết được nó!'); return false; }
     animal.health -= amount;
     // Vòng 17 (A10): boss bị đánh thì thanh boss tụt theo.
     if ((animal.type === 'dragon' || animal.type === 'wither') && bossBars.has('boss_' + animal.type)) {
@@ -4979,6 +5470,8 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
         if ((animal.type === 'dragon' || animal.type === 'wither') && bossBars.has('boss_' + animal.type)) applyBossBarFx({ action: 'remove', id: 'boss_' + animal.type });
         spawnParticles(animal.group.position.x, animal.group.position.y + 0.8, animal.group.position.z, 20, ANIMAL_TYPES[animal.type].color, 2.6, 0.8);
         showNotice(`Bạn đã hạ gục một con ${ANIMAL_TYPES[animal.type].name.toLowerCase()}!`);
+        // Vòng 17 (r17-final): scoreboard — chỉ tính kill do người chơi đánh (trong 2s gần nhất).
+        if (performance.now() - lastPlayerAttackAt < 2000) { playerStats.kills++; updateScoreboard(); bumpStatMap(playerStats.mobsKilledByType, animal.type); }
         const dp2 = animal.group.position;
         const xpVal = animal.type === 'dragon' ? 12000 : animal.type === 'wither' ? 50 : animal.type === 'blaze' ? 10 : animal.type === 'ghast' ? 5 : ANIMAL_TYPES[animal.type].hostile ? 5 : 1 + Math.floor(Math.random() * 3);
         // Vòng 17: doEntityDrops=false thì giết quái không rơi XP
@@ -5018,9 +5511,13 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
         if (animal.type === 'zombie') {
             mobDrop('rottenFlesh', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
             if (Math.random() < 0.05) mobDrop('iron_ingot', dp.x, dp.y + 0.8, dp.z, 1);
+            // Vòng 17 (r17-items A2): zombie/skeleton hiếm khi rơi 1 món giáp
+            // xích đang mặc (vanilla: rơi đồ giáp chúng mặc với tỉ lệ thấp).
+            if (Math.random() < 0.02) mobDrop(['chainmail_helmet', 'chainmail_chestplate', 'chainmail_leggings', 'chainmail_boots'][Math.floor(Math.random() * 4)], dp.x, dp.y + 0.8, dp.z, 1);
             unlockAchievement('first_zombie');
         } else if (animal.type === 'skeleton') {
             mobDrop('bone', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2)); mobDrop('arrow', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
+            if (Math.random() < 0.02) mobDrop(['chainmail_helmet', 'chainmail_chestplate', 'chainmail_leggings', 'chainmail_boots'][Math.floor(Math.random() * 4)], dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'enderman') {
             mobDrop('ender_pearl', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'blaze') {
@@ -5043,25 +5540,31 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
             if (animal._killedBySkeleton) mobDrop(randomDiscId(), dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'chicken') {
             mobDrop('feather', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 1);
+            mobDrop('chicken', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
         } else if (animal.type === 'cow' || animal.type === 'mooshroom') {
             mobDrop('leather', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2)); // để làm sách
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
+            mobDrop('beef', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 3));
         } else if (animal.type === 'sheep') {
             mobDrop(BLOCK_TYPES.WOOL, dp.x, dp.y + 0.8, dp.z, 1);
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
+            mobDrop('mutton', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
         } else if (animal.type === 'pig') {
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
+            mobDrop('porkchop', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 3));
         } else if (animal.type === 'rabbit') {
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 1);
+            mobDrop('rabbit', dp.x, dp.y + 0.8, dp.z, 1);
             if (Math.random() < 0.9) mobDrop('rabbit_hide', dp.x, dp.y + 0.8, dp.z, 1);
             if (Math.random() < 0.1) mobDrop('rabbit_foot', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'slime') {
             mobDrop('slimeball', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2)); // để làm dây dắt
         } else if (animal.type === 'magma_cube') {
             mobDrop('magma_cream', dp.x, dp.y + 0.8, dp.z, 1);
-        } else if (animal.type === 'fish' || animal.type === 'tropical_fish') {
-            mobDrop('raw_fish', dp.x, dp.y + 0.8, dp.z, 1);
+        } else if (animal.type === 'fish') {
+            mobDrop('cod', dp.x, dp.y + 0.8, dp.z, 1);
+        } else if (animal.type === 'tropical_fish') {
+            mobDrop('tropical_fish', dp.x, dp.y + 0.8, dp.z, 1);
+        } else if (animal.type === 'cod') {
+            mobDrop('cod', dp.x, dp.y + 0.8, dp.z, 1);
+        } else if (animal.type === 'salmon') {
+            mobDrop('salmon', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'pufferfish') {
             mobDrop('pufferfish_item', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'squid') {
@@ -5072,7 +5575,8 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
             mobDrop('phantom_membrane', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'guardian') {
             mobDrop('prismarine_shard', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
-            mobDrop('raw_fish', dp.x, dp.y + 0.8, dp.z, 1);
+            mobDrop('cod', dp.x, dp.y + 0.8, dp.z, 1);
+            if (Math.random() < 0.4) mobDrop('prismarine_crystals', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'wolf') {
             // Vanilla: sói không rơi đồ.
         } else if (animal.type === 'horse') {
@@ -5118,7 +5622,7 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
             mobDrop('coal', dp.x, dp.y + 0.8, dp.z, 1);
             if (Math.random() < 0.025) mobDrop('wither_skeleton_skull', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'hoglin') {
-            mobDrop('rawMeat', dp.x, dp.y + 0.8, dp.z, 2 + Math.floor(Math.random() * 3));
+            mobDrop('porkchop', dp.x, dp.y + 0.8, dp.z, 2 + Math.floor(Math.random() * 3));
             if (Math.random() < 0.5) mobDrop('leather', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
         } else if (animal.type === 'piglin_brute') {
             mobDrop('gold_nugget', dp.x, dp.y + 0.8, dp.z, 1);
@@ -5137,7 +5641,8 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
             mobDrop('saddle', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'elder_guardian') {
             mobDrop('prismarine_shard', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
-            mobDrop('raw_fish', dp.x, dp.y + 0.8, dp.z, 1);
+            mobDrop('cod', dp.x, dp.y + 0.8, dp.z, 1);
+            if (Math.random() < 0.4) mobDrop('prismarine_crystals', dp.x, dp.y + 0.8, dp.z, 1);
         } else if (animal.type === 'cave_spider') {
             mobDrop('string', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
             if (Math.random() < 0.33) mobDrop('spider_eye', dp.x, dp.y + 0.8, dp.z, 1);
@@ -5153,8 +5658,8 @@ function applyAnimalDamage(animal, amount, dirX, dirZ) {
             mobDrop('snowball', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 4));
         } else if (animal.type === 'strider') {
             mobDrop('string', dp.x, dp.y + 0.8, dp.z, 2 + Math.floor(Math.random() * 4));
-        } else if (animal.type === 'dolphin' || animal.type === 'cod' || animal.type === 'salmon') {
-            mobDrop('raw_fish', dp.x, dp.y + 0.8, dp.z, 1);
+        } else if (animal.type === 'dolphin') {
+            // Vanilla: cá heo không rơi đồ.
         } else if (animal.type === 'turtle') {
             if (Math.random() < 0.8) mobDrop('seagrass', dp.x, dp.y + 0.8, dp.z, 1 + Math.floor(Math.random() * 2));
         } else if (animal.type === 'llama' || animal.type === 'donkey' || animal.type === 'mule' || animal.type === 'camel') {
@@ -5261,7 +5766,94 @@ patrolTimer = 240; // (A12) hẹn giờ tuần tra đầu tiên — gán thay v�
 let raidCheckTimer = 0, traderTimer = 180, shriekerTimer = 0;
 const shriekerRegistry = new Set(); // key "x,y,z" của shrieker đã đặt (game không sinh deep dark nên chỉ có shrieker người đặt)
 const shriekerWarnings = new Map(); // key → {count, lastAt}
+const COPPER_CHEST_TYPES = new Set(Object.keys(BLOCK_TYPES).filter(k => k === 'COPPER_CHEST' || k.endsWith('_COPPER_CHEST')).map(k => BLOCK_TYPES[k])); // các biến thể rương đồng (thường/oxy hóa/sáp)
 function heroActive() { return performance.now() < heroUntil; }
+// ---------- Vòng 17 (r17-final): SCOREBOARD + thống kê ----------
+// Bảng điểm hiển thị bên phải màn hình (không phải lệnh /scoreboard — lệnh
+// đó đã cố tình bỏ). Mục tiêu chọn được: kills / deaths / playtime /
+// blocks (đã phá) / trades. Bật/tắt + đổi mục tiêu trong menu Tạm dừng.
+const playerStats = { kills: 0, deaths: 0, blocksBroken: 0, blocksPlaced: 0, trades: 0, playSeconds: 0 };
+// Vòng 17 (r17-final-2 — màn hình Thống kê 4 tab): số liệu chi tiết theo
+// loại + khoảng cách + nhảy + đồ ăn/chế tạo. Chỉ thêm trường mới, không
+// đổi hành vi scoreboard của r17-final; chỉ các trường mới này được lưu
+// localStorage (tổng kills/deaths/... vẫn theo phiên như cũ).
+Object.assign(playerStats, { blocksBrokenByType: {}, blocksPlacedByType: {}, mobsKilledByType: {}, foodsEaten: {}, itemsCrafted: {}, distanceWalked: 0, distanceSwum: 0, distanceFlown: 0, jumps: 0 });
+const STATS_KEY = 'mc_stats_v1';
+try {
+    const _s = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+    for (const k of ['blocksBrokenByType', 'blocksPlacedByType', 'mobsKilledByType', 'foodsEaten', 'itemsCrafted', 'distanceWalked', 'distanceSwum', 'distanceFlown', 'jumps']) {
+        if (_s[k] !== undefined) playerStats[k] = _s[k];
+    }
+} catch (e) {}
+let lastStatsSave = 0;
+function saveDetailStats() {
+    try {
+        localStorage.setItem(STATS_KEY, JSON.stringify({ blocksBrokenByType: playerStats.blocksBrokenByType, blocksPlacedByType: playerStats.blocksPlacedByType, mobsKilledByType: playerStats.mobsKilledByType, foodsEaten: playerStats.foodsEaten, itemsCrafted: playerStats.itemsCrafted, distanceWalked: playerStats.distanceWalked, distanceSwum: playerStats.distanceSwum, distanceFlown: playerStats.distanceFlown, jumps: playerStats.jumps }));
+    } catch (e) {}
+}
+function bumpStatMap(map, key, n = 1) {
+    if (!map || key === undefined || key === null) return;
+    map[key] = (map[key] || 0) + n;
+    const now = performance.now();
+    if (now - lastStatsSave > 5000) { lastStatsSave = now; saveDetailStats(); }
+}
+// Theo dõi khoảng cách/di chuyển mỗi frame (gọi từ animate): đi bộ / bơi /
+// bay phân biệt bằng trạng thái (đang bay / chân trong nước / còn lại).
+let lastStatPos = null;
+function trackStatsFrame() {
+    if (!gameStarted || isDead || !player) { lastStatPos = null; return; }
+    const p = player.position;
+    if (!lastStatPos) { lastStatPos = { x: p.x, y: p.y, z: p.z }; return; }
+    const dx = p.x - lastStatPos.x, dy = p.y - lastStatPos.y, dz = p.z - lastStatPos.z;
+    lastStatPos = { x: p.x, y: p.y, z: p.z };
+    const d = Math.hypot(dx, dy, dz);
+    if (d < 0.001 || d > 50) return; // đứng yên / dịch chuyển: không tính
+    if (isFlying) { playerStats.distanceFlown += d; return; }
+    const feetKey = getPosKey(Math.floor(p.x), Math.floor(p.y - 1.7), Math.floor(p.z));
+    const feetBlock = (typeof worldBlocks !== 'undefined' && worldBlocks.get) ? worldBlocks.get(feetKey) : 0;
+    if (feetBlock === BLOCK_TYPES.WATER) playerStats.distanceSwum += Math.hypot(dx, dz);
+    else playerStats.distanceWalked += Math.hypot(dx, dz);
+}
+let lastPlayerAttackAt = 0; // lần đánh mob gần nhất của người chơi (để tính kills)
+let scoreboardObjective = 'kills';
+try { scoreboardObjective = localStorage.getItem('mc_scoreboard_obj') || 'kills'; } catch (e) {}
+let scoreboardVisible = true;
+try { scoreboardVisible = localStorage.getItem('mc_scoreboard_show') !== '0'; } catch (e) {}
+const SCOREBOARD_OBJECTIVES = {
+    kills: { name: '⚔️ Số mob đã hạ', fmt: () => String(playerStats.kills) },
+    deaths: { name: '💀 Số lần chết', fmt: () => String(playerStats.deaths) },
+    playtime: { name: '⏱ Thời gian chơi', fmt: () => { const s = playerStats.playSeconds; return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; } },
+    blocks: { name: '⛏ Block đã phá', fmt: () => String(playerStats.blocksBroken) },
+    trades: { name: '🤝 Lần trao đổi', fmt: () => String(playerStats.trades) },
+};
+function updateScoreboard() {
+    const el = document.getElementById('scoreboard');
+    if (!el) return;
+    el.style.display = scoreboardVisible ? 'block' : 'none';
+    if (!scoreboardVisible) return;
+    const obj = SCOREBOARD_OBJECTIVES[scoreboardObjective] || SCOREBOARD_OBJECTIVES.kills;
+    const t = playerStats.playSeconds;
+    const timeStr = `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    el.innerHTML = `<div class="sb-title">🏆 Bảng điểm</div>`
+        + `<div class="sb-obj">${obj.name}</div><div class="sb-big">${obj.fmt()}</div>`
+        + `<div class="sb-row">⚔️ Hạ mob: <b>${playerStats.kills}</b></div>`
+        + `<div class="sb-row">💀 Chết: <b>${playerStats.deaths}</b></div>`
+        + `<div class="sb-row">⏱ Chơi: <b>${timeStr}</b></div>`
+        + `<div class="sb-row">⛏ Phá block: <b>${playerStats.blocksBroken}</b> · Đặt: <b>${playerStats.blocksPlaced}</b></div>`
+        + `<div class="sb-row">🤝 Trao đổi: <b>${playerStats.trades}</b></div>`
+        + `<div class="sb-hint">Đổi mục tiêu / bật-tắt: Tạm dừng (Esc) → Bảng điểm</div>`;
+}
+function setScoreboardObjective(obj) {
+    if (!SCOREBOARD_OBJECTIVES[obj]) return;
+    scoreboardObjective = obj;
+    try { localStorage.setItem('mc_scoreboard_obj', obj); } catch (e) {}
+    updateScoreboard();
+}
+function setScoreboardVisible(v) {
+    scoreboardVisible = !!v;
+    try { localStorage.setItem('mc_scoreboard_show', scoreboardVisible ? '1' : '0'); } catch (e) {}
+    updateScoreboard();
+}
 function nearestVillage(x, z, maxD = 200) {
     let best = null, bestD = maxD * maxD;
     for (const s of structures) {
@@ -5368,8 +5960,28 @@ const TRADER_TRADES = [
     { give: ['emerald', 1], get: ['glowstone_dust', 2] },
     { give: ['emerald', 4], get: ['saddle', 1] }
 ];
+// Vòng 17 (r17-final): thương nhân lang thang vanilla bán 5 món NGẪU NHIÊN
+// (mỗi lần xuất hiện bốc khác nhau), giá toàn bằng ngọc. Bảng dự phòng
+// TRADER_TRADES ở trên chỉ dùng khi trader chưa được bốc món (vd: trader
+// cũ). Pool chỉ dùng món game đã có.
+const TRADER_TRADE_POOL = [
+    ...TRADER_TRADES,
+    { give: ['emerald', 1], get: ['sapling', 1] },
+    { give: ['emerald', 1], get: ['gunpowder', 2] },
+    { give: ['emerald', 1], get: ['redstone_dust', 3] },
+    { give: ['emerald', 1], get: ['sugar_cane', 2] },
+    { give: ['emerald', 1], get: ['string', 4] },
+];
+function rollTraderTrades() {
+    const pool = [...TRADER_TRADE_POOL];
+    const out = [];
+    while (out.length < 5 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return out;
+}
 function openTraderTrade(animal) {
-    const rows = TRADER_TRADES.map(t => {
+    // Món của đúng thương nhân này (đã bốc ngẫu nhiên lúc xuất hiện).
+    const list = (animal.traderTrades && animal.traderTrades.length) ? animal.traderTrades : TRADER_TRADES;
+    const rows = list.map(t => {
         const label = `${villagerItemName(t.give[0])} ×${t.give[1]} → ${villagerItemName(t.get[0])} ×${t.get[1]}`;
         return {
             label, desc: `Có: ${villagerItemCount(t.give[0])} ${villagerItemName(t.give[0])}`,
@@ -5396,6 +6008,7 @@ function spawnWanderingTrader() {
     const t = spawnAnimal('wandering_trader', x, g.y + 1, z, true);
     if (!t) return null;
     t.trader = true;
+    t.traderTrades = rollTraderTrades(); // Vòng 17 (r17-final): 5 món ngẫu nhiên, giá ngọc.
     for (let i = 0; i < 2; i++) {
         const l = spawnAnimal('trader_llama', x + (i === 0 ? 1 : -1), g.y + 1, z + 1, true);
         if (l) l.followMount = t;
@@ -5554,7 +6167,7 @@ function updateAnimals(delta, time) {
                     if (biome === 'snow' || biome === 'taiga' || biome === 'snowy_taiga') pool.push('stray', 'stray');
                     // Vòng 17 (A1): parched + camel husk ở sa mạc ban đêm; creaking ở rừng tối ban đêm; zombie nautilus ở biển ban đêm.
                     if (biome === 'desert') pool.push('parched', 'parched', 'camel_husk');
-                    if (biome === 'dark_forest') pool.push('creaking', 'creaking');
+                    // Vòng 17 (A1): Creaking KHÔNG spawn tự nhiên từ pool — chỉ sinh từ Tim Creaking (hệ thống heart đã có: tim kẹp giữa 2 gỗ sồi nhạt, ban đêm sinh 1 con).
                     if (biome === 'ocean' || biome === 'deep_ocean') pool.push('zombie_nautilus');
                     if (Math.random() < 0.08) pool.push('evoker');
                     // Phantom: chỉ xuất hiện ban đêm (người chơi đã lâu không ngủ).
@@ -5909,6 +6522,7 @@ function updateAnimals(delta, time) {
                         damageLocalPlayer(2, 'Hơi thở rồng');
                         fireTimer = 5;
                         showNotice('🐉 Hơi thở rồng đang đốt bạn!');
+                        spawnCommandParticles('dragon_breath', player.position.x, player.position.y + 1, player.position.z, 8);
                     }
                     if (Math.random() < delta * 12) spawnParticles(animal.group.position.x, animal.group.position.y + 1, animal.group.position.z, 2, '#ff6d00', 2, 0.5);
                 }
@@ -5945,7 +6559,7 @@ function updateAnimals(delta, time) {
                 animal.sonicTimer = 2;
                 damageLocalPlayer(10, 'Sóng âm Warden', true); // force=true: xuyên giáp/khiên (vanilla)
                 showNotice('🔊 Warden tung sóng âm — 10 máu xuyên giáp!');
-                playSound('wither');
+                playSound('sonic');
                 for (let i = 1; i <= 8; i++) spawnParticles(animal.group.position.x + (player.position.x - animal.group.position.x) * i / 8, animal.group.position.y + 1, animal.group.position.z + (player.position.z - animal.group.position.z) * i / 8, 1, '#00e5ff', 0.5, 0.2);
             }
         }
@@ -5987,6 +6601,37 @@ function updateAnimals(delta, time) {
         // Sulfur Cube: đi theo người chơi đang cầm block (vanilla: nó muốn "ăn" block đó).
         if (animal.type === 'sulfur_cube' && selectedBlockType && distanceToPlayer < 12) {
             animal.state = 'walk'; animal.targetYaw = Math.atan2(player.position.x - animal.group.position.x, player.position.z - animal.group.position.z); animal.stateTimer = 1;
+        }
+        // Copper Golem: tìm rương đồng gần nhất (16 block) để mở (vanilla); rương đồng chưa có kho chứa nên chỉ dừng lại + hiệu ứng.
+        if (animal.type === 'copper_golem') {
+            animal.chestTimer = (animal.chestTimer || 0) - delta;
+            if (animal.chestTimer <= 0) {
+                animal.chestTimer = 2;
+                const cx = Math.round(animal.group.position.x), cy = Math.floor(animal.group.position.y), cz = Math.round(animal.group.position.z);
+                let best = null, bestD = 16 * 16;
+                for (let dx = -16; dx <= 16; dx++) for (let dz = -16; dz <= 16; dz++) for (let dy = -2; dy <= 3; dy++) {
+                    const t = worldBlocks.get(getPosKey(cx + dx, cy + dy, cz + dz));
+                    if (t && COPPER_CHEST_TYPES.has(t)) {
+                        const d2 = dx * dx + dz * dz + dy * dy;
+                        if (d2 < bestD) { bestD = d2; best = { x: cx + dx, y: cy + dy, z: cz + dz }; }
+                    }
+                }
+                animal.chestTarget = best;
+            }
+            if (animal.chestTarget) {
+                const t = animal.chestTarget, d = Math.hypot(t.x - animal.group.position.x, t.z - animal.group.position.z);
+                if (d < 2) {
+                    animal.state = 'idle'; animal.stateTimer = 1;
+                    animal.chestOpenTimer = (animal.chestOpenTimer || 0) - delta;
+                    if (animal.chestOpenTimer <= 0) {
+                        animal.chestOpenTimer = 5;
+                        spawnParticles(t.x + 0.5, t.y + 1, t.z + 0.5, 6, '#c87533', 1, 0.5);
+                        if (Math.hypot(player.position.x - t.x, player.position.z - t.z) < 16) showNotice('🤖 Golem đồng đang mở rương đồng!');
+                    }
+                } else {
+                    animal.state = 'walk'; animal.targetYaw = Math.atan2(t.x - animal.group.position.x, t.z - animal.group.position.z); animal.stateTimer = 1;
+                }
+            }
         }
         // Allay: đã nhận đồ thì đi nhặt đồ cùng loại rơi gần đó rồi mang về cho người chơi (vanilla).
         if (animal.type === 'allay' && animal.heldItem) {
@@ -6208,7 +6853,7 @@ function spawnProjectile(kind, x, y, z, tx, ty, tz, fromPlayer, extra = {}) {
     projectileGroup.add(mesh);
     const dir = new THREE.Vector3(tx - x, ty - y, tz - z).normalize();
     const speed = kind === 'arrow' ? 22 : kind === 'trident' ? 18 : kind === 'spear' ? 16 : kind === 'splash_potion' || kind === 'lingering_potion' ? 14 : kind === 'shulker_bullet' ? 7 : kind === 'wind_charge' ? 12 : 9;
-    projectiles.push({ kind, mesh, vx: dir.x * speed, vy: dir.y * speed, vz: dir.z * speed, fromPlayer, life: 5, potionId: extra.potionId || null, homing: kind === 'shulker_bullet', pierce: extra.pierce || 0, hitSet: new Set(), loyalty: extra.loyalty || 0, returning: false, fx: extra.fx || null, crossbow: !!extra.crossbow });
+    projectiles.push({ kind, mesh, vx: dir.x * speed, vy: dir.y * speed, vz: dir.z * speed, fromPlayer, life: 5, potionId: extra.potionId || null, homing: kind === 'shulker_bullet', pierce: extra.pierce || 0, hitSet: new Set(), loyalty: extra.loyalty || 0, returning: false, fx: extra.fx || null, crossbow: !!extra.crossbow, spearId: extra.spearId || null, arrowKind: extra.arrowKind || null });
 }
 // --- VẬT PHẨM RƠI / NHẶT (UPDATE 7): phá block / hạ mob rơi ra vật phẩm, đi gần sẽ nhặt ---
 const droppedItems = [];
@@ -6345,7 +6990,7 @@ function updateProjectiles(delta) {
             if (p.kind === 'trident' && p.loyalty > 0 && !p.returning) { p.returning = true; p.life = 10; }
             else {
                 if (p.kind === 'trident' && !p.returning) spawnDrop('trident', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1);
-                if (p.kind === 'spear') spawnDrop('spear', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1); // Vòng 17 (gapfill 2): giáo chạm block thì rơi ra, nhặt lại được
+                if (p.kind === 'spear') spawnDrop(p.spearId || 'spear', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1); // Vòng 17 (gapfill 2): giáo chạm block thì rơi ra, nhặt lại được
                 dead = true;
             }
         }
@@ -6396,7 +7041,7 @@ function updateProjectiles(delta) {
                     // +2.5 máu/cấp với mob dưới nước; Dẫn sét: trời mưa thì
                     // sét đánh trúng mục tiêu (+5 máu, chớp + tiếng sấm).
                     // Đấm văng: đẩy mục tiêu theo hướng bay của tên.
-                    let dmg = p.kind === 'arrow' ? getToolDamage() : p.kind === 'trident' ? 8 : p.kind === 'spear' ? 7 : 5;
+                    let dmg = p.kind === 'arrow' ? getToolDamage() : p.kind === 'trident' ? 8 : p.kind === 'spear' ? (SPECIAL_ITEMS[p.spearId || 'spear'] ? SPECIAL_ITEMS[p.spearId || 'spear'].damage : 7) : 5;
                     if (p.kind === 'arrow' && p.power > 0) dmg = Math.round(dmg * (1 + 0.25 * (p.power + 1)));
                     if (p.kind === 'trident' && p.impaling > 0 && ['cod', 'salmon', 'tropical_fish', 'pufferfish', 'squid', 'glow_squid', 'dolphin', 'turtle', 'axolotl', 'guardian', 'elder_guardian', 'drowned', 'fish'].includes(a.type)) dmg += 2.5 * p.impaling;
                     if (p.kind === 'trident' && p.channeling > 0 && weather.raining) {
@@ -6413,12 +7058,16 @@ function updateProjectiles(delta) {
                     const pl = Math.hypot(pdx, pdz) || 1;
                     damageAnimal(a, dmg, p.punch > 0 ? (pdx / pl) * (1 + p.punch) : 0, p.punch > 0 ? (pdz / pl) * (1 + p.punch) : 0);
                     if (p.kind === 'arrow' && p.flame > 0) a.burnTime = Math.max(a.burnTime || 0, 5);
+                    // Vòng 17 (r17-items A7): tên tẩm thuốc gây độc 10s; tên
+                    // quang phổ đánh dấu phát sáng 10s (hiệu ứng glowing trên mob).
+                    if (p.kind === 'arrow' && p.arrowKind === 'tipped_arrow') { a.fx = a.fx || {}; a.fx.poison = { level: 1, until: performance.now() + 10000 }; spawnParticles(a.group.position.x, a.group.position.y + 0.8, a.group.position.z, 6, '#4e9331', 1, 0.5); }
+                    if (p.kind === 'arrow' && p.arrowKind === 'spectral_arrow') { a.fx = a.fx || {}; a.fx.glowing = { level: 1, until: performance.now() + 10000 }; spawnParticles(a.group.position.x, a.group.position.y + 0.8, a.group.position.z, 6, '#fff176', 1, 0.5); }
                     if (p.kind === 'trident') {
                         if (p.loyalty > 0) { p.returning = true; p.life = 10; }
                         else spawnDrop('trident', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1);
                         dead = true;
                     } else if (p.kind === 'spear') {
-                        spawnDrop('spear', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1); // Vòng 17 (gapfill 2): giáo trúng mob thì rơi ra, nhặt lại được
+                        spawnDrop(p.spearId || 'spear', p.mesh.position.x, p.mesh.position.y, p.mesh.position.z, 1); // Vòng 17 (gapfill 2): giáo trúng mob thì rơi ra, nhặt lại được
                         dead = true;
                     } else if (p.pierce > 0) { p.pierce--; p.hitSet.add(a.id); }
                     else dead = true;
@@ -6473,7 +7122,7 @@ const toolDurability = new Map();
 // bền ngang cúp gỗ, phá vỡ cả tiến trình công cụ): gỗ 59, đá 131, sắt
 // 250, vàng 32, kim cương 1561, netherite 2031; cung 385, kéo 238,
 // cần câu/bật lửa 64.
-const MATERIAL_DURABILITY = { wood: 59, stone: 131, iron: 250, gold: 32, diamond: 1561, netherite: 2031 };
+const MATERIAL_DURABILITY = { wood: 59, stone: 131, copper: 190, iron: 250, gold: 32, diamond: 1561, netherite: 2031 }; // Vòng 17 (r17-items B): đồng 190 (vanilla 1.21.9)
 function getToolMaxDurability(tool) {
     if (!tool) return 100;
     if (tool === 'bow') return 385;
@@ -6616,6 +7265,15 @@ function updateBossBar(dragon) {
 // --- SINH TỒN: ĐÓI, THỨC ĂN, LỬA TRẠI & GIƯỜNG ---
 const MAX_HUNGER = 20;
 let hunger = MAX_HUNGER;
+// Vòng 17 (thức ăn): độ bão hòa (saturation) — vanilla bắt đầu 5, tối đa
+// bằng thanh đói; mọi hao đói đều trừ vào bão hòa TRƯỚC rồi mới trừ đói.
+let saturation = 5;
+function drainHunger(amount) {
+    if (!(amount > 0)) return;
+    const fromSat = Math.min(saturation, amount);
+    saturation -= fromSat;
+    hunger = Math.max(0, hunger - (amount - fromSat));
+}
 let hungerRenderAccumulator = 0;
 let hungerWarningCooldown = 0;
 let hungerStarveTimer = 0;
@@ -6634,30 +7292,61 @@ let lastDayPhaseForCount = DAY_START_PHASE;
 
 const FOOD_DEFS = {
     // Giá trị đói theo vanilla (đơn vị nửa đùi gà): Táo 4, Thịt sống 3, Thịt nướng 8, Thịt thối 4.
-    apple: { name: 'Táo', icon: '🍎', restore: 4, color: '#e74c3c' },
-    rawMeat: { name: 'Thịt sống', icon: '🥩', restore: 3, color: '#e57373' },
-    cookedMeat: { name: 'Thịt nướng', icon: '🍖', restore: 8, color: '#a0522d' },
-    rottenFlesh: { name: 'Thịt thối', icon: '🥴', restore: 4, color: '#6b7a3a' },
-    bread: { name: 'Bánh mì', icon: '🍞', restore: 5, color: '#d7a756' },
-    carrot: { name: 'Cà rốt', icon: '🥕', restore: 3, color: '#ff7f2a' },
-    potato: { name: 'Khoai tây', icon: '🥔', restore: 1, color: '#c8a165' },
-    baked_potato: { name: 'Khoai nướng', icon: '🥔', restore: 5, color: '#a67c3d' },
-    golden_apple: { name: 'Táo vàng', icon: '🍏', restore: 4, color: '#ffd700' },
-    enchanted_golden_apple: { name: 'Táo vàng phù phép', icon: '🌟', restore: 4, color: '#ffea00' },
-    raw_fish: { name: 'Cá sống', icon: '🐟', restore: 2, color: '#7fb3d5' },
-    cooked_fish: { name: 'Cá nướng', icon: '🐠', restore: 5, color: '#d98a4b' },
-    chorus_fruit: { name: 'Quả Chorus', icon: '🫐', restore: 4, color: '#a06cd5' },
-    honey_bottle: { name: 'Chai mật ong', icon: '🍯', restore: 6, color: '#f2b705' },
-    milk_bucket: { name: 'Xô sữa', icon: '🥛', restore: 0, color: '#f5f5f5' },
-    cookie: { name: 'Bánh quy', icon: '🍪', restore: 2, color: '#8d5a2b' },
-    pumpkin_pie: { name: 'Bánh bí ngô', icon: '🥧', restore: 8, color: '#e07b39' },
-    berries: { name: 'Quả mọng', icon: '🍇', restore: 2, color: '#c2185b' },
-    dried_kelp: { name: 'Tảo khô', icon: '🌿', restore: 1, color: '#4e7a3a' },
-    mushroom_stew: { name: 'Súp nấm', icon: '🍲', restore: 6, color: '#a1887f' },
-    beetroot_soup: { name: 'Súp củ dền', icon: '🍲', restore: 6, color: '#ad1457' },
-    pufferfish_item: { name: 'Cá nóc', icon: '🐡', restore: 1, color: '#e6c34a' }
+    apple: { name: 'Táo', icon: '🍎', restore: 4, saturation: 2.4, color: '#e74c3c' },
+    rawMeat: { name: 'Thịt sống', icon: '🥩', restore: 3, saturation: 1.8, color: '#e57373' },
+    cookedMeat: { name: 'Thịt nướng', icon: '🍖', restore: 8, saturation: 12.8, color: '#a0522d' },
+    rottenFlesh: { name: 'Thịt thối', icon: '🥴', restore: 4, saturation: 0.8, color: '#6b7a3a' },
+    bread: { name: 'Bánh mì', icon: '🍞', restore: 5, saturation: 6, color: '#d7a756' },
+    carrot: { name: 'Cà rốt', icon: '🥕', restore: 3, saturation: 3.6, color: '#ff7f2a' },
+    potato: { name: 'Khoai tây', icon: '🥔', restore: 1, saturation: 0.6, color: '#c8a165' },
+    baked_potato: { name: 'Khoai nướng', icon: '🥔', restore: 5, saturation: 6, color: '#a67c3d' },
+    golden_apple: { name: 'Táo vàng', icon: '🍏', restore: 4, saturation: 9.6, color: '#ffd700' },
+    enchanted_golden_apple: { name: 'Táo vàng phù phép', icon: '🌟', restore: 4, saturation: 9.6, color: '#ffea00' },
+    raw_fish: { name: 'Cá sống', icon: '🐟', restore: 2, saturation: 0.4, color: '#7fb3d5' },
+    cooked_fish: { name: 'Cá nướng', icon: '🐠', restore: 5, saturation: 6, color: '#d98a4b' },
+    chorus_fruit: { name: 'Quả Chorus', icon: '🫐', restore: 4, saturation: 2.4, color: '#a06cd5' },
+    honey_bottle: { name: 'Chai mật ong', icon: '🍯', restore: 6, saturation: 1.2, color: '#f2b705' },
+    milk_bucket: { name: 'Xô sữa', icon: '🥛', restore: 0, saturation: 0, color: '#f5f5f5' },
+    cookie: { name: 'Bánh quy', icon: '🍪', restore: 2, saturation: 0.4, color: '#8d5a2b' },
+    pumpkin_pie: { name: 'Bánh bí ngô', icon: '🥧', restore: 8, saturation: 4.8, color: '#e07b39' },
+    berries: { name: 'Quả mọng', icon: '🍇', restore: 2, saturation: 1.2, color: '#c2185b' },
+    dried_kelp: { name: 'Tảo khô', icon: '🌿', restore: 1, saturation: 0.6, color: '#4e7a3a' },
+    mushroom_stew: { name: 'Súp nấm', icon: '🍲', restore: 6, saturation: 7.2, color: '#a1887f' },
+    beetroot_soup: { name: 'Súp củ dền', icon: '🍲', restore: 6, saturation: 7.2, color: '#ad1457' },
+    pufferfish_item: { name: 'Cá nóc', icon: '🐡', restore: 1, saturation: 0.2, color: '#e6c34a' },
+    // --- Vòng 17 (r17-items A1/A6): thịt/cá riêng từng loại (độ no/bão hòa
+    // vanilla) + món ăn thiếu cho Balanced Diet. ---
+    // Thịt sống: bò 3/1.8, lợn 3/1.8, gà 2/1.2, cừu 2/1.2, thỏ 3/1.8.
+    beef: { name: 'Thịt bò sống', icon: '🥩', restore: 3, saturation: 1.8, color: '#c0392b' },
+    porkchop: { name: 'Thịt lợn sống', icon: '🥩', restore: 3, saturation: 1.8, color: '#e57373' },
+    chicken: { name: 'Thịt gà sống', icon: '🍗', restore: 2, saturation: 1.2, color: '#f5c6a5' },
+    mutton: { name: 'Thịt cừu sống', icon: '🥩', restore: 2, saturation: 1.2, color: '#d84315' },
+    rabbit: { name: 'Thịt thỏ sống', icon: '🥩', restore: 3, saturation: 1.8, color: '#d7a184' },
+    // Cá sống: tuyết 2/0.4, hồi 2/0.4, nhiệt đới 1/0.2.
+    cod: { name: 'Cá tuyết sống', icon: '🐟', restore: 2, saturation: 0.4, color: '#7fb3d5' },
+    salmon: { name: 'Cá hồi sống', icon: '🐟', restore: 2, saturation: 0.4, color: '#ef5350' },
+    tropical_fish: { name: 'Cá nhiệt đới', icon: '🐠', restore: 1, saturation: 0.2, color: '#fdd835' },
+    // Thịt/cá chín: bò 8/12.8, lợn 8/12.8, gà 6/7.2, cừu 6/9.6, thỏ 5/6,
+    // tuyết 5/6, hồi 6/9.6.
+    cooked_beef: { name: 'Thịt bò nướng', icon: '🍖', restore: 8, saturation: 12.8, color: '#8d4b2a' },
+    cooked_porkchop: { name: 'Thịt lợn nướng', icon: '🍖', restore: 8, saturation: 12.8, color: '#a0522d' },
+    cooked_chicken: { name: 'Thịt gà nướng', icon: '🍗', restore: 6, saturation: 7.2, color: '#d98a4b' },
+    cooked_mutton: { name: 'Thịt cừu nướng', icon: '🍖', restore: 6, saturation: 9.6, color: '#b25a2a' },
+    cooked_rabbit: { name: 'Thịt thỏ nướng', icon: '🍖', restore: 5, saturation: 6, color: '#a9805a' },
+    cooked_cod: { name: 'Cá tuyết nướng', icon: '🐠', restore: 5, saturation: 6, color: '#d98a4b' },
+    cooked_salmon: { name: 'Cá hồi nướng', icon: '🐠', restore: 6, saturation: 9.6, color: '#e07b39' },
+    melon_slice: { name: 'Lát dưa hấu', icon: '🍉', restore: 2, saturation: 1.2, color: '#e53935' },
+    poisonous_potato: { name: 'Khoai tây độc', icon: '🥔', restore: 2, saturation: 1.2, color: '#7cb342' },
+    rabbit_stew: { name: 'Súp thỏ', icon: '🍲', restore: 10, saturation: 12, color: '#a1887f' },
+    suspicious_stew: { name: 'Súp đáng ngờ', icon: '🍲', restore: 6, saturation: 7.2, color: '#8d6e63' },
+    // Ăn được (trước đây chỉ là nguyên liệu): cà rốt vàng 6/14.4, củ dền
+    // 1/1.2, mắt nhện 2/3.2 (có độc), quả phát sáng 2/0.4.
+    golden_carrot: { name: 'Cà rốt vàng', icon: '🥕', restore: 6, saturation: 14.4, color: '#ffd54f' },
+    beetroot: { name: 'Củ dền', icon: '🫜', restore: 1, saturation: 1.2, color: '#ad1457' },
+    spider_eye: { name: 'Mắt nhện', icon: '👁️', restore: 2, saturation: 3.2, color: '#8e24aa' },
+    glow_berries: { name: 'Quả phát sáng', icon: '🫐', restore: 2, saturation: 0.4, color: '#fdd835' }
 };
-const FOOD_ORDER = ['cooked_fish', 'bread', 'pumpkin_pie', 'golden_apple', 'enchanted_golden_apple', 'cookedMeat', 'apple', 'carrot', 'baked_potato', 'raw_fish', 'honey_bottle', 'mushroom_stew', 'beetroot_soup', 'potato', 'rawMeat', 'berries', 'cookie', 'dried_kelp', 'rottenFlesh', 'pufferfish_item'];
+const FOOD_ORDER = ['cooked_fish', 'bread', 'pumpkin_pie', 'golden_apple', 'enchanted_golden_apple', 'cookedMeat', 'apple', 'carrot', 'baked_potato', 'raw_fish', 'honey_bottle', 'mushroom_stew', 'beetroot_soup', 'potato', 'rawMeat', 'berries', 'cookie', 'dried_kelp', 'rottenFlesh', 'pufferfish_item', 'beef', 'porkchop', 'chicken', 'mutton', 'rabbit', 'cod', 'salmon', 'tropical_fish', 'cooked_beef', 'cooked_porkchop', 'cooked_chicken', 'cooked_mutton', 'cooked_rabbit', 'cooked_cod', 'cooked_salmon', 'melon_slice', 'poisonous_potato', 'rabbit_stew', 'suspicious_stew', 'golden_carrot', 'beetroot', 'spider_eye', 'glow_berries'];
 const foodInventory = new Map();
 const hungerContainer = document.getElementById('hunger-container');
 const foodValEl = document.getElementById('food-val');
@@ -6751,10 +7440,10 @@ function updateWorldBorder(delta) {
 function updateHunger(delta) {
     if (isDead || isUiOpen()) return;
     // Sáng tạo không đói, không hồi máu theo đói (như Minecraft thật).
-    if (gameMode !== 'survival') { if (hunger < MAX_HUNGER) { hunger = MAX_HUNGER; renderHunger(); } return; }
+    if (gameMode !== 'survival') { if (hunger < MAX_HUNGER) { hunger = MAX_HUNGER; saturation = MAX_HUNGER; renderHunger(); } return; }
     const drainRate = isSprinting ? 0.16 : 0; // vanilla: đi bộ không tốn exhaustion, chỉ chạy nhanh mới tốn
-    hunger = Math.max(0, hunger - drainRate * delta);
-    if (poisonTimer > 0) { poisonTimer -= delta; hunger = Math.max(0, hunger - 0.25 * delta); } // ngộ độc thịt thối
+    drainHunger(drainRate * delta); // Vòng 17 (thức ăn): trừ bão hòa trước
+    if (poisonTimer > 0) { poisonTimer -= delta; drainHunger(0.25 * delta); } // ngộ độc thịt thối
     hungerRenderAccumulator += delta;
     if (hungerRenderAccumulator >= 0.5) {
         hungerRenderAccumulator = 0;
@@ -6884,7 +7573,7 @@ function throwSelectedItem() {
     if (drop) { drop.vy = 2.2; drop.vx = dir.x * 3; drop.vz = dir.z * 3; } // bay về phía trước, nhặt lại được
     selectHotbarSlot(selectedHotbarIndex);
     updateHotbarUI();
-    playSound('place');
+    playSound('throw');
     showNotice(`Đã ném 1 ${def.name}.`);
     return true;
 }
@@ -6914,7 +7603,7 @@ function throwStack() {
     if (drop) { drop.vy = 2.2; drop.vx = dir.x * 3; drop.vz = dir.z * 3; }
     selectHotbarSlot(selectedHotbarIndex);
     updateHotbarUI();
-    playSound('place');
+    playSound('throw');
     showNotice(`Đã ném ${count} ${def.name}.`);
     return true;
 }
@@ -6991,26 +7680,66 @@ function updateEating(delta) {
             }
         } else {
             addFood(type, -1);
+            bumpStatMap(playerStats.foodsEaten, type); // r17-final-2: thống kê đồ ăn đã ăn
             hunger = Math.min(MAX_HUNGER, hunger + FOOD_DEFS[type].restore);
+            // Vòng 17 (thức ăn): cộng bão hòa đúng vanilla, tối đa bằng
+            // thanh đói sau khi ăn (thịt bò chín 12.8, cà rốt vàng 14.4...).
+            saturation = Math.min(hunger, saturation + (FOOD_DEFS[type].saturation || 0));
             renderHunger();
-            if (type === 'rottenFlesh' && Math.random() < 0.3) {
-                poisonTimer = 10;
-                showNotice('🤢 Thịt thối! Bạn bị ngộ độc (đói nhanh trong 10 giây).');
+            // Vòng 17 (thức ăn): Thịt thối — vanilla 80% dính hiệu ứng Đói
+            // 30 giây (không phải ngộ độc đói nhanh 10 giây như bản cũ).
+            if (type === 'rottenFlesh' && Math.random() < 0.8) {
+                applyEffect('hunger', 30, 1);
+                showNotice('🤢 Thịt thối! Bạn dính hiệu ứng Đói 30 giây (80%).');
             }
+            // Vòng 17 (r17-items): khoai độc 60% ngộ độc 5s; mắt nhện ngộ độc
+            // 4s; súp đáng ngờ cho hiệu ứng ngẫu nhiên theo hoa (vanilla).
+            if (type === 'poisonous_potato' && Math.random() < 0.6) {
+                poisonTimer = 5;
+                showNotice('🤢 Khoai tây độc! Bạn bị ngộ độc 5 giây.');
+            }
+            if (type === 'spider_eye') {
+                poisonTimer = 4;
+                showNotice('🕷️ Mắt nhện! Bạn bị ngộ độc 4 giây.');
+            }
+            if (type === 'suspicious_stew') {
+                const _fx = ['regeneration', 'jump_boost', 'night_vision', 'fire_resistance', 'blindness', 'weakness', 'poison', 'saturation'];
+                const _pick = _fx[Math.floor(Math.random() * _fx.length)];
+                if (_pick === 'saturation') { hunger = MAX_HUNGER; saturation = MAX_HUNGER; renderHunger(); showNotice('🍲 Súp đáng ngờ: no căng bụng!'); }
+                else { applyEffect(_pick, _pick === 'poison' ? 12 : 8, 1); showNotice(`🍲 Súp đáng ngờ: hiệu ứng ${_pick}!`); }
+            }
+            // Vòng 17 (r17-items): ăn súp xong trả lại bát (vanilla).
+            if ((type === 'mushroom_stew' || type === 'beetroot_soup' || type === 'rabbit_stew' || type === 'suspicious_stew') && gameMode === 'survival') {
+                addCraftingMaterial('bowl', 1);
+                showNotice('🍲 Ăn xong trả lại 1 Bát.');
+            }
+            // Vòng 17 (thức ăn): Cá nóc — vanilla: Độc IV 60s + Đói III
+            // 180s + Buồn nôn 15s (bản cũ chỉ đói nhanh 10 giây).
             if (type === 'pufferfish_item') {
-                poisonTimer = 10;
-                showNotice('🐡 Cá nóc! Bạn bị ngộ độc (đói nhanh trong 10 giây).');
+                applyEffect('poison', 60, 4);
+                applyEffect('hunger', 180, 3);
+                applyEffect('nausea', 15, 1);
+                showNotice('🐡 Cá nóc! Độc IV 60s + Đói III 180s + Buồn nôn 15s.');
             }
+            // Vòng 17 (thức ăn): Táo vàng — vanilla: Hồi máu II 5s + Hấp thụ
+            // 4 máu (2 tim vàng) 2 phút (bản cũ chỉ hồi máu dần 6 giây).
             if (type === 'golden_apple') {
-                potionHealTimer = 6; potionHealAcc = 0;
-                showNotice('🍏 Táo vàng: hồi máu dần trong 6 giây!');
+                applyEffect('regeneration', 5, 2);
+                applyEffect('absorption', 120, 1);
+                showNotice('🍏 Táo vàng: Hồi máu II 5s + Hấp thụ 2 tim vàng (2 phút)!');
             }
             if (type === 'enchanted_golden_apple') {
                 // Vanilla: chỉ Táo vàng phù phép mới mở thành tựu 'Quá mạnh'
                 // (Overpowered) — táo vàng thường không mở.
-                potionHealTimer = 20; potionHealAcc = 0;
+                // Vòng 17 (thức ăn): Táo vàng phù phép — vanilla: Hồi máu II
+                // 20s + Kháng cự 5 phút + Kháng lửa 5 phút + Hấp thụ 16 máu
+                // (8 tim vàng) 2 phút (bản cũ chỉ hồi máu dần 20 giây).
+                applyEffect('regeneration', 20, 2);
+                applyEffect('resistance', 300, 1);
+                applyEffect('fire_resistance', 300, 1);
+                applyEffect('absorption', 120, 4);
                 unlockAdvancement('overpowered');
-                showNotice('🌟 Táo vàng phù phép: hồi máu dần trong 20 giây!');
+                showNotice('🌟 Táo vàng phù phép: Hồi máu II 20s + Kháng cự 5p + Kháng lửa 5p + Hấp thụ 8 tim vàng!');
             }
             if (type === 'chorus_fruit') {
                 // Quả Chorus: dịch chuyển ngẫu nhiên (vanilla).
@@ -7026,7 +7755,7 @@ function updateEating(delta) {
                 showNotice(type === 'honey_bottle' ? '🍯 Mật ong đã giải độc!' : '🥛 Sữa đã giải độc, dập lửa và xóa hết hiệu ứng!');
                 if (type === 'milk_bucket') { hotbarSlots[selectedHotbarIndex] = 'bucket'; selectHotbarSlot(selectedHotbarIndex); }
             }
-            showNotice(`Đã ăn ${FOOD_DEFS[type].name}! Độ đói: ${Math.round(hunger)}/${MAX_HUNGER}`);
+            showNotice(`Đã ăn ${FOOD_DEFS[type].name}! Độ đói: ${Math.round(hunger)}/${MAX_HUNGER}, Bão hòa: ${saturation.toFixed(1)}`);
             unlockAchievement('first_eat');
             // Vòng 17 (A11): Husbandry (gốc) = ăn bất cứ thứ gì; A Balanced
             // Diet = ăn đủ 40 loại đồ ăn.
@@ -7086,7 +7815,8 @@ function updateCampfireCooking(delta) {
     campfireCookTimer -= delta;
     if (campfireCookTimer > 0) return;
     campfireCookTimer = 1;
-    if (getFoodCount('rawMeat') <= 0 && getFoodCount('raw_fish') <= 0) return;
+    // Vòng 17 (r17-items): còn thịt/cá sống riêng nào thì mới nấu.
+    if (!['rawMeat', 'raw_fish', 'beef', 'porkchop', 'chicken', 'mutton', 'rabbit', 'cod', 'salmon'].some(f => getFoodCount(f) > 0)) return;
 
     const px = Math.round(player.position.x);
     const py = Math.round(player.position.y);
@@ -7104,16 +7834,18 @@ function updateCampfireCooking(delta) {
     }
 
     if (near) {
-        if (getFoodCount('rawMeat') > 0) {
-            addFood('rawMeat', -1);
-            addFood('cookedMeat', 1);
-            showNotice('🔥 Lửa trại đã nấu chín 1 thịt sống!');
-        } else {
-            addFood('raw_fish', -1);
-            addFood('cooked_fish', 1);
-            showNotice('🔥 Lửa trại đã nấu chín 1 cá sống!');
+        // Vòng 17 (r17-items): lửa trại nấu mọi thịt/cá sống riêng (theo
+        // SMELT_RECIPES), không chỉ rawMeat/raw_fish chung chung.
+        const _cookable = [['beef', 'cooked_beef'], ['porkchop', 'cooked_porkchop'], ['chicken', 'cooked_chicken'], ['mutton', 'cooked_mutton'], ['rabbit', 'cooked_rabbit'], ['cod', 'cooked_cod'], ['salmon', 'cooked_salmon'], ['rawMeat', 'cookedMeat'], ['raw_fish', 'cooked_fish']];
+        for (const [raw, cooked] of _cookable) {
+            if (getFoodCount(raw) > 0) {
+                addFood(raw, -1);
+                addFood(cooked, 1);
+                showNotice(`🔥 Lửa trại đã nấu chín 1 ${FOOD_DEFS[raw].name}!`);
+                playSound('cook');
+                return;
+            }
         }
-        playSound('cook');
     }
 }
 
@@ -7146,6 +7878,10 @@ function updateCampfireEffects(delta, time) {
         campfireLight.intensity = 1.2 + Math.sin(time * 0.012) * 0.25;
         if (Math.random() < 0.65) {
             spawnParticles(nearest.x + 0.5, nearest.y + 0.8, nearest.z + 0.5, 2, '#ff8a3d', 0.9, 0.6);
+        }
+        if (Math.random() < 0.4) {
+            // Khói lửa trại bay lên (vanilla campfire_cosy_smoke).
+            spawnParticles(nearest.x + 0.5, nearest.y + 1.3, nearest.z + 0.5, 1, PARTICLE_COLORS.campfire_cosy_smoke, 0.5, 1.4);
         }
     } else {
         campfireLight.intensity = 0;
@@ -7216,8 +7952,30 @@ function getParticleMaterial(color) {
     }
     return particleMaterials.get(color);
 }
+// Hạt hình trái tim / nốt nhạc: vẽ glyph lên canvas rồi dùng làm texture cho
+// Sprite (luôn quay về phía camera, tô màu theo màu hạt).
+const particleShapeTextures = {};
+function getParticleShapeTexture(shape) {
+    if (particleShapeTextures[shape]) return particleShapeTextures[shape];
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+    const g = cv.getContext('2d');
+    g.font = 'bold 52px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffffff';
+    g.fillText(shape === 'heart' ? '♥' : '♪', 32, 34);
+    const tex = new THREE.CanvasTexture(cv);
+    particleShapeTextures[shape] = tex;
+    return tex;
+}
+const particleSpriteMaterials = new Map();
+function getParticleSpriteMaterial(color, shape) {
+    const key = color + '|' + shape;
+    if (!particleSpriteMaterials.has(key)) {
+        particleSpriteMaterials.set(key, new THREE.SpriteMaterial({ map: getParticleShapeTexture(shape), color, transparent: true, opacity: 0.95, depthWrite: false }));
+    }
+    return particleSpriteMaterials.get(key);
+}
 
-function spawnParticles(x, y, z, count, color, speed = 2.5, life = 0.7) {
+function spawnParticles(x, y, z, count, color, speed = 2.5, life = 0.7, shape = null) {
     // Giới hạn ~300 hạt: quá thì bỏ hạt cũ nhất (bản cũ mỗi hạt 1 Mesh,
     // không giới hạn — chơi lâu draw call tăng vô hạn).
     while (activeParticles.length > 300) {
@@ -7227,7 +7985,9 @@ function spawnParticles(x, y, z, count, color, speed = 2.5, life = 0.7) {
     if (!gameSettings.particles && count > 4) count = 2;
     const material = getParticleMaterial(color);
     for (let i = 0; i < count; i++) {
-        const mesh = new THREE.Mesh(particleGeometry, material);
+        const mesh = (shape === 'heart' || shape === 'note')
+            ? new THREE.Sprite(getParticleSpriteMaterial(color, shape))
+            : new THREE.Mesh(particleGeometry, material);
         mesh.position.set(
             x + (Math.random() - 0.5) * 0.7,
             y + (Math.random() - 0.5) * 0.7,
@@ -7318,7 +8078,8 @@ function isGrowthType(t) {
     return f === 'leaves' || f === 'sapling' || f === 'crop' ||
         t === BLOCK_TYPES.SUGAR_CANE || t === BLOCK_TYPES.CACTUS || t === BLOCK_TYPES.CHORUS_PLANT ||
         t === BLOCK_TYPES.BAMBOO || t === BLOCK_TYPES.BROWN_MUSHROOM || t === BLOCK_TYPES.RED_MUSHROOM ||
-        t === BLOCK_TYPES.VINE || t === BLOCK_TYPES.TWISTING_VINES || t === BLOCK_TYPES.WEEPING_VINES;
+        t === BLOCK_TYPES.VINE || t === BLOCK_TYPES.TWISTING_VINES || t === BLOCK_TYPES.WEEPING_VINES ||
+        t === BLOCK_TYPES.DRIED_GHAST; // Vòng 17 (r17-items B): ghast khô ngâm nước nở thành ghastling
 }
 function indexWorldBlock(key, type) {
     if (type === BLOCK_TYPES.WATER || type === BLOCK_TYPES.LAVA) liquidKeys.add(key); else { liquidKeys.delete(key); flowingLiquidKeys.delete(key); }
@@ -7930,12 +8691,12 @@ const STRUCTURE_ALIASES = {
 const STRUCTURE_LOOT = {
     desert_temple: [['gold_ingot', 1, 3, 0.75], ['iron_ingot', 1, 5, 0.75], ['emerald', 1, 3, 0.4], ['diamond', 1, 3, 0.3], ['bone', 2, 6, 0.6], ['gunpowder', 1, 3, 0.5], ['string', 2, 5, 0.4], ['flint', 1, 3, 0.4]],
     jungle_temple: [['iron_ingot', 1, 5, 0.75], ['gold_ingot', 1, 3, 0.6], ['emerald', 1, 2, 0.45], ['diamond', 1, 2, 0.3], ['bone', 2, 5, 0.6], ['arrow', 2, 6, 0.5], ['gunpowder', 1, 3, 0.5], ['string', 2, 4, 0.4]],
-    dungeon: [['coal', 1, 4, 0.7], ['iron_ingot', 1, 4, 0.7], ['gold_ingot', 1, 2, 0.4], ['bone', 2, 5, 0.7], ['string', 1, 4, 0.6], ['gunpowder', 1, 3, 0.5], ['wheat_item', 1, 4, 0.5], ['arrow', 2, 5, 0.4], ['flint', 1, 2, 0.3], ['music_disc_13', 1, 1, 0.12], ['music_disc_cat', 1, 1, 0.12], ['template_sentry', 1, 1, 0.1], ['template_vex', 1, 1, 0.08]], // Vòng 17 gapfill: đĩa nhạc trong rương dungeon; gapfill 2: mẫu Sentry/Vex
+    dungeon: [['coal', 1, 4, 0.7], ['iron_ingot', 1, 4, 0.7], ['gold_ingot', 1, 2, 0.4], ['bone', 2, 5, 0.7], ['string', 1, 4, 0.6], ['gunpowder', 1, 3, 0.5], ['wheat_item', 1, 4, 0.5], ['arrow', 2, 5, 0.4], ['flint', 1, 2, 0.3], ['music_disc_13', 1, 1, 0.12], ['music_disc_cat', 1, 1, 0.12], ['template_sentry', 1, 1, 0.1], ['template_vex', 1, 1, 0.08], ['chainmail_helmet', 1, 1, 0.08], ['chainmail_chestplate', 1, 1, 0.06], ['chainmail_leggings', 1, 1, 0.06], ['chainmail_boots', 1, 1, 0.08]], // Vòng 17 gapfill: đĩa nhạc trong rương dungeon; gapfill 2: mẫu Sentry/Vex; r17-items: giáp xích (vanilla: dungeon có giáp xích)
     mineshaft: [['iron_ingot', 1, 5, 0.8], ['gold_ingot', 1, 3, 0.5], ['coal', 2, 5, 0.7], ['diamond', 1, 2, 0.25], ['lapis', 2, 6, 0.5], ['redstone_dust', 2, 6, 0.5], ['wheat_seeds', 2, 5, 0.4], ['string', 1, 3, 0.4], ['feather', 1, 3, 0.3], ['music_disc_blocks', 1, 1, 0.1], ['template_wayfinder', 1, 1, 0.06], ['template_dune', 1, 1, 0.06], ['template_eye', 1, 1, 0.05], ['template_flow', 1, 1, 0.05], ['template_bolt', 1, 1, 0.05], ['template_host', 1, 1, 0.05], ['template_wild', 1, 1, 0.05], ['template_silence', 1, 1, 0.03]], // Vòng 17 gapfill: đĩa nhạc trong rương hầm mỏ; gapfill 2: các mẫu trim còn lại
     stronghold: [['iron_ingot', 1, 5, 0.8], ['gold_ingot', 1, 3, 0.6], ['emerald', 1, 2, 0.4], ['diamond', 1, 2, 0.3], ['ender_pearl', 1, 2, 0.35], ['bone', 2, 5, 0.5], ['string', 1, 4, 0.4], ['coal', 2, 4, 0.5]],
     shipwreck_supply: [['iron_ingot', 1, 5, 0.8], ['coal', 2, 5, 0.7], ['wheat_item', 2, 5, 0.6], ['carrot', 1, 4, 0.5], ['potato', 1, 4, 0.5], ['leather', 1, 3, 0.5], ['feather', 1, 3, 0.4], ['flint', 1, 2, 0.3]],
-    shipwreck_treasure: [['gold_ingot', 1, 4, 0.8], ['emerald', 1, 3, 0.6], ['diamond', 1, 3, 0.5], ['iron_ingot', 1, 5, 0.7], ['lapis', 2, 6, 0.5], ['template_coast', 1, 1, 0.12], ['template_tide', 1, 1, 0.08], [BLOCK_TYPES.SNIFFER_EGG, 1, 1, 0.08]], // Vòng 17 (gapfill 2): mẫu Coast/Tide + trứng sniffer ở tàu đắm (vanilla)
-    ocean_ruins: [['gold_ingot', 1, 3, 0.6], ['emerald', 1, 2, 0.4], ['coal', 1, 4, 0.6], ['prismarine_shard', 1, 3, 0.5], ['nautilus_shell', 1, 1, 0.2], ['flint', 1, 3, 0.4], ['leather', 1, 2, 0.3]],
+    shipwreck_treasure: [['gold_ingot', 1, 4, 0.8], ['emerald', 1, 3, 0.6], ['diamond', 1, 3, 0.5], ['iron_ingot', 1, 5, 0.7], ['lapis', 2, 6, 0.5], ['template_coast', 1, 1, 0.12], ['template_tide', 1, 1, 0.08], [BLOCK_TYPES.SNIFFER_EGG, 1, 1, 0.08], ['copper_nautilus_armor', 1, 1, 0.15], ['iron_nautilus_armor', 1, 1, 0.12], ['golden_nautilus_armor', 1, 1, 0.08]], // Vòng 17 (gapfill 2): mẫu Coast/Tide + trứng sniffer ở tàu đắm (vanilla); r17-items: giáp ốc anh vũ đồng/sắt/vàng
+    ocean_ruins: [['gold_ingot', 1, 3, 0.6], ['emerald', 1, 2, 0.4], ['coal', 1, 4, 0.6], ['prismarine_shard', 1, 3, 0.5], ['nautilus_shell', 1, 1, 0.2], ['flint', 1, 3, 0.4], ['leather', 1, 2, 0.3], ['copper_nautilus_armor', 1, 1, 0.12], ['iron_nautilus_armor', 1, 1, 0.1], ['diamond_nautilus_armor', 1, 1, 0.05]], // r17-items: giáp ốc anh vũ ở tàn tích biển
     ruined_portal: [['gold_ingot', 1, 3, 0.7], ['gold_nugget', 3, 9, 0.8], ['flint', 1, 3, 0.6], ['iron_ingot', 1, 3, 0.5], [BLOCK_TYPES.OBSIDIAN, 1, 2, 0.3]],
     fortress: [['gold_ingot', 1, 4, 0.7], ['iron_ingot', 1, 5, 0.7], ['diamond', 1, 2, 0.25], ['blaze_rod', 1, 2, 0.5], ['ghast_tear', 1, 1, 0.2], ['netherite_scrap', 1, 1, 0.12], ['gold_nugget', 2, 6, 0.6], ['magma_cream', 1, 2, 0.4]],
     bastion: [['gold_ingot', 1, 4, 0.8], ['gold_nugget', 3, 9, 0.8], ['iron_ingot', 1, 4, 0.6], ['netherite_scrap', 1, 1, 0.15], ['diamond', 1, 2, 0.25], ['ender_pearl', 1, 2, 0.3], ['quartz', 1, 4, 0.5], ['leather', 1, 3, 0.4], ['string', 1, 3, 0.3], ['template_netherite_upgrade', 1, 1, 0.12], ['template_snout', 1, 1, 0.15], ['template_rib', 1, 1, 0.15]], // Vòng 17 (gapfill 2): mẫu nâng cấp netherite + Snout/Rib ở Bastion (vanilla)
@@ -7952,9 +8713,9 @@ const STRUCTURE_LOOT = {
     igloo: [['coal', 1, 3, 0.6], ['gold_nugget', 1, 3, 0.5], ['iron_ingot', 1, 2, 0.4], ['emerald', 1, 1, 0.3], ['string', 1, 2, 0.4]],
     woodland_mansion: [['diamond', 1, 2, 0.35], ['gold_ingot', 1, 3, 0.5], ['iron_ingot', 1, 4, 0.6], ['emerald', 1, 2, 0.4], ['book', 1, 2, 0.4], ['string', 1, 3, 0.5], ['bone', 1, 3, 0.5], ['name_tag', 1, 1, 0.15], ['gold_nugget', 1, 4, 0.4]],
     ocean_monument: [[BLOCK_TYPES.SPONGE, 1, 2, 0.5], ['gold_ingot', 1, 3, 0.5], ['prismarine_shard', 1, 4, 0.6], [BLOCK_TYPES.GOLD_BLOCK, 1, 1, 0.15], ['emerald', 1, 2, 0.35]],
-    buried_treasure: [['diamond', 1, 2, 0.5], ['gold_ingot', 1, 4, 0.6], ['iron_ingot', 1, 5, 0.7], ['emerald', 1, 3, 0.5], ['prismarine_shard', 1, 3, 0.5], ['coal', 1, 4, 0.5]],
+    buried_treasure: [['diamond', 1, 2, 0.5], ['gold_ingot', 1, 4, 0.6], ['iron_ingot', 1, 5, 0.7], ['emerald', 1, 3, 0.5], ['prismarine_shard', 1, 3, 0.5], ['coal', 1, 4, 0.5], ['copper_nautilus_armor', 1, 1, 0.2], ['iron_nautilus_armor', 1, 1, 0.15], ['diamond_nautilus_armor', 1, 1, 0.08], ['globe_banner_pattern', 1, 1, 0.1]], // r17-items: giáp ốc anh vũ + mẫu cờ Địa cầu ở kho báu chôn giấu (vanilla: nautilus armor ở buried treasure)
     ancient_city: [['diamond', 1, 2, 0.4], ['emerald', 1, 3, 0.5], ['gold_ingot', 1, 3, 0.5], ['iron_ingot', 1, 4, 0.6], ['ender_pearl', 1, 2, 0.4], ['echo_shard', 1, 2, 0.35], ['book', 1, 2, 0.4], ['coal', 1, 4, 0.5]],
-    trial_chambers: [['diamond', 1, 2, 0.35], ['emerald', 1, 2, 0.5], ['gold_ingot', 1, 3, 0.5], ['iron_ingot', 1, 4, 0.6], ['trial_key', 1, 1, 0.4], ['breeze_rod', 1, 2, 0.3], ['arrow', 1, 4, 0.5]],
+    trial_chambers: [['diamond', 1, 2, 0.35], ['emerald', 1, 2, 0.5], ['gold_ingot', 1, 3, 0.5], ['iron_ingot', 1, 4, 0.6], ['trial_key', 1, 1, 0.4], ['breeze_rod', 1, 2, 0.3], ['arrow', 1, 4, 0.5], ['experience_bottle', 1, 3, 0.4]], // r17-items: chai kinh nghiệm ở phòng thử thách
     trail_ruins: [['pottery_sherd', 1, 2, 0.5], ['emerald', 1, 2, 0.4], ['gold_nugget', 1, 4, 0.5], ['iron_ingot', 1, 3, 0.5], ['coal', 1, 3, 0.5], ['stick', 1, 3, 0.4]],
     abandoned_camp: [['leather', 1, 3, 0.6], ['string', 1, 3, 0.5], ['iron_ingot', 1, 2, 0.4], ['coal', 1, 3, 0.5], ['stick', 1, 4, 0.5], ['gold_nugget', 1, 3, 0.4]]
 };
@@ -8257,7 +9018,14 @@ function generateOverworldStructures(chunk, cx, cz) {
     }
     // Vòng 17 (A3): 10 công trình mới — roll riêng (salt 21 mặt đất,
     // salt 22 ngầm) để không tranh với công trình cũ và không tranh nhau.
-    if (!hasVillage) {
+    // Vòng 17 (A3): công trình ngầm (thành phố cổ/phòng thử thách) và
+    // công trình mặt đất KHÔNG được chung 1 chunk — nếu không phòng thử
+    // thách (xây sau) sẽ đè lên trại/lều ở giữa chunk (đã thấy ở chunk
+    // (-4,-1): trại bỏ hoang và phòng thử thách cùng tâm, lửa trại bị
+    // sàn tuff đè mất). Công trình ngầm thắng, mặt đất nhường.
+    const rollDeepA3 = hash3(cx, 22, cz);
+    const hasDeepA3 = !isOceanBiome(biome) && !isBeachBiome(biome) && rollDeepA3 < 0.05;
+    if (!hasVillage && !hasDeepA3) {
         const rollA3 = hash3(cx, 21, cz);
         if (isOceanBiome(biome)) { if (rollA3 < 0.03) buildOceanMonument(chunk, ox, oz, hx, hz, hy, rng); }
         else if (isBeachBiome(biome)) { if (rollA3 < 0.03) buildBuriedTreasure(chunk, ox, oz, hx, hz, hy, rng); }
@@ -8269,9 +9037,8 @@ function generateOverworldStructures(chunk, cx, cz) {
         else if (rollA3 < 0.06) buildAbandonedCamp(chunk, ox, oz, hx, hz, hy, rng);
     }
     if (!isOceanBiome(biome) && !isBeachBiome(biome)) {
-        const rollDeep = hash3(cx, 22, cz);
-        if (rollDeep < 0.02) buildAncientCity(chunk, ox, oz, hx, hz, hy, rng);
-        else if (rollDeep < 0.05) buildTrialChambers(chunk, ox, oz, hx, hz, hy, rng);
+        if (rollDeepA3 < 0.02) buildAncientCity(chunk, ox, oz, hx, hz, hy, rng);
+        else if (rollDeepA3 < 0.05) buildTrialChambers(chunk, ox, oz, hx, hz, hy, rng);
     }
 }
 function generateNetherStructures(chunk, cx, cz) {
@@ -9256,6 +10023,14 @@ function loadChunk(cx, cz) {
         gy = vFarm(hx, hz + 7, BLOCK_TYPES.CARROTS, BLOCK_TYPES.POTATOES);
         vJob(hx - 3, gy + 1, hz + 7, BLOCK_TYPES.SMOKER);
         vJob(hx + 3, gy + 1, hz + 7, BLOCK_TYPES.FLETCHING_TABLE);
+        // Vòng 17 (r17-final): thêm thùng gỗ (ngư dân) + khung cửi (chăn
+        // cừu). Vị trí phải tránh: đèn đường 4 góc (±7,±7 — cột gỗ, chạy
+        // SAU bàn nên sẽ đè mất), đường sỏi (z=hz, x=hx), nhà, ruộng,
+        // giếng. Hai ô trống còn lại trong ±7: (hx-7, hz+1) và (hx+7, hz-1).
+        const gyBarrel = cachedH(hx - 7, hz + 1);
+        vJob(hx - 7, gyBarrel + 1, hz + 1, BLOCK_TYPES.BARREL);
+        const gyLoom = cachedH(hx + 7, hz - 1);
+        vJob(hx + 7, gyLoom + 1, hz - 1, BLOCK_TYPES.LOOM);
         // Vòng 17 (Nhóm C): ruộng thứ 3 (đông-bắc): lúa mì + cà rốt.
         // Đặt ở hz-8 (tràn 1 hàng ra mép chunk như ruộng nam đã tràn)
         // để không đè lên tường bắc của nhà thủ thư (hz-6).
@@ -10073,11 +10848,12 @@ function applyDeltaToLoaded(delta, playFx = false) {
 
     const key = getPosKey(delta.x, delta.y, delta.z);
     if (delta.action === 'break') {
+        const oldType = chunk.blocks.get(key);
         if (chunk.blocks.delete(key)) {
             worldBlocks.delete(key);
             unindexWorldBlock(key);
             markChunkDirtyAt(delta.x, delta.z);
-            if (playFx) playSound('break');
+            if (playFx) { playBlockSound('break', oldType); spawnParticles(delta.x + 0.5, delta.y + 0.5, delta.z + 0.5, 10, blockColorHex(oldType), 2.5, 0.6); }
         }
     } else {
         const type = clampBlockType(delta.blockType);
@@ -10085,7 +10861,7 @@ function applyDeltaToLoaded(delta, playFx = false) {
         worldBlocks.set(key, type);
         indexWorldBlock(key, type);
         markChunkDirtyAt(delta.x, delta.z);
-        if (playFx) playSound('place');
+        if (playFx) playBlockSound('place', type);
     }
     handleBlockChange(delta.x, delta.y, delta.z);
 }
@@ -10203,7 +10979,7 @@ function addBlock(x, y, z, type, playFx = false, isNetworkSync = false, force = 
         }
     }
 
-    if (playFx) playSound('place');
+    if (playFx) playBlockSound('place', blockType);
     if (!isNetworkSync) {
         rememberDelta({ action: 'place', x, y, z, blockType });
         queueBlockUpdate({ type: 'block_update', action: 'place', x, y, z, blockType, dimension: currentDimension });
@@ -10232,8 +11008,19 @@ function removeBlockAt(x, y, z, playFx = false, isNetworkSync = false) {
     unindexWorldBlock(key);
     // Vòng 17 (nhóm C): phá shrieker thì gỡ khỏi sổ đăng ký (không triệu hồi warden nữa).
     if (removedType === BLOCK_TYPES.SCULK_SHRIEKER) unregisterShrieker(x, y, z);
+    // Vòng 17 (A1): phá Tim Creaking thì giết mọi Creaking trong 32 block (vanilla: tim là điểm yếu duy nhất của nó).
+    if (removedType === BLOCK_TYPES.CREAKING_HEART) {
+        for (const a of animals.slice()) {
+            if (a.type === 'creaking' && Math.hypot(a.group.position.x - x, a.group.position.z - z) < 32) {
+                a._heartKill = true;
+                damageAnimal(a, 999, 0, 0);
+            }
+        }
+        showNotice('💔 Tim Creaking đã vỡ — Creaking gần đó tan biến!');
+    }
 
-    if (playFx) playSound('break');
+    // Vòng 17 (âm thanh/hạt): phá block kêu theo chất liệu + vỡ ra hạt màu block.
+    if (playFx) { playBlockSound('break', removedType); spawnParticles(x + 0.5, y + 0.5, z + 0.5, 10, blockColorHex(removedType), 2.5, 0.6); }
     if (!isNetworkSync) {
         rememberDelta({ action: 'break', x, y, z });
         queueBlockUpdate({ type: 'block_update', action: 'break', x, y, z, blockType: removedType, dimension: currentDimension });
@@ -10687,7 +11474,8 @@ function damageLocalPlayer(amount, reason, force = false) {
         renderHearts();
         triggerDamageFlash();
         showNotice('✨ Totem bất tử đã cứu bạn! (Totem đã vỡ)');
-        playSound('levelup');
+        playSound('totem');
+        spawnCommandParticles('totem', player.position.x, player.position.y + 1, player.position.z, 24);
         // Vòng 17 (A11): Postmortal — dùng Totem of Undying để thoát chết.
         unlockAdvancement('postmortal');
         return;
@@ -10709,10 +11497,15 @@ function damageLocalPlayer(amount, reason, force = false) {
 // bấm Hồi sinh hoặc Về menu chính (bản cũ tự hồi sinh sau 2.5s, không nút).
 let lastDeathReason = '';
 function showDeathScreen(reason) {
+    playerStats.deaths++; updateScoreboard(); // Vòng 17 (r17-final): scoreboard đếm lần chết
     if (isDead) return;
     isDead = true;
     isFlying = false;
     lastDeathReason = reason;
+    // Vòng 17 (r17-final-2 — tin nhắn chết kiểu vanilla): hiện trong chat;
+    // chơi mạng thì gửi lên server để các máy khác cũng thấy.
+    if (gameRules.showDeathMessages) showSystemChatMessage(formatDeathMessage(myPlayerName, reason));
+    if (playMode === 'multiplayer') sendNetwork({ type: 'player_died', reason: String(reason || '').slice(0, 100) });
     // Vòng 17 (gapfill 2): ghi điểm chết để La bàn hồi sinh chỉ về đó (vanilla).
     deathPoint = { x: Math.floor(player.position.x), y: Math.floor(player.position.y), z: Math.floor(player.position.z), dim: currentDimension };
     // Vòng 17: doImmediateRespawn=true (và không phải hardcore) thì chết
@@ -10756,7 +11549,7 @@ function doRespawn() {
     }
     isDead = false;
     myHealth = MAX_HEALTH;
-    hunger = MAX_HUNGER; // vanilla: hồi sinh đầy đói (bản cũ chỉ 6)
+    hunger = MAX_HUNGER; saturation = 5; // vanilla: hồi sinh đầy đói (bản cũ chỉ 6)
     if (deathScreenEl) deathScreenEl.style.display = 'none';
     respawnLocalPlayer();
     camera.position.copy(player.position);
@@ -10769,7 +11562,7 @@ function doDeathToTitle() {
     if (deathScreenEl) deathScreenEl.style.display = 'none';
     isDead = false;
     myHealth = MAX_HEALTH;
-    hunger = MAX_HUNGER;
+    hunger = MAX_HUNGER; saturation = 5;
     saveSessionState();
     returnToTitle();
 }
@@ -10903,13 +11696,42 @@ function removeHitbox(hitbox) {
     if (index !== -1) playerHitboxes.splice(index, 1);
 }
 
-function createPlayerMesh(id, colorHex = '#3498db', name = 'Player') {
+// Vòng 17 (r17-final): model Steve/Alex + skin tùy chỉnh (ảnh PNG 64x64:
+// lấy vùng đầu 8x8 ở (8,8) làm texture cho đầu; các mặt còn lại cũng dùng
+// ảnh đầu — rút gọn, đủ để nhận ra skin).
+function createPlayerMesh(id, colorHex = '#3498db', name = 'Player', model = 'steve', skinDataUrl = null) {
     const group = new THREE.Group();
+    const isAlex = model === 'alex';
 
     const headMat = new THREE.MeshLambertMaterial({ color: 0xffcc80 });
+    if (skinDataUrl) {
+        try {
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+                    const cx = c.getContext('2d'); cx.imageSmoothingEnabled = false;
+                    cx.drawImage(img, 8, 8, 8, 8, 0, 0, 64, 64); // vùng đầu skin vanilla
+                    const tex = new THREE.CanvasTexture(c);
+                    headMat.map = tex; headMat.color.set(0xffffff); headMat.needsUpdate = true;
+                } catch (e) {}
+            };
+            img.src = skinDataUrl;
+        } catch (e) {}
+    }
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), headMat);
     head.position.y = 1.45;
     group.add(head);
+    // Tóc: Steve tóc nâu ngắn trên đỉnh; Alex tóc cam dài (che sau gáy).
+    const hairMat = new THREE.MeshLambertMaterial({ color: isAlex ? 0xe67e22 : 0x3b2a18 });
+    const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.12, 0.52), hairMat);
+    hairTop.position.y = 1.74;
+    group.add(hairTop);
+    if (isAlex) {
+        const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.55, 0.1), hairMat);
+        hairBack.position.set(0, 1.35, -0.26);
+        group.add(hairBack);
+    }
 
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
     const eye1 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.02), eyeMat);
@@ -10924,7 +11746,9 @@ function createPlayerMesh(id, colorHex = '#3498db', name = 'Player') {
     group.add(body);
 
     const armMat = new THREE.MeshLambertMaterial({ color: colorHex });
-    const armLeft = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.75, 0.2), armMat);
+    // Alex tay thon (0.15) như vanilla, Steve tay to (0.2).
+    const armW = isAlex ? 0.15 : 0.2;
+    const armLeft = new THREE.Mesh(new THREE.BoxGeometry(armW, 0.75, 0.2), armMat);
     armLeft.position.set(-0.42, 0.85, 0);
     const armRight = armLeft.clone();
     armRight.position.x = 0.42;
@@ -11165,7 +11989,9 @@ function saveComfortSettings() { try { localStorage.setItem(COMFORT_KEY, JSON.st
 let shakeTrauma = 0;
 function addShake(amount) { if (comfortSettings.shake) shakeTrauma = Math.min(1, shakeTrauma + amount); }
 function applyCalmColors() {
-    if (renderer && renderer.domElement) renderer.domElement.style.filter = comfortSettings.calmColors ? 'saturate(0.82) brightness(0.96)' : '';
+    // Vòng 17 (r17-final-2): độ sáng (brightness) gộp vào filter của canvas cùng với màu dịu.
+    const b = (gameSettings.brightness !== undefined ? gameSettings.brightness : 1) * (comfortSettings.calmColors ? 0.96 : 1);
+    if (renderer && renderer.domElement) renderer.domElement.style.filter = comfortSettings.calmColors ? `saturate(0.82) brightness(${b})` : (b !== 1 ? `brightness(${b})` : '');
     document.body.classList.toggle('calm-mode', comfortSettings.calmColors || !comfortSettings.flashes);
 }
 function initComfortSettingsUI() {
@@ -11244,6 +12070,58 @@ function showChatMessage(from, text) {
         const transient = chatNotifEl.querySelector('.chat-msg:not(.chat-persistent)');
         (transient || chatNotifEl.firstChild).remove();
     }
+}
+// Vòng 17 (r17-final-2 — tin nhắn hệ thống kiểu vanilla): tin chết / vào-ra /
+// thành tựu hiện trong #chat-notif như chat thường (ở lại, không mờ sau 4s
+// như showNotice), chữ vàng như tin hệ thống của Minecraft.
+function showSystemChatMessage(text) {
+    chatHistory.push(text);
+    if (chatHistory.length > 50) chatHistory.shift();
+    const div = document.createElement('div');
+    div.className = 'chat-msg chat-persistent';
+    div.style.color = '#ffff55';
+    div.innerText = text;
+    chatNotifEl.appendChild(div);
+    while (chatNotifEl.children.length > 12) {
+        const transient = chatNotifEl.querySelector('.chat-msg:not(.chat-persistent)');
+        (transient || chatNotifEl.firstChild).remove();
+    }
+}
+// Tin nhắn chết kiểu vanilla theo nguyên nhân (reason là chuỗi Việt trong
+// damageLocalPlayer / DAMAGE_TYPE_LABELS; killerName = tên người chơi giết).
+function formatDeathMessage(name, reason, killerName) {
+    if (killerName) return `${name} bị ${killerName} giết`;
+    const r = String(reason || '');
+    if (r === 'Ngã từ trên cao') return `${name} rơi từ trên cao xuống`;
+    if (r === 'Chết đuối') return `${name} chết đuối`;
+    if (r === 'Dung nham') return `${name} bơi trong dung nham`;
+    if (r === 'Lửa') return `${name} bị thiêu chết`;
+    if (r === 'Cơn đói') return `${name} chết đói`;
+    if (r === 'Hư không') return `${name} rơi khỏi thế giới`;
+    if (r === 'Ngạt thở') return `${name} bị ngạt trong tường`;
+    if (r === 'Xương rồng') return `${name} bị xương rồng đâm chết`;
+    if (r === 'Magma') return `${name} chết trên khối Magma`;
+    if (r === 'Mũi tên') return `${name} bị bắn chết`;
+    if (r === 'Đạn Shulker') return `${name} bị đạn Shulker giết`;
+    if (r === 'Rồng Ender') return `${name} bị Rồng Ender giết`;
+    if (r === 'Hơi thở rồng') return `${name} bị hơi thở rồng giết`;
+    if (r === 'Sóng âm Warden') return `${name} bị sóng âm Warden giết`;
+    if (r === 'Cá nóc') return `${name} bị cá nóc chích chết`;
+    if (r === 'Ong đốt') return `${name} bị ong đốt chết`;
+    if (r === 'Gió Breeze') return `${name} bị gió Breeze giết`;
+    if (r === 'Thuốc gây hại') return `${name} chết vì thuốc gây hại`;
+    if (r === 'Hiệu ứng Héo') return `${name} héo mòn mà chết`;
+    if (r === 'Độc chết người' || r === 'Độc') return `${name} chết vì độc`;
+    if (r === 'Đóng băng' || r === 'Lạnh cóng trong tuyết bột') return `${name} chết cóng`;
+    if (r === 'Biên giới thế giới') return `${name} chết ở biên giới thế giới`;
+    if (r === 'Vụ nổ') return `${name} nổ tung`;
+    if (r === 'Sét đánh') return `${name} bị sét đánh chết`;
+    if (r === 'Phép thuật') return `${name} chết vì phép thuật`;
+    if (r === 'Gai') return `${name} bị gai đâm chết`;
+    if (r === 'lệnh admin') return `${name} đã bị giết`;
+    if (r === 'Creeper' || r.toLowerCase() === 'creeper') return `${name} nổ tung vì Creeper`;
+    if (r) return `${name} bị ${r} giết`;
+    return `${name} đã chết`;
 }
 // Cùng một cảnh báo (vd: bị từ chối quyền admin) chỉ hiện tối đa 1 lần
 // trong `ms` — tránh spam khi người chơi giữ/tap phím G liên tục.
@@ -11380,6 +12258,39 @@ try {
 } catch (e) { myPlayerName = 'Steve_' + Math.floor(1000 + Math.random() * 9000); }
 let mySkinColor = '#3498db';
 try { mySkinColor = localStorage.getItem('mc_skin') || '#3498db'; } catch (e) {}
+// Vòng 17 (r17-final): SKIN — chọn Steve/Alex + tải skin tùy chỉnh (ảnh PNG
+// 64x64 kiểu Minecraft). Model lưu localStorage, gửi kèm set_name để người
+// chơi khác thấy đúng model (server chỉ chuyển tiếp, xem server.js).
+let mySkinModel = 'steve'; // 'steve' | 'alex'
+try { mySkinModel = localStorage.getItem('mc_skin_model') || 'steve'; } catch (e) {}
+let myCustomSkin = null; // dataURL ảnh skin (<= 300KB), null = không dùng
+try { myCustomSkin = localStorage.getItem('mc_skin_custom') || null; } catch (e) {}
+function setSkinModel(model) {
+    if (model !== 'steve' && model !== 'alex') return;
+    mySkinModel = model;
+    try { localStorage.setItem('mc_skin_model', model); } catch (e) {}
+    // Vẽ lại búp bê kho đồ + báo server để người khác thấy model mới.
+    if (typeof drawArmorDoll === 'function') drawArmorDoll();
+    if (typeof socket !== 'undefined' && socket && socket.readyState === 1) {
+        try { socket.send(JSON.stringify({ type: 'set_name', name: myPlayerName, color: mySkinColor, model: mySkinModel, skin: myCustomSkin })); } catch (e) {}
+    }
+    showNotice(model === 'alex' ? '👩 Đã chọn skin Alex (tay thon, tóc cam dài).' : '🧑 Đã chọn skin Steve (tay to, tóc nâu).');
+}
+function setCustomSkin(dataUrl) {
+    if (!dataUrl || dataUrl.length > 400000) { showNotice('🖼 Skin tùy chỉnh quá lớn (tối đa ~300KB) — dùng ảnh PNG 64x64!'); return false; }
+    myCustomSkin = dataUrl;
+    try { localStorage.setItem('mc_skin_custom', dataUrl); } catch (e) { showNotice('🖼 Không lưu được skin (bộ nhớ trình duyệt đầy)!'); return false; }
+    if (typeof drawArmorDoll === 'function') drawArmorDoll();
+    showNotice('🖼 Đã tải skin tùy chỉnh! (Áp vào đầu nhân vật trong kho đồ + model 3D; người chơi khác thấy màu áo + model Steve/Alex của bạn.)');
+    return true;
+}
+function clearCustomSkin() {
+    myCustomSkin = null;
+    try { localStorage.removeItem('mc_skin_custom'); } catch (e) {}
+    try { drawArmorDoll._skinImg = null; } catch (e) {}
+    if (typeof drawArmorDoll === 'function') drawArmorDoll();
+    showNotice('🖼 Đã gỡ skin tùy chỉnh — về lại Steve/Alex mặc định.');
+}
 // --- Vòng 17: MÀN HÌNH TÙY CHỌN TẠO THẾ GIỚI (vanilla "Create New World") ---
 // Bấm Chơi đơn/Chơi mạng -> panel này (không vào game ngay). Panel chỉ là
 // 1 section riêng trong index.html, không sửa title của agent đồ họa.
@@ -11505,7 +12416,7 @@ function startGame(mode, worldCfg) {
         showNotice('Đã bật điều khiển cảm ứng: kéo màn hình để nhìn, dùng D-pad để đi.');
     }
     // Mỗi chế độ bắt đầu sạch: về spawn, đầy máu/no, không chết.
-    isDead = false; myHealth = MAX_HEALTH; hunger = MAX_HUNGER;
+    isDead = false; myHealth = MAX_HEALTH; hunger = MAX_HUNGER; saturation = 5;
     if (deathScreenEl) deathScreenEl.style.display = 'none';
     renderHearts(); renderHunger();
     if (playMode === 'multiplayer') {
@@ -11596,7 +12507,7 @@ function resumeGame() {
 const SESSION_STATE_KEY = 'mc_session_state_v1';
 function saveSessionState() {
     if (playMode !== 'multiplayer') return;
-    try { sessionStorage.setItem(SESSION_STATE_KEY, JSON.stringify({ health: myHealth, hunger, isDead, deathReason: lastDeathReason, gameMode, xpLevel, xpPoints, name: myPlayerName })); } catch (e) {}
+    try { sessionStorage.setItem(SESSION_STATE_KEY, JSON.stringify({ health: myHealth, hunger, saturation, isDead, deathReason: lastDeathReason, gameMode, xpLevel, xpPoints, name: myPlayerName })); } catch (e) {}
 }
 function loadSessionState() {
     try { const s = JSON.parse(sessionStorage.getItem(SESSION_STATE_KEY) || 'null'); return (s && s.name === myPlayerName) ? s : null; } catch (e) { return null; }
@@ -11624,7 +12535,7 @@ function connectMultiplayer() {
     socket.onopen = () => {
         netStatus.innerText = 'Đang đo...';
         netStatus.style.color = '#ffeb3b';
-        try { socket.send(JSON.stringify({ type: 'set_name', name: myPlayerName, color: mySkinColor })); } catch (e) {}
+        try { socket.send(JSON.stringify({ type: 'set_name', name: myPlayerName, color: mySkinColor, model: mySkinModel, skin: myCustomSkin })); } catch (e) {}
         // Vòng 17: gửi cấu hình thế giới chủ phòng đã chọn ở panel — server
         // chỉ áp dụng nếu phòng chưa có ai (người vào sau chơi cùng map đó).
         if (pendingWorldConfig) {
@@ -11667,6 +12578,7 @@ function connectMultiplayer() {
                 if (savedState && playMode === 'multiplayer') {
                     myHealth = Math.max(0, Math.min(MAX_HEALTH, savedState.health | 0));
                     hunger = Math.max(0, Math.min(MAX_HUNGER, savedState.hunger ?? MAX_HUNGER));
+                    saturation = Math.max(0, Math.min(MAX_HUNGER, savedState.saturation ?? 5));
                     xpLevel = savedState.xpLevel | 0; xpPoints = savedState.xpPoints | 0;
                     updateXpHud();
                     if (savedState.isDead) {
@@ -11709,7 +12621,7 @@ function connectMultiplayer() {
                 data.players.forEach(p => {
                     knownPlayers.set(p.id, { id: p.id, name: p.name, color: p.color, isAdmin: !!p.isAdmin });
                     if (p.id !== myPlayerId) {
-                        const avatar = createPlayerMesh(p.id, p.color, p.name);
+                        const avatar = createPlayerMesh(p.id, p.color, p.name, p.model, p.skin);
                         avatar.position.set(p.x, p.y - PLAYER_HEIGHT, p.z);
                         avatar.userData.targetPos.set(p.x, p.y - PLAYER_HEIGHT, p.z);
                         if (p.hp <= 0) {
@@ -11766,7 +12678,7 @@ function connectMultiplayer() {
                 updatePlayersHUD();
 
                 if (!remotePlayers.has(data.player.id)) {
-                    const avatar = createPlayerMesh(data.player.id, data.player.color, data.player.name);
+                    const avatar = createPlayerMesh(data.player.id, data.player.color, data.player.name, data.player.model, data.player.skin);
                     avatar.position.set(data.player.x, data.player.y - PLAYER_HEIGHT, data.player.z);
                     avatar.userData.targetPos.set(data.player.x, data.player.y - PLAYER_HEIGHT, data.player.z);
                     if (data.player.hp <= 0) {
@@ -11776,7 +12688,7 @@ function connectMultiplayer() {
                     scene.add(avatar);
                     remotePlayers.set(data.player.id, avatar);
                 }
-                showNotice(`${data.player.name} vừa tham gia game!`);
+                showSystemChatMessage(`${data.player.name} đã vào game`); // r17-final-2: tin vào game trong chat
             } else if (data.type === 'player_moved') {
                 const mesh = remotePlayers.get(data.id);
                 if (mesh) {
@@ -11812,7 +12724,8 @@ function connectMultiplayer() {
                             const rb2 = document.getElementById('btn-death-respawn');
                             if (rb2) rb2.style.display = 'none';
                         }
-                        if (gameRules.showDeathMessages) showNotice(`Bạn đã bị ${data.attackerName} hạ gục!`);
+                        if (gameRules.showDeathMessages) showSystemChatMessage(formatDeathMessage(myPlayerName, null, data.attackerName));
+                        playerStats.deaths++; updateScoreboard(); // r17-final-2: chết PvP cũng tính vào thống kê
                     } else {
                         showNotice(`Bạn bị ${data.attackerName} đấm!`);
                     }
@@ -11825,7 +12738,8 @@ function connectMultiplayer() {
                             removeHitbox(avatar.userData.hitbox);
                         }
                         // Vòng 17: showDeathMessages=false thì không báo tin chết của người khác.
-                        if (gameRules.showDeathMessages) showNotice(`${data.attackerName} đã tiêu diệt ${data.targetName}!`);
+                        // r17-final-2: tin chết kiểu vanilla trong chat ("X bị Y giết").
+                        if (gameRules.showDeathMessages) showSystemChatMessage(formatDeathMessage(data.targetName, null, data.attackerName));
                     } else {
                         if (avatar) flashPlayerRed(avatar);
                         if (data.attackerId === myPlayerId) {
@@ -11877,7 +12791,13 @@ function connectMultiplayer() {
                 const name = knownPlayers.get(data.id)?.name || `Player ${data.id}`;
                 knownPlayers.delete(data.id);
                 updatePlayersHUD();
-                showNotice(`Người chơi ${name} đã rời phòng.`);
+                showSystemChatMessage(`Người chơi ${name} đã rời game`); // r17-final-2: tin rời game trong chat
+            } else if (data.type === 'player_died') {
+                // r17-final-2: người khác chết vì môi trường (rơi/dung nham/...) — server relay từ máy họ.
+                if (data.id !== myPlayerId && gameRules.showDeathMessages) showSystemChatMessage(formatDeathMessage(data.name || 'Người chơi', data.reason));
+            } else if (data.type === 'advancement') {
+                // r17-final-2: người khác đạt thành tựu — server relay từ máy họ.
+                if (data.id !== myPlayerId && gameRules.announceAdvancements) showSystemChatMessage(`${data.name} đã đạt được thành tựu [${data.advName}]`);
             } else if (data.type === 'gamemode_changed') {
                 if (data.id === myPlayerId) {
                     applyGameMode(data.gamemode, false);
@@ -11928,8 +12848,24 @@ function connectMultiplayer() {
                 }
             } else if (data.type === 'give') {
                 if (data.id === myPlayerId) {
-                    // Vòng 17: server có thể cho vật phẩm dạng chuỗi (trứng/sách/thuốc).
-                    if (data.item && (MATERIAL_DEFS[data.item] || SPECIAL_ITEMS[data.item])) {
+                    // Vòng 17 (r17-items): server có thể cho vật phẩm dạng
+                    // chuỗi (trứng/sách/thuốc) — resolve qua resolveGiveArg
+                    // để alias vanilla + đồ ăn cũng nhận được.
+                    const _g = data.item ? resolveGiveArg(data.item) : null;
+                    if (_g && _g.kind === 'item' && FOOD_DEFS[_g.id] && !SPECIAL_ITEMS[_g.id]) {
+                        addFood(_g.id, data.amount);
+                        updateHotbarUI();
+                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${FOOD_DEFS[_g.id].name}!`);
+                    } else if (_g && _g.kind === 'item' && MATERIAL_DEFS[_g.id]) {
+                        addCraftingMaterial(_g.id, data.amount);
+                        updateHotbarUI();
+                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${MATERIAL_DEFS[_g.id].name}!`);
+                    } else if (_g && _g.kind === 'item' && SPECIAL_ITEMS[_g.id]) {
+                        const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
+                        if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = _g.id; selectHotbarSlot(emptyIdx); }
+                        updateHotbarUI();
+                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${SPECIAL_ITEMS[_g.id].name}!`);
+                    } else if (data.item && (MATERIAL_DEFS[data.item] || SPECIAL_ITEMS[data.item])) {
                         if (MATERIAL_DEFS[data.item]) addCraftingMaterial(data.item, data.amount);
                         else {
                             const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
@@ -11945,7 +12881,7 @@ function connectMultiplayer() {
                 }
             } else if (data.type === 'heal') {
                 if (data.id === myPlayerId) {
-                    myHealth = attrMaxHealth; hunger = MAX_HEALTH;
+                    myHealth = attrMaxHealth; hunger = MAX_HEALTH; saturation = MAX_HUNGER;
                     lastHeartsRendered = -1; lastHungerActive = -1;
                     renderHearts(); renderHunger();
                     showNotice('💚 Admin đã hồi máu + no cho bạn!');
@@ -12323,7 +13259,7 @@ let genericPanelOpen = false; // true khi panel đang mở là panel phụ (lò/
 
 let pauseOpen = false; // menu tạm dừng đang mở (kể cả khi mở bằng nút ☰ trên cảm ứng)
 function isUiOpen() {
-    return inventoryOpen || craftingOpen || adminOpen || chatOpen || pauseOpen || commandBlockOpen || structureBlockOpen || advScreenOpen;
+    return inventoryOpen || craftingOpen || adminOpen || chatOpen || pauseOpen || commandBlockOpen || structureBlockOpen || advScreenOpen || statsOpen || settingsOpen || keybindsOpen;
 }
 const euler = new THREE.Euler(0, 0, 0, 'YXZ');
 const keys = {};
@@ -12372,7 +13308,7 @@ let lastFrameDelta = 0.016;
 
 // --- Cài đặt (âm lượng, độ nhạy chuột, tầm nhìn, độ khó, nhạc...) ---
 const SETTINGS_KEY = 'mc_settings_v1';
-const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false };
+const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, language: 'vi', chatVisible: true, chatOpacity: 1 };
 applyAccessibilitySettings(); // áp dụng cỡ chữ/mù màu/giảm chuyển động sau khi gameSettings đã khai báo
 try { Object.assign(gameSettings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) {}
 function saveGameSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings)); } catch (e) {} }
@@ -12755,6 +13691,357 @@ function closeAdvancementsPanel() {
     if (screen) screen.classList.remove('open');
     advScreenOpen = false;
 }
+// --- Vòng 17 (r17-final-2): MÀN HÌNH THỐNG KÊ 4 tab kiểu vanilla ---
+// Chung / Khối / Vật phẩm / Mob. Mọi số đều đếm thật từ hành động trong
+// game (hook ở phá/đặt/giết/ăn/chế/nhảy/di chuyển/chết); mở từ menu Tạm
+// dừng (Esc) → nút 📊 Thống kê.
+let statsOpen = false, statsTab = 'general';
+const STATS_TABS = { general: 'Chung', blocks: 'Khối', items: 'Vật phẩm', mobs: 'Mob' };
+function fmtPlayTime(s) {
+    s = Math.floor(s || 0);
+    const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60;
+    return h > 0 ? `${h} giờ ${m} phút` : m > 0 ? `${m} phút ${ss} giây` : `${ss} giây`;
+}
+function fmtDist(m) {
+    m = m || 0;
+    return m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.floor(m)} m`;
+}
+function statRows(map, nameOf) {
+    const entries = Object.entries(map || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0) return '<div class="stats-row"><span>Chưa có số liệu — chơi thử rồi quay lại xem.</span><b></b></div>';
+    return entries.slice(0, 60).map(([k, v]) => `<div class="stats-row"><span>${nameOf(k)}</span><b>${v}</b></div>`).join('');
+}
+function openStatsPanel(tab) {
+    if (tab) statsTab = tab;
+    const screen = document.getElementById('stats-screen');
+    const grid = document.getElementById('stats-grid');
+    const tabsEl = document.getElementById('stats-tabs');
+    if (!screen || !grid || !tabsEl) return;
+    exitPointerLockQuiet();
+    statsOpen = true;
+    screen.classList.add('open');
+    // Tạm ẩn menu tạm dừng khi xem thống kê (đóng sẽ quay lại menu).
+    const pause = document.getElementById('pause-menu');
+    if (pause) pause.style.display = 'none';
+    pauseOpen = false;
+    clearKeys();
+    const closeBtn = document.getElementById('stats-close');
+    if (closeBtn) closeBtn.onclick = () => closeStatsPanel(true);
+    const resetBtn = document.getElementById('stats-reset');
+    if (resetBtn) resetBtn.onclick = () => {
+        for (const k of ['blocksBrokenByType', 'blocksPlacedByType', 'mobsKilledByType', 'foodsEaten', 'itemsCrafted']) playerStats[k] = {};
+        playerStats.distanceWalked = playerStats.distanceSwum = playerStats.distanceFlown = playerStats.jumps = 0;
+        saveDetailStats();
+        openStatsPanel(statsTab);
+        showNotice('📊 Đã đặt lại thống kê chi tiết.');
+    };
+    tabsEl.innerHTML = '';
+    for (const [tid, tname] of Object.entries(STATS_TABS)) {
+        const b = document.createElement('button');
+        b.className = 'stats-tab' + (tid === statsTab ? ' active' : '');
+        b.innerText = tname;
+        b.onclick = () => openStatsPanel(tid);
+        tabsEl.appendChild(b);
+    }
+    const totalBroken = Object.values(playerStats.blocksBrokenByType || {}).reduce((a, b) => a + b, 0);
+    const totalPlaced = Object.values(playerStats.blocksPlacedByType || {}).reduce((a, b) => a + b, 0);
+    const totalKills = Object.values(playerStats.mobsKilledByType || {}).reduce((a, b) => a + b, 0);
+    const blockName = k => (BLOCK_DEFS[Number(k)] ? BLOCK_DEFS[Number(k)].name : String(k));
+    const itemName = k => { const d = getItemDef(k); return d ? d.name : String(k); };
+    const mobName = k => (ANIMAL_TYPES[k] ? ANIMAL_TYPES[k].name : String(k));
+    if (statsTab === 'general') {
+        grid.innerHTML = [
+            ['⏱ Thời gian chơi', fmtPlayTime(playerStats.playSeconds)],
+            ['⛏ Block đã phá', String(playerStats.blocksBroken) + (totalBroken ? ` (chi tiết: ${totalBroken})` : '')],
+            ['🧱 Block đã đặt', String(playerStats.blocksPlaced) + (totalPlaced ? ` (chi tiết: ${totalPlaced})` : '')],
+            ['⚔️ Mob đã hạ (bạn đánh)', String(playerStats.kills) + (totalKills ? ` (chi tiết: ${totalKills})` : '')],
+            ['💀 Số lần chết', String(playerStats.deaths)],
+            ['🤝 Lần trao đổi', String(playerStats.trades)],
+            ['🚶 Khoảng cách đi bộ', fmtDist(playerStats.distanceWalked)],
+            ['🏊 Khoảng cách bơi', fmtDist(playerStats.distanceSwum)],
+            ['🕊️ Khoảng cách bay', fmtDist(playerStats.distanceFlown)],
+            ['⬆️ Số lần nhảy', String(playerStats.jumps)],
+            ['🍖 Đồ ăn đã ăn', String(Object.values(playerStats.foodsEaten || {}).reduce((a, b) => a + b, 0))],
+            ['🛠️ Đồ đã chế tạo', String(Object.values(playerStats.itemsCrafted || {}).reduce((a, b) => a + b, 0))],
+        ].map(([k, v]) => `<div class="stats-row"><span>${k}</span><b>${v}</b></div>`).join('');
+    } else if (statsTab === 'blocks') {
+        grid.innerHTML = '<div class="stats-row"><span><b>— Đã phá (theo loại) —</b></span><b></b></div>'
+            + statRows(playerStats.blocksBrokenByType, blockName)
+            + '<div class="stats-row"><span><b>— Đã đặt (theo loại) —</b></span><b></b></div>'
+            + statRows(playerStats.blocksPlacedByType, blockName);
+    } else if (statsTab === 'items') {
+        grid.innerHTML = '<div class="stats-row"><span><b>— Đồ ăn đã ăn —</b></span><b></b></div>'
+            + statRows(playerStats.foodsEaten, itemName)
+            + '<div class="stats-row"><span><b>— Đồ đã chế tạo —</b></span><b></b></div>'
+            + statRows(playerStats.itemsCrafted, itemName);
+    } else {
+        grid.innerHTML = '<div class="stats-row"><span><b>— Mob đã hạ (theo loại) —</b></span><b></b></div>'
+            + statRows(playerStats.mobsKilledByType, mobName);
+    }
+}
+function closeStatsPanel(backToPause = false) {
+    const screen = document.getElementById('stats-screen');
+    if (screen) screen.classList.remove('open');
+    statsOpen = false;
+    if (backToPause) {
+        const pause = document.getElementById('pause-menu');
+        if (pause) pause.style.display = 'flex';
+        pauseOpen = true;
+    }
+}
+// --- Vòng 17 (r17-final-2): CÀI ĐẶT + NGÔN NGỮ + CÀI ĐẶT PHÍM ---
+// UI cài đặt cho các mục đã có trong gameSettings nhưng chưa có UI, cộng
+// độ sáng + âm lượng riêng (nhạc/hiệu ứng) + ngôn ngữ Việt/Anh + cài đặt
+// chat. Mọi thay đổi lưu localStorage và có tác dụng ngay.
+let settingsOpen = false, keybindsOpen = false;
+function applyClouds() {
+    try { if (typeof clouds !== 'undefined' && clouds) clouds.visible = !!gameSettings.clouds; } catch (e) {}
+}
+function applyChatSettings() {
+    const box = document.getElementById('chat-box');
+    const vis = gameSettings.chatVisible !== false;
+    if (chatNotifEl) { chatNotifEl.style.display = vis ? '' : 'none'; chatNotifEl.style.opacity = String(gameSettings.chatOpacity !== undefined ? gameSettings.chatOpacity : 1); }
+    if (box) box.style.display = vis ? '' : 'none';
+}
+function applyAllSettings() {
+    applyVolumes();
+    applyCalmColors();
+    applyAccessibilitySettings();
+    applyClouds();
+    applyChatSettings();
+    applyLanguage();
+}
+const I18N = {
+    title_splash: { vi: 'Chạy ngay trên trình duyệt!', en: 'Runs right in your browser!' },
+    title_sub: { vi: 'Web Edition · 1000 blocks · Địa Ngục & The End', en: 'Web Edition · 1000 blocks · Nether & The End' },
+    username_label: { vi: 'Tên người chơi', en: 'Player name' },
+    username_hint: { vi: '3–16 ký tự, chỉ chữ/số/gạch dưới. Lưu trên máy của bạn — đây là tên hiển thị, không phải tài khoản Mojang/Microsoft.', en: '3–16 characters, letters/digits/underscore only. Saved on your device — display name only, not a Mojang/Microsoft account.' },
+    btn_single: { vi: '▶ Chơi đơn', en: '▶ Singleplayer' },
+    btn_multi: { vi: '👥 Chơi mạng', en: '👥 Multiplayer' },
+    btn_howto: { vi: '📖 Hướng dẫn', en: '📖 How to play' },
+    title_note: { vi: 'Chơi mạng = vào phòng chung của máy chủ đang chạy trang này. Không có danh sách máy chủ.', en: 'Multiplayer = join the shared room of the server running this page. No server list.' },
+    skin_model_hint: { vi: 'Alex tay thon, tóc cam dài. Skin tùy chỉnh: ảnh PNG 64x64 kiểu Minecraft (vùng đầu ở góc trên-trái).', en: 'Alex has slim arms and long orange hair. Custom skin: a 64x64 Minecraft-style PNG (head at top-left).' },
+    pause_title: { vi: '⏸ Tạm dừng', en: '⏸ Paused' },
+    pause_resume: { vi: '▶ Tiếp tục chơi', en: '▶ Resume game' },
+    pause_quit: { vi: '🏠 Quay lại menu chính', en: '🏠 Back to main menu' },
+    pause_fullscreen: { vi: '⛶ Toàn màn hình', en: '⛶ Full screen' },
+    pause_stats: { vi: '📊 Thống kê', en: '📊 Statistics' },
+    pause_settings: { vi: '⚙️ Cài đặt', en: '⚙️ Settings' },
+    stats_title: { vi: '📊 Thống kê', en: '📊 Statistics' },
+    settings_title: { vi: '⚙️ Cài đặt', en: '⚙️ Settings' },
+    keybinds_title: { vi: '⌨️ Cài đặt phím', en: '⌨️ Keybinds' },
+    chat_placeholder: { vi: 'Nhắn tin... (lệnh admin bắt đầu bằng /)', en: 'Type a message... (admin commands start with /)' },
+};
+function applyLanguage() {
+    const lang = gameSettings.language === 'en' ? 'en' : 'vi';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[k] && I18N[k][lang]) el.textContent = I18N[k][lang];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (I18N[k] && I18N[k][lang]) el.placeholder = I18N[k][lang];
+    });
+}
+function openSettingsPanel() {
+    const screen = document.getElementById('settings-screen');
+    const body = document.getElementById('settings-body');
+    if (!screen || !body) return;
+    exitPointerLockQuiet();
+    settingsOpen = true;
+    screen.classList.add('open');
+    const pause = document.getElementById('pause-menu');
+    if (pause) pause.style.display = 'none';
+    pauseOpen = false;
+    clearKeys();
+    const closeBtn = document.getElementById('settings-close');
+    if (closeBtn) closeBtn.onclick = () => closeSettingsPanel(true);
+    renderSettingsBody();
+}
+function closeSettingsPanel(backToPause = false) {
+    const screen = document.getElementById('settings-screen');
+    if (screen) screen.classList.remove('open');
+    settingsOpen = false;
+    if (backToPause) {
+        const pause = document.getElementById('pause-menu');
+        if (pause) pause.style.display = 'flex';
+        pauseOpen = true;
+    }
+}
+function renderSettingsBody() {
+    const body = document.getElementById('settings-body');
+    if (!body) return;
+    const lang = gameSettings.language === 'en' ? 'en' : 'vi';
+    const L = {
+        sound: lang === 'en' ? '🔊 Sound' : '🔊 Âm thanh',
+        controls: lang === 'en' ? '🎮 Controls' : '🎮 Điều khiển',
+        display: lang === 'en' ? '🖥 Display' : '🖥 Hiển thị',
+        game: lang === 'en' ? '🌍 Game' : '🌍 Trò chơi',
+        chat: lang === 'en' ? '💬 Chat' : '💬 Chat',
+        master: lang === 'en' ? 'Master volume' : 'Âm lượng tổng',
+        music: lang === 'en' ? 'Music volume' : 'Âm lượng nhạc',
+        sfx: lang === 'en' ? 'Effects volume' : 'Âm lượng hiệu ứng',
+        musicOn: lang === 'en' ? 'Background music' : 'Nhạc nền',
+        sens: lang === 'en' ? 'Mouse sensitivity' : 'Độ nhạy chuột',
+        invertY: lang === 'en' ? 'Invert mouse (Y)' : 'Đảo chuột (trục Y)',
+        autoJump: lang === 'en' ? 'Auto jump' : 'Tự động nhảy',
+        renderDist: lang === 'en' ? 'Render distance' : 'Tầm nhìn (render distance)',
+        brightness: lang === 'en' ? 'Brightness' : 'Độ sáng',
+        fontSize: lang === 'en' ? 'Font size' : 'Cỡ chữ',
+        clouds: lang === 'en' ? 'Clouds' : 'Mây',
+        particles: lang === 'en' ? 'Particles' : 'Hạt hiệu ứng',
+        colorblind: lang === 'en' ? 'Colorblind mode' : 'Chế độ mù màu',
+        reduceMotion: lang === 'en' ? 'Reduce motion' : 'Giảm chuyển động',
+        difficulty: lang === 'en' ? 'Difficulty' : 'Độ khó',
+        language: lang === 'en' ? 'Language / Ngôn ngữ' : 'Ngôn ngữ / Language',
+        chatVisible: lang === 'en' ? 'Show chat' : 'Hiện chat',
+        chatOpacity: lang === 'en' ? 'Chat opacity' : 'Độ mờ chat',
+        keybinds: lang === 'en' ? '⌨️ Keybinds…' : '⌨️ Cài đặt phím…',
+        reset: lang === 'en' ? '↺ Reset to defaults' : '↺ Đặt lại mặc định',
+        diffs: { peaceful: lang === 'en' ? 'Peaceful' : 'Hòa bình', easy: lang === 'en' ? 'Easy' : 'Dễ', normal: lang === 'en' ? 'Normal' : 'Bình thường', hard: lang === 'en' ? 'Hard' : 'Khó' },
+    };
+    const slider = (id, label, min, max, step, val, fmt) => `<div class="set-row"><label>${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="set-val" id="${id}-val">${fmt(val)}</span></div>`;
+    const check = (id, label, on) => `<div class="set-row"><label>${label}</label><input type="checkbox" id="${id}" ${on ? 'checked' : ''}></div>`;
+    body.innerHTML = `<div class="set-section"><h3>${L.sound}</h3>`
+        + slider('set-vol', L.master, 0, 1, 0.05, gameSettings.volume, v => Math.round(v * 100) + '%')
+        + slider('set-vol-music', L.music, 0, 1, 0.05, gameSettings.musicVolume, v => Math.round(v * 100) + '%')
+        + slider('set-vol-sfx', L.sfx, 0, 1, 0.05, gameSettings.sfxVolume, v => Math.round(v * 100) + '%')
+        + check('set-music', L.musicOn, gameSettings.music)
+        + `</div><div class="set-section"><h3>${L.controls}</h3>`
+        + slider('set-sens', L.sens, 0.0005, 0.01, 0.0005, gameSettings.sensitivity, v => Number(v).toFixed(4))
+        + check('set-invertY', L.invertY, gameSettings.invertY)
+        + check('set-autoJump', L.autoJump, gameSettings.autoJump)
+        + `</div><div class="set-section"><h3>${L.display}</h3>`
+        + slider('set-rd', L.renderDist, 1, 5, 1, gameSettings.renderDistance, v => v)
+        + slider('set-bright', L.brightness, 0.2, 1.5, 0.05, gameSettings.brightness, v => Math.round(v * 100) + '%')
+        + slider('set-font', L.fontSize, 10, 20, 1, gameSettings.fontSize, v => v + 'px')
+        + check('set-clouds', L.clouds, gameSettings.clouds)
+        + check('set-particles', L.particles, gameSettings.particles)
+        + check('set-colorblind', L.colorblind, gameSettings.colorblind)
+        + check('set-reduceMotion', L.reduceMotion, gameSettings.reduceMotion)
+        + `</div><div class="set-section"><h3>${L.game}</h3>`
+        + `<div class="set-row"><label>${L.difficulty}</label><select id="set-diff">${['peaceful', 'easy', 'normal', 'hard'].map(d => `<option value="${d}" ${gameSettings.difficulty === d ? 'selected' : ''}>${L.diffs[d]}</option>`).join('')}</select></div>`
+        + `<div class="set-row"><label>${L.language}</label><select id="set-lang"><option value="vi" ${gameSettings.language !== 'en' ? 'selected' : ''}>Tiếng Việt</option><option value="en" ${gameSettings.language === 'en' ? 'selected' : ''}>English</option></select></div>`
+        + `</div><div class="set-section"><h3>${L.chat}</h3>`
+        + check('set-chatVisible', L.chatVisible, gameSettings.chatVisible !== false)
+        + slider('set-chatOp', L.chatOpacity, 0.2, 1, 0.05, gameSettings.chatOpacity, v => Math.round(v * 100) + '%')
+        + `</div><div class="set-row"><button class="kb-btn" id="set-keybinds" style="flex:1">${L.keybinds}</button><button class="kb-btn" id="set-reset" style="flex:1">${L.reset}</button></div>`;
+    const bindSlider = (id, get, set) => {
+        const el = document.getElementById(id), valEl = document.getElementById(id + '-val');
+        if (!el) return;
+        el.addEventListener('input', () => { const v = Number(el.value); set(v); if (valEl) valEl.innerText = get(v); });
+    };
+    const bindCheck = (id, set) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => set(el.checked));
+    };
+    bindSlider('set-vol', v => Math.round(v * 100) + '%', v => setMasterVolume(v));
+    bindSlider('set-vol-music', v => Math.round(v * 100) + '%', v => { gameSettings.musicVolume = v; saveGameSettings(); applyVolumes(); });
+    bindSlider('set-vol-sfx', v => Math.round(v * 100) + '%', v => { gameSettings.sfxVolume = v; saveGameSettings(); applyVolumes(); });
+    bindCheck('set-music', on => { gameSettings.music = on; saveGameSettings(); syncMusicBtn(); });
+    bindSlider('set-sens', v => Number(v).toFixed(4), v => { gameSettings.sensitivity = v; saveGameSettings(); });
+    bindCheck('set-invertY', on => { gameSettings.invertY = on; saveGameSettings(); });
+    bindCheck('set-autoJump', on => { gameSettings.autoJump = on; saveGameSettings(); });
+    bindSlider('set-rd', v => v, v => { gameSettings.renderDistance = v; RENDER_DISTANCE = v; saveGameSettings(); if (typeof updateChunks === 'function') updateChunks(true); });
+    bindSlider('set-bright', v => Math.round(v * 100) + '%', v => { gameSettings.brightness = v; saveGameSettings(); applyCalmColors(); });
+    bindSlider('set-font', v => v + 'px', v => { gameSettings.fontSize = v; saveGameSettings(); applyAccessibilitySettings(); });
+    bindCheck('set-clouds', on => { gameSettings.clouds = on; saveGameSettings(); applyClouds(); });
+    bindCheck('set-particles', on => { gameSettings.particles = on; saveGameSettings(); });
+    bindCheck('set-colorblind', on => { gameSettings.colorblind = on; saveGameSettings(); applyAccessibilitySettings(); });
+    bindCheck('set-reduceMotion', on => { gameSettings.reduceMotion = on; saveGameSettings(); applyAccessibilitySettings(); });
+    const diffEl = document.getElementById('set-diff');
+    if (diffEl) diffEl.addEventListener('change', () => applyDifficulty(diffEl.value));
+    const langEl = document.getElementById('set-lang');
+    if (langEl) langEl.addEventListener('change', () => { gameSettings.language = langEl.value; saveGameSettings(); applyLanguage(); renderSettingsBody(); });
+    bindCheck('set-chatVisible', on => { gameSettings.chatVisible = on; saveGameSettings(); applyChatSettings(); });
+    bindSlider('set-chatOp', v => Math.round(v * 100) + '%', v => { gameSettings.chatOpacity = v; saveGameSettings(); applyChatSettings(); });
+    const kbBtn = document.getElementById('set-keybinds');
+    if (kbBtn) kbBtn.onclick = () => { closeSettingsPanel(false); openKeybindsPanel(); };
+    const rsBtn = document.getElementById('set-reset');
+    if (rsBtn) rsBtn.onclick = () => {
+        const keepLang = gameSettings.language;
+        Object.assign(gameSettings, { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, chatVisible: true, chatOpacity: 1, language: keepLang });
+        saveGameSettings();
+        applyDifficulty('normal');
+        RENDER_DISTANCE = 3;
+        applyAllSettings();
+        if (typeof updateChunks === 'function') updateChunks(true);
+        syncMusicBtn();
+        renderSettingsBody();
+        showNotice('⚙️ Đã đặt lại cài đặt mặc định.');
+    };
+}
+// --- Cài đặt phím: panel đổi phím thật (audit nói hướng dẫn ghi có mà
+// index.html không có — trước đây chỉ có keyMap + rebindingAction, không
+// có UI nào gọi tới; finishRebind cũng chưa từng được định nghĩa).
+const KEYBIND_LABELS = {
+    forward: 'Di chuyển tới', back: 'Di chuyển lùi', left: 'Sang trái', right: 'Sang phải',
+    jump: 'Nhảy', sneak: 'Lén', sprint: 'Chạy nhanh', inventory: 'Mở kho đồ', drop: 'Ném đồ',
+    offhand: 'Đổi tay chính / tay phụ', eat: 'Ăn / uống', chat: 'Mở chat', command: 'Chat lệnh',
+    debug: 'Màn hình debug (F3)', perspective: 'Đổi góc nhìn (F5)', hud: 'Ẩn/hiện HUD (F1)',
+    screenshot: 'Chụp màn hình (F2)', fullscreen: 'Toàn màn hình (F11)', advancements: 'Thành tựu (L)',
+    players: 'Danh sách người chơi (Tab)', unstuck: 'Thoát kẹt (U)', reset: 'Đặt lại bản đồ (R)',
+    gamemode: 'Đổi chế độ (G)', help: 'Hướng dẫn (C)',
+};
+function openKeybindsPanel() {
+    const screen = document.getElementById('keybinds-screen');
+    const body = document.getElementById('keybinds-body');
+    if (!screen || !body) return;
+    exitPointerLockQuiet();
+    keybindsOpen = true;
+    screen.classList.add('open');
+    const pause = document.getElementById('pause-menu');
+    if (pause) pause.style.display = 'none';
+    pauseOpen = false;
+    clearKeys();
+    const closeBtn = document.getElementById('keybinds-close');
+    if (closeBtn) closeBtn.onclick = () => closeKeybindsPanel(true);
+    const resetBtn = document.getElementById('keybinds-reset');
+    if (resetBtn) resetBtn.onclick = () => { keyMap = { ...DEFAULT_KEYBINDS }; saveKeyMap(); renderKeybindsPanel(); showNotice('⌨️ Đã đặt lại phím mặc định.'); };
+    renderKeybindsPanel();
+}
+function closeKeybindsPanel(backToPause = false) {
+    const screen = document.getElementById('keybinds-screen');
+    if (screen) screen.classList.remove('open');
+    keybindsOpen = false;
+    rebindingAction = null;
+    if (backToPause) {
+        const pause = document.getElementById('pause-menu');
+        if (pause) pause.style.display = 'flex';
+        pauseOpen = true;
+    }
+}
+function renderKeybindsPanel() {
+    const body = document.getElementById('keybinds-body');
+    if (!body) return;
+    body.innerHTML = '';
+    for (const action of Object.keys(DEFAULT_KEYBINDS)) {
+        const row = document.createElement('div');
+        row.className = 'kb-row';
+        const label = document.createElement('label');
+        label.innerText = KEYBIND_LABELS[action] || action;
+        const btn = document.createElement('button');
+        btn.className = 'kb-btn' + (rebindingAction === action ? ' waiting' : '');
+        btn.innerText = rebindingAction === action ? 'Bấm phím mới...' : keyLabel(keyMap[action]);
+        btn.onclick = () => { rebindingAction = action; renderKeybindsPanel(); };
+        row.appendChild(label);
+        row.appendChild(btn);
+        body.appendChild(row);
+    }
+}
+function finishRebind(code) {
+    if (!rebindingAction) return;
+    const action = rebindingAction;
+    rebindingAction = null;
+    if (!code || code === 'Escape') { renderKeybindsPanel(); return; } // Esc = hủy, không gán
+    const clash = Object.keys(keyMap).find(a => a !== action && keyMap[a] === code);
+    keyMap[action] = code;
+    saveKeyMap();
+    renderKeybindsPanel();
+    showNotice(clash ? `⌨️ ${KEYBIND_LABELS[action]} → ${keyLabel(code)} (trùng với ${KEYBIND_LABELS[clash] || clash} — cả hai cùng dùng phím này).` : `⌨️ ${KEYBIND_LABELS[action]} → ${keyLabel(code)}`);
+}
 function openHelpPanel() {
     const rows = [
         ['W/A/S/D', 'Di chuyển'], ['Space', 'Nhảy (bấm 2 lần = bay, Sáng tạo)'], ['Shift', 'Lén / bay xuống'],
@@ -12771,11 +14058,14 @@ function openHelpPanel() {
         ['Shift+click (kho)', 'Chuyển nhanh sang hotbar / gỡ khỏi hotbar'], ['Chuột phải (kho)', 'Lấy nửa stack / đặt 1 món'],
         ['Đúp chuột (kho)', 'Gom cùng loại về chuột'], ['Kéo-thả (kho/hotbar)', 'Di chuyển đồ giữa các ô'],
         ['Ctrl+click (Sáng tạo)', 'Lấy 1 stack đầy lên chuột'],
-        ['G', 'Đổi chế độ (chơi mạng: chỉ admin)'], ['R', 'Reset map (có xác nhận; chơi mạng: chỉ admin)'], ['U', 'Thoát kẹt'], ['Esc', 'Tạm dừng']
+        ['G', 'Đổi chế độ (chơi mạng: chỉ admin)'], ['R', 'Reset map (có xác nhận; chơi mạng: chỉ admin)'], ['U', 'Thoát kẹt'], ['Esc', 'Tạm dừng'],
+        ['Esc → Thống kê', 'Xem thống kê 4 tab (Chung / Khối / Vật phẩm / Mob)'],
+        ['Esc → Cài đặt', 'Âm thanh, hiển thị, độ khó, ngôn ngữ, chat…'],
+        ['Esc → Cài đặt → Cài đặt phím', 'Đổi phím tắt']
     ];
     const acts = rows.map(([k, v]) => ({ label: `${k} — ${v}`, desc: '', button: '', enabled: false, onClick: () => {} }));
     acts.push({ label: 'Đóng', desc: '', button: 'Đóng', onClick: () => closeCrafting() });
-    openGenericPanel('⌨️ Phím tắt Minecraft', 'Phím tắt chuẩn Minecraft Java — đổi phím trong menu Tạm dừng (Esc) → Cài đặt phím.', acts);
+    openGenericPanel('⌨️ Phím tắt Minecraft', 'Phím tắt chuẩn Minecraft Java — đổi phím trong menu Tạm dừng (Esc) → Cài đặt → Cài đặt phím.', acts);
 }
 // Lén: có đất trong vòng 1 block dưới chân ở vị trí sắp tới không?
 function hasGroundWithin(x, z, feetY) {
@@ -12904,6 +14194,19 @@ document.addEventListener('keydown', (e) => {
     }
     if (advScreenOpen) {
         if (e.code === 'Escape') { e.preventDefault(); closeAdvancementsPanel(); }
+        return;
+    }
+    // r17-final-2: Esc đóng Thống kê / Cài đặt / Cài đặt phím (quay về menu tạm dừng).
+    if (statsOpen) {
+        if (e.code === 'Escape') { e.preventDefault(); closeStatsPanel(true); }
+        return;
+    }
+    if (settingsOpen) {
+        if (e.code === 'Escape') { e.preventDefault(); closeSettingsPanel(true); }
+        return;
+    }
+    if (keybindsOpen) {
+        if (e.code === 'Escape') { e.preventDefault(); closeKeybindsPanel(true); }
         return;
     }
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
@@ -13211,6 +14514,8 @@ function breakBlockAt(target) {
         return false;
     }
     if (removeBlockAt(target.x, target.y, target.z, true, false)) {
+        playerStats.blocksBroken++; updateScoreboard(); // Vòng 17 (r17-final)
+        bumpStatMap(playerStats.blocksBrokenByType, brokenType); // r17-final-2: thống kê theo loại
         const drop = getDropForBlock(brokenType, selectedTool, key);
         // Vòng 17 (gapfill): phá hộp Shulker thì giữ đồ trong hộp; phá tổ ong có mật/ong thì ong đốt.
         if (brokenType === BLOCK_TYPES.SHULKER_BOX) {
@@ -13268,6 +14573,11 @@ function breakBlockAt(target) {
                 let count = drop.count + getToolBreakBonus(brokenType);
                 if (fortune > 0 && ['coal', 'diamond', 'emerald', 'lapis', 'redstone_dust', 'quartz', 'raw_iron', 'raw_gold', 'raw_copper'].includes(drop.item)) count = count * (1 + Math.floor(Math.random() * (fortune + 1)));
                 if (gameRules.doTileDrops) spawnDrop(drop.item, target.x + 0.5, target.y + 0.5, target.z + 0.5, count);
+                // Vòng 17 (r17-items): cây củ dền lớn phá ra rơi thêm 0-3 hạt củ dền (vanilla).
+                if (brokenType === BLOCK_TYPES.BEETROOT && drop.item === 'beetroot' && gameRules.doTileDrops) {
+                    const seeds = Math.floor(Math.random() * 4);
+                    if (seeds > 0) spawnDrop('beetroot_seeds', target.x + 0.5, target.y + 0.5, target.z + 0.5, seeds);
+                }
             } else {
                 showNotice('⛏️ Công cụ chưa đủ mạnh — không rơi vật phẩm! (Quặng/đá cần cúp, obsidian cần cúp kim cương)');
             }
@@ -13328,17 +14638,20 @@ function performAttack() {
     if (selectedTool === SPECIAL_ITEMS.bow.id) {
         // Cung tốn tên (vanilla): Sinh tồn hết tên thì không bắn được.
         // Vòng 17 (A7): Vô hạn — bắn không tốn tên (vẫn cần ≥1 tên trong kho).
+        // Vòng 17 (r17-items A7): cung ưu tiên tên tẩm thuốc/quang phổ trước
+        // tên thường (vanilla: tên ở tay phụ/tay chính được ưu tiên).
         const bowEnch = toolEnchants.get('bow') || {};
-        if (gameMode === 'survival' && getCraftingMaterialCount('arrow') <= 0) {
+        const arrowKind = getCraftingMaterialCount('tipped_arrow') > 0 ? 'tipped_arrow' : getCraftingMaterialCount('spectral_arrow') > 0 ? 'spectral_arrow' : 'arrow';
+        if (gameMode === 'survival' && getCraftingMaterialCount('arrow') <= 0 && getCraftingMaterialCount('tipped_arrow') <= 0 && getCraftingMaterialCount('spectral_arrow') <= 0) {
             showNotice('🏹 Hết tên! Cần tên để bắn cung (Skeleton rớt tên, hoặc chế tạo).');
             playSound('punch');
             return;
         }
-        if (gameMode === 'survival' && !bowEnch.infinity) craftingMaterials.set('arrow', getCraftingMaterialCount('arrow') - 1);
-        playSound('punch'); swingHeldItem();
+        if (gameMode === 'survival' && !bowEnch.infinity) craftingMaterials.set(arrowKind, getCraftingMaterialCount(arrowKind) - 1);
+        playSound('bow'); swingHeldItem();
         const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
         const p = player.position;
-        spawnProjectile('arrow', p.x + dir.x, p.y + dir.y * 0.5, p.z + dir.z, p.x + dir.x * 20, p.y + dir.y * 20, p.z + dir.z * 20, true, { power: bowEnch.power || 0, punch: bowEnch.punch || 0, flame: bowEnch.flame || 0 });
+        spawnProjectile('arrow', p.x + dir.x, p.y + dir.y * 0.5, p.z + dir.z, p.x + dir.x * 20, p.y + dir.y * 20, p.z + dir.z * 20, true, { power: bowEnch.power || 0, punch: bowEnch.punch || 0, flame: bowEnch.flame || 0, arrowKind });
         damageTool(SPECIAL_ITEMS.bow.id, 1);
         return;
     }
@@ -13394,6 +14707,7 @@ function performAttack() {
             target.animal.fx.slowness = { level: 4, until: performance.now() + 1500 };
         }
         const kbMul = 1 + 0.5 * getHeldEnchant('knockback');
+        lastPlayerAttackAt = performance.now(); // Vòng 17 (r17-final): để scoreboard tính kills
         damageAnimal(target.animal, dmg, -Math.sin(camYaw) * kbMul, -Math.cos(camYaw) * kbMul);
         // Vòng 17 (A7): Khía cạnh lửa — đốt cháy mục tiêu 4 giây/cấp.
         const fa = getHeldEnchant('fire_aspect');
@@ -13402,6 +14716,8 @@ function performAttack() {
         const sw = getHeldEnchant('sweeping_edge');
         if (sw > 0) {
             const tp = target.animal.group.position;
+            playSound('sweep');
+            spawnCommandParticles('sweep_attack', tp.x, tp.y + 1, tp.z, 8);
             for (const a of [...animals]) {
                 if (a === target.animal || !animalById.has(a.id)) continue;
                 if (Math.hypot(a.group.position.x - tp.x, a.group.position.z - tp.z) <= 3) {
@@ -13549,7 +14865,16 @@ function drawArmorDoll() {
     const armorColor = (slot) => { const id = armorSlots[slot]; return (id && SPECIAL_ITEMS[id]) ? SPECIAL_ITEMS[id].color : null; };
     const helm = armorColor('helmet'), chest = armorColor('chestplate'), legs = armorColor('leggings'), boots = armorColor('boots');
     const isElytra = armorSlots.chestplate === 'elytra';
-    const SKIN = '#d9a066', HAIR = '#3b2a18', SHIRT = '#3498db', PANTS = '#3f51b5', SHOE = '#6d4c41';
+    const SKIN = '#d9a066', HAIR = (typeof mySkinModel !== 'undefined' && mySkinModel === 'alex') ? '#e67e22' : '#3b2a18', SHIRT = (typeof mySkinColor !== 'undefined' && mySkinColor) ? mySkinColor : '#3498db', PANTS = '#3f51b5', SHOE = '#6d4c41';
+    // Vòng 17 (r17-final): Alex tay thon hơn Steve.
+    const armW = (typeof mySkinModel !== 'undefined' && mySkinModel === 'alex') ? 30 : 38;
+    const armLX = (typeof mySkinModel !== 'undefined' && mySkinModel === 'alex') ? 30 : 26;
+    const armRX = (typeof mySkinModel !== 'undefined' && mySkinModel === 'alex') ? 160 : 156;
+    // Skin tùy chỉnh: cache ảnh đã tải để vẽ đầu búp bê.
+    if (typeof myCustomSkin !== 'undefined' && myCustomSkin && !drawArmorDoll._skinImg) {
+        try { const im = new Image(); im.onload = () => { try { drawArmorDoll(); } catch (e) {} }; im.src = myCustomSkin; drawArmorDoll._skinImg = im; } catch (e) {}
+    }
+    const customSkinImg = drawArmorDoll._skinImg && drawArmorDoll._skinImg.complete && drawArmorDoll._skinImg.naturalWidth ? drawArmorDoll._skinImg : null;
     const ELYTRA = '#b39ddb';
     // Bóng dưới chân.
     ctx.fillStyle = 'rgba(0,0,0,0.25)';
@@ -13563,9 +14888,9 @@ function drawArmorDoll() {
     if (view === 'front') {
         if (isElytra) { wing(8, 104, 30, 104); wing(182, 104, 30, 104); }
         // Tay (ống tay áo = áo giáp hoặc áo thường, bàn tay = da).
-        _dollRect(ctx, 26, 96, 38, 118, chest && !isElytra ? chest : SHIRT);
-        _dollRect(ctx, 156, 96, 38, 118, chest && !isElytra ? chest : SHIRT);
-        _dollRect(ctx, 26, 188, 38, 26, SKIN); _dollRect(ctx, 156, 188, 38, 26, SKIN);
+        _dollRect(ctx, armLX, 96, armW, 118, chest && !isElytra ? chest : SHIRT);
+        _dollRect(ctx, armRX, 96, armW, 118, chest && !isElytra ? chest : SHIRT);
+        _dollRect(ctx, armLX, 188, armW, 26, SKIN); _dollRect(ctx, armRX, 188, armW, 26, SKIN);
         // Chân (quần, giày).
         _dollRect(ctx, 72, 218, 36, 118, legs || PANTS);
         _dollRect(ctx, 112, 218, 36, 118, legs || PANTS);
@@ -13576,6 +14901,7 @@ function drawArmorDoll() {
         if (chest && !isElytra) { ctx.fillStyle = _dollShade(chest, 0.65); ctx.fillRect(72, 204, 76, 10); }
         // Đầu: tóc + mặt.
         _dollRect(ctx, 70, 10, 80, 80, SKIN);
+        if (customSkinImg) { try { ctx.imageSmoothingEnabled = false; ctx.drawImage(customSkinImg, 8, 8, 8, 8, 70, 10, 80, 80); } catch (e) {} }
         _dollRect(ctx, 70, 10, 80, 16, HAIR);
         _dollRect(ctx, 70, 26, 10, 30, HAIR); _dollRect(ctx, 140, 26, 10, 30, HAIR);
         ctx.fillStyle = '#1a1a2e'; ctx.fillRect(88, 46, 10, 12); ctx.fillRect(122, 46, 10, 12);
@@ -13783,6 +15109,31 @@ const VILLAGER_PROFESSIONS = {
         { give: ['emerald', 10], get: ['map', 2], minLevel: 3 },
         { give: ['emerald', 15], get: ['map', 3], minLevel: 5 },
     ] },
+    // Vòng 17 (r17-final): ngư dân + chăn cừu + nitwit (bổ sung cuối).
+    // Ngư dân: bàn là Thùng gỗ (BARREL — đã có sẵn trong game, có công
+    // thức chế tạo). Chăn cừu: bàn là Khung cửi (LOOM — đã có sẵn).
+    fisherman: { name: 'Ngư dân', emoji: '🎣', color: '#2e6b7a', hat: '#1b4f5c', block: 'BARREL', trades: [
+        { give: ['raw_fish', 10], get: ['emerald', 1], minLevel: 1 },
+        { give: ['string', 20], get: ['emerald', 1], minLevel: 1 },
+        { give: ['emerald', 1], get: ['cooked_fish', 6], minLevel: 1 },
+        { give: ['emerald', 3], get: ['fishing_rod', 1], minLevel: 2 },
+        { give: ['emerald', 2], get: ['boat', 1], minLevel: 2 },
+        { give: ['emerald', 5], get: ['cooked_fish', 12], minLevel: 3 },
+        { give: ['emerald', 6], get: [BLOCK_TYPES.CAMPFIRE, 1], minLevel: 4 },
+        { give: ['emerald', 10], get: ['cooked_fish', 16], minLevel: 5 },
+    ] },
+    shepherd: { name: 'Người chăn cừu', emoji: '🐑', color: '#e8e8e8', hat: '#8d6e63', block: 'LOOM', trades: [
+        { give: [BLOCK_TYPES.WOOL, 6], get: ['emerald', 1], minLevel: 1 },
+        { give: ['emerald', 1], get: [BLOCK_TYPES.RED_WOOL, 2], minLevel: 1 },
+        { give: ['emerald', 2], get: [BLOCK_TYPES.BLUE_WOOL, 2], minLevel: 2 },
+        { give: ['emerald', 2], get: ['dye_red', 3], minLevel: 2 },
+        { give: ['emerald', 3], get: ['shears', 1], minLevel: 3 },
+        { give: ['emerald', 4], get: [BLOCK_TYPES.PAINTING, 1], minLevel: 4 },
+        { give: ['emerald', 6], get: [BLOCK_TYPES.YELLOW_WOOL, 4], minLevel: 5 },
+    ] },
+    // Nitwit: áo xanh lá, KHÔNG có nghề, KHÔNG trade được (vanilla: nitwit
+    // không nhận bàn làm việc, không đổi đồ). Không có bàn nào dẫn tới nitwit.
+    nitwit: { name: 'Dân làng ngốc', emoji: '🤪', color: '#558b2f', hat: '#33691e', block: null, trades: [] },
 };
 // Bàn làm việc (id block) → nghề. Cả 11 bàn đều đã có sẵn trong game
 // (GENERATED_BLOCK_DATA): composter, blast_furnace, grindstone,
@@ -13800,6 +15151,9 @@ const WORKSTATION_PROFESSION = {
     [BLOCK_TYPES.FLETCHING_TABLE]: 'fletcher',
     [BLOCK_TYPES.BREWING_STAND]: 'cleric',
     [BLOCK_TYPES.CARTOGRAPHY_TABLE]: 'cartographer',
+    // Vòng 17 (r17-final): thùng gỗ → ngư dân, khung cửi → chăn cừu.
+    [BLOCK_TYPES.BARREL]: 'fisherman',
+    [BLOCK_TYPES.LOOM]: 'shepherd',
 };
 // Vật phẩm trao đổi nằm ở 3 kho khác nhau: đồ ăn (foodInventory), nguyên
 // liệu/block (craftingMaterials), dụng cụ/giáp (SPECIAL_ITEMS, cầm ở hotbar).
@@ -13899,6 +15253,10 @@ function initVillagerProfession(animal) {
 function updateVillagerJob(animal) {
     if (!animal || animal.type !== 'villager') return;
     if (!animal.profession) { initVillagerProfession(animal); return; }
+    // Vòng 17 (r17-final): nitwit không nhận nghề, không đi tìm bàn.
+    if (animal.profession === 'nitwit') return;
+    // Restock theo ngày (kiểm tra mỗi lần job tick ~5s).
+    maybeRestockVillager(animal);
     if (animal.profession === 'none') {
         const p = animal.group.position;
         const job = findNearbyJobBlock(p.x, p.y, p.z, 10);
@@ -13911,32 +15269,104 @@ function updateVillagerJob(animal) {
         if (WORKSTATION_PROFESSION[t] !== animal.profession) assignVillagerProfession(animal, 'none', null);
     }
 }
+// ---------- Vòng 17 (r17-final): cơ chế trade vanilla ----------
+// - Mỗi món có lượt dùng giới hạn (maxUses theo cấp mở món: 2 + cấp).
+//   Hết lượt → món bị KHÓA cho tới khi restock.
+// - Restock 2 lần/ngày trong game: 1 lần lúc sang ngày mới, 1 lần lúc
+//   giữa trưa (dayPhase vượt 0.5). Restock cũng làm nhu cầu giảm một nửa.
+// - Nhu cầu (demand): món mua nhiều thì giá ngọc tăng 5%/lần mua (tối đa
+//   +50%). Chỉ áp dụng khi trả bằng ngọc (giá mua đồ từ dân làng).
+// - Giảm giá chữa dân làng zombie: dân làng đã chữa khỏi (animal.cured)
+//   giảm vĩnh viễn 20% giá ngọc. Cộng dồn với Hero of the Village (-30%).
+function villagerTradeMaxUses(t) { return 2 + (t.minLevel || 1); }
+function villagerTradeUses(animal, idx) { return (animal.tradeUses && animal.tradeUses[idx]) || 0; }
+function villagerTradeDemand(animal, idx) { return (animal.tradeDemand && animal.tradeDemand[idx]) || 0; }
+function villagerTradePrice(animal, t) {
+    // Giá ngọc phải trả sau giảm giá/tăng giá (làm tròn lên, tối thiểu 1).
+    let n = t.give[1];
+    if (t.give[0] === 'emerald') {
+        n = n * (1 + 0.05 * villagerTradeDemand(animal, t._idx || 0));
+        if (animal.cured) n *= 0.8; // chữa dân làng zombie: -20% vĩnh viễn
+        if (heroActive()) n *= 0.7; // Anh hùng của làng: -30%
+    } else if (heroActive()) n *= 0.7; // giữ hành vi cũ: hero cũng giảm đồ đem đổi
+    return Math.max(1, Math.ceil(n));
+}
+function maybeRestockVillager(animal) {
+    if (!animal || animal.type !== 'villager') return;
+    if (typeof dayCount === 'undefined') return;
+    // Sang ngày mới: reset số lần restock, restock ngay lần 1.
+    if (animal.restockDay !== dayCount) {
+        animal.restockDay = dayCount;
+        animal.restocksToday = 0;
+        animal.restockNoonDone = false;
+        restockVillager(animal, 'ngày mới');
+        return;
+    }
+    // Giữa trưa (dayPhase qua 0.5): restock lần 2 trong ngày.
+    if (!animal.restockNoonDone && (animal.restocksToday || 0) < 2
+        && typeof dayPhase === 'number' && dayPhase >= 0.5 && dayPhase < 0.55) {
+        animal.restockNoonDone = true;
+        restockVillager(animal, 'giữa trưa');
+    }
+}
+function restockVillager(animal, why) {
+    if (!animal || (animal.restocksToday || 0) >= 2) return false;
+    animal.tradeUses = {};
+    // Nhu cầu giảm một nửa sau mỗi lần restock (vanilla: demand giảm dần).
+    if (animal.tradeDemand) for (const k of Object.keys(animal.tradeDemand)) animal.tradeDemand[k] = Math.floor(animal.tradeDemand[k] / 2);
+    animal.restocksToday = (animal.restocksToday || 0) + 1;
+    if (animal._lastRestockMsg !== why + ':' + dayCount) {
+        animal._lastRestockMsg = why + ':' + dayCount;
+        showNotice(`🧑‍🌾 Dân làng đã restock hàng (${why}) — còn ${(2 - animal.restocksToday)} lần restock hôm nay.`);
+    }
+    return true;
+}
 function openVillagerTrade(animal) {
     if (!animal.profession) initVillagerProfession(animal);
+    maybeRestockVillager(animal);
     const prof = VILLAGER_PROFESSIONS[animal.profession] || VILLAGER_PROFESSIONS.none;
     const lvl = Math.max(1, Math.min(5, animal.villagerLevel || 1));
     const done = animal.tradesDone || 0;
     const nextAt = lvl < 5 ? VILLAGER_LEVEL_TRADES[lvl] : null;
+    // Nitwit: áo xanh lá, không nghề, KHÔNG trade được.
+    if (animal.profession === 'nitwit') {
+        openGenericPanel('🤪 Dân làng ngốc — Nitwit', 'Dân làng ngốc (áo xanh lá) không có nghề và không trao đổi gì cả — vanilla: nitwit không nhận bàn làm việc, không trade được.', [
+            { label: 'Nitwit chỉ lang thang quanh làng, không bán gì.', desc: 'Muốn có dân làng trade được thì tìm dân làng khác (áo nâu/màu nghề).', button: 'Đóng', enabled: true, onClick: () => closeCrafting() }
+        ]);
+        return;
+    }
     const jobTxt = animal.profession === 'none' ? 'Chưa có bàn làm việc — đặt bàn gần dân làng để nhận nghề'
         : `Bàn làm việc: ${prof.block ? ((BLOCK_DEFS[BLOCK_TYPES[prof.block]] || {}).name || prof.block) : 'không có'}`;
     const trades = animal.profession === 'none'
         ? VILLAGER_TRADES.map(t => ({ give: t.give, get: t.get, minLevel: 1 }))
         : prof.trades;
-    const rows = trades.map(t => {
+    const rows = trades.map((t, idx) => {
+        t._idx = idx;
         const locked = (t.minLevel || 1) > lvl;
-        const giveN = heroActive() ? Math.max(1, Math.ceil(t.give[1] * 0.7)) : t.give[1]; // Vòng 17 (A12): Anh hùng của làng giảm 30%.
-        const label = `${villagerItemName(t.give[0])} ×${giveN} → ${villagerItemName(t.get[0])} ×${t.get[1]}${heroActive() ? ' 🏅' : ''}`;
+        const maxUses = villagerTradeMaxUses(t);
+        const uses = villagerTradeUses(animal, idx);
+        const soldOut = uses >= maxUses;
+        const giveN = villagerTradePrice(animal, t);
+        const demand = villagerTradeDemand(animal, idx);
+        const label = `${villagerItemName(t.give[0])} ×${giveN} → ${villagerItemName(t.get[0])} ×${t.get[1]}${heroActive() ? ' 🏅' : ''}${animal.cured ? ' 💚' : ''}${demand > 0 && t.give[0] === 'emerald' ? ' 📈' : ''}`;
         return {
-            label: locked ? `🔒 ${label}` : label,
+            label: locked ? `🔒 ${label}` : soldOut ? `⛔ ${label}` : label,
             desc: locked ? `Mở ở cấp ${t.minLevel} (${VILLAGER_LEVELS[(t.minLevel || 1) - 1]}) — hiện cấp ${lvl}`
-                : `Có: ${villagerItemCount(t.give[0])} ${villagerItemName(t.give[0])}`,
+                : soldOut ? `Đã bán hết lượt (${uses}/${maxUses}) — chờ restock (còn ${2 - (animal.restocksToday || 0)} lần hôm nay)`
+                : `Có: ${villagerItemCount(t.give[0])} ${villagerItemName(t.give[0])} · Đã bán ${uses}/${maxUses} lượt${demand > 0 && t.give[0] === 'emerald' ? ` · Nhu cầu +${demand * 5}% giá` : ''}${animal.cured ? ' · Đã chữa khỏi: -20% vĩnh viễn' : ''}`,
             button: 'Đổi',
-            enabled: !locked && villagerItemCount(t.give[0]) >= giveN,
+            enabled: !locked && !soldOut && villagerItemCount(t.give[0]) >= giveN,
             onClick: () => {
+                if (soldOut) { showNotice('⛔ Món này đã bán hết lượt — chờ dân làng restock!'); return; }
                 if (villagerItemCount(t.give[0]) < giveN) return;
                 villagerItemTake(t.give[0], giveN);
                 villagerItemGive(t.get[0], t.get[1]);
                 animal.tradesDone = (animal.tradesDone || 0) + 1;
+                animal.tradeUses = animal.tradeUses || {};
+                animal.tradeUses[idx] = (animal.tradeUses[idx] || 0) + 1;
+                animal.tradeDemand = animal.tradeDemand || {};
+                animal.tradeDemand[idx] = (animal.tradeDemand[idx] || 0) + 1;
+                if (typeof playerStats !== 'undefined') playerStats.trades++;
                 // Vòng 17 (A11): What a Deal! — trao đổi với Dân làng.
                 unlockAdvancement('what_a_deal');
                 const nl = villagerLevelFor(animal.tradesDone);
@@ -13952,7 +15382,7 @@ function openVillagerTrade(animal) {
             }
         };
     });
-    const hint = `${prof.emoji} ${prof.name} — Cấp ${lvl}: ${VILLAGER_LEVELS[lvl - 1]} · Đã trao đổi ${done} lần${nextAt !== null ? ` · Lên cấp ${lvl + 1} sau ${nextAt - done} lần nữa` : ' · Đã đạt cấp tối đa'} · ${jobTxt}. Chuột phải vào dân làng để mở lại.`;
+    const hint = `${prof.emoji} ${prof.name} — Cấp ${lvl}: ${VILLAGER_LEVELS[lvl - 1]} · Đã trao đổi ${done} lần${nextAt !== null ? ` · Lên cấp ${lvl + 1} sau ${nextAt - done} lần nữa` : ' · Đã đạt cấp tối đa'} · Restock hôm nay: ${animal.restocksToday || 0}/2${animal.cured ? ' · Đã chữa khỏi: giảm 20% vĩnh viễn 💚' : ''} · ${jobTxt}. Chuột phải vào dân làng để mở lại.`;
     openGenericPanel(`🧑‍🌾 ${prof.name} — Trao đổi (Cấp ${lvl})`, hint, rows);
 }
 // --- PIGLIN BARTERING (Vòng 17) — bảng đổi đồ vanilla (Java 26.3, loot table
@@ -14043,6 +15473,43 @@ function handleAnimalInteract(animal) {
         }
     }
     if (t === 'piglin_brute') { showNotice('😡 Piglin Brute không đổi đồ!'); return true; }
+    // Vòng 17 (r17-final): CHỮA DÂN LÀNG ZOMBIE — chuột phải bằng Táo vàng
+    // (vanilla cần thêm hiệu ứng Yếu đuối từ thuốc ném; game rút gọn: táo
+    // vàng là đủ, nếu zombie đang yếu thì chữa nhanh gấp đôi). Chữa xong
+    // dân làng giảm giá vĩnh viễn 20% (animal.cured).
+    if (t === 'zombie_villager' && selectedTool === 'golden_apple' && !animal.curing) {
+        const hasApple = getFoodCount('golden_apple') > 0 || hotbarSlots.includes('golden_apple');
+        if (!hasApple) { showNotice('🍏 Cần Táo vàng để chữa dân làng zombie!'); return true; }
+        if (getFoodCount('golden_apple') > 0) addFood('golden_apple', -1);
+        else hotbarSlots[hotbarSlots.indexOf('golden_apple')] = null;
+        updateHotbarUI();
+        const weak = (typeof getAnimalFxLevel === 'function' && getAnimalFxLevel(animal, 'weakness') > 0);
+        animal.curing = weak ? 15 : 30; // giây; yếu đuối thì nhanh gấp đôi
+        showNotice(`💚 Đang chữa dân làng zombie... (${animal.curing}s — nó run lên, chờ nó biến lại thành dân làng!)`);
+        playSound('drink');
+        return true;
+    }
+    if (t === 'zombie_villager' && animal.curing) { showNotice(`💚 Dân làng zombie đang được chữa... còn ~${Math.ceil(animal.curing)}s.`); return true; }
+    // Vòng 17 (r17-final): CÁ HEO DẪN TỚI KHO BÁU — cho cá heo ăn Cá sống,
+    // nó bơi về hướng rương kho báu chôn gần nhất (buried treasure).
+    if (t === 'dolphin' && selectedTool === 'raw_fish' && !animal.isBaby) {
+        if (getFoodCount('raw_fish') <= 0) { showNotice('🐟 Cần Cá sống để cho cá heo ăn!'); return true; }
+        addFood('raw_fish', -1);
+        feedDolphinTreasure(animal);
+        return true;
+    }
+    // Vòng 17 (r17-final): RÙA ĐẺ TRỨNG — cho rùa trưởng thành ăn Cỏ biển,
+    // nó mang thai rồi về bãi cát đẻ trứng (trứng nở thành rùa con).
+    if (t === 'turtle' && selectedTool === 'seagrass' && !animal.isBaby && !animal.pregnant) {
+        if (getCraftingMaterialCount('seagrass') <= 0) { showNotice('🌿 Cần Cỏ biển để cho rùa ăn!'); return true; }
+        craftingMaterials.set('seagrass', getCraftingMaterialCount('seagrass') - 1);
+        animal.pregnant = true;
+        showNotice('🐢 Rùa đã mang thai! Nó sẽ tìm bãi cát để đẻ trứng — theo dõi nó nhé.');
+        spawnParticles(animal.group.position.x, animal.group.position.y + 1, animal.group.position.z, 8, '#ff8fb3', 1.5, 0.6);
+        playSound('pickup');
+        updateHotbarUI();
+        return true;
+    }
     // Vòng 17 (gapfill 2): rồng Ender + chai thủy tinh -> Hơi thở rồng (để pha thuốc lưu lại).
     if (t === 'dragon' && selectedTool === 'glass_bottle') {
         if (gameMode === 'survival' && getCraftingMaterialCount('glass_bottle') <= 0) { showNotice('Hết chai thủy tinh!'); return true; }
@@ -14092,6 +15559,65 @@ function handleAnimalInteract(animal) {
         showNotice('🪣 Đã múc Nòng nọc vào xô!');
         return true;
     }
+    // Vòng 17 (r17-items A4): xô múc cá sống — chuột phải vào cá/axolotl
+    // với xô nước (xô rỗng cũng múc được nước kèm cá) → xô cá tương ứng.
+    const FISH_BUCKET = { axolotl: 'axolotl_bucket', cod: 'cod_bucket', salmon: 'salmon_bucket', tropical_fish: 'tropical_fish_bucket', pufferfish: 'pufferfish_bucket', fish: 'cod_bucket' };
+    if (FISH_BUCKET[t] && selectedTool === 'bucket') {
+        hotbarSlots[selectedHotbarIndex] = FISH_BUCKET[t]; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI();
+        animalById.delete(animal.id);
+        const ai = animals.indexOf(animal);
+        if (ai >= 0) animals.splice(ai, 1);
+        if (animal.group && animal.group.parent) animal.group.parent.remove(animal.group);
+        showNotice(`🪣 Đã múc ${ANIMAL_TYPES[t].name} vào xô! Thả xuống nước để thả cá ra.`);
+        return true;
+    }
+    // Vòng 17 (r17-items B): mặc giáp ốc anh vũ cho nautilus đã thuần
+    // (giáp 4/5/7/11/19 theo cấp đồng/sắt/vàng/kim cương/netherite).
+    if (t === 'nautilus' && animal.tamed && selectedTool && selectedTool.endsWith('_nautilus_armor') && !animal.nautilusArmor) {
+        // Lưu tên giáp trước khi dọn hotbar (selectHotbarSlot đổi selectedTool).
+        const _armorId = selectedTool, _armorName = SPECIAL_ITEMS[selectedTool].name;
+        animal.nautilusArmor = _armorId;
+        animal.nautilusArmorValue = SPECIAL_ITEMS[_armorId].armorValue || 0;
+        hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI();
+        showNotice(`🐚 Đã mặc ${_armorName} cho Nautilus (giáp ${animal.nautilusArmorValue})!`);
+        return true;
+    }
+    // Vòng 17 (r17-items B): đeo dây cương cho Happy Ghast trưởng thành.
+    if (t === 'happy_ghast' && selectedTool === 'harness' && !animal.harnessed) {
+        animal.harnessed = true;
+        hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI();
+        showNotice('🎈 Đã đeo dây cương cho Happy Ghast! Chuột phải lần nữa để cưỡi bay (tối đa 4 người).');
+        return true;
+    }
+    if (t === 'happy_ghast' && animal.harnessed) {
+        ridingEntity = { kind: 'happy_ghast', animal };
+        showNotice('🎈 Đang cưỡi Happy Ghast — WASD bay, Space lên cao, Shift xuống/xuống xe.');
+        return true;
+    }
+    // Vòng 17 (r17-items B): bồ công anh vàng cho thú con ăn → không lớn nữa.
+    if (animal.isBaby && selectedTool === 'golden_dandelion') {
+        animal.noGrow = true;
+        craftingMaterials.set('golden_dandelion', Math.max(0, getCraftingMaterialCount('golden_dandelion') - 1));
+        showNotice('🌼 Bồ công anh vàng: con vật này sẽ không lớn lên nữa!');
+        updateHotbarUI();
+        return true;
+    }
+    // Vòng 17 (r17-items B): cầu tuyết cho Ghastling ăn → lớn nhanh hơn
+    // 10% thời gian còn lại mỗi viên (vanilla: snowball tăng tốc trưởng thành).
+    if (t === 'ghastling' && selectedTool === 'snowball') {
+        animal._growTimer = Math.max(1, (animal._growTimer || 120) - 12);
+        craftingMaterials.set('snowball', Math.max(0, getCraftingMaterialCount('snowball') - 1));
+        showNotice(`❄️ Ghastling ăn cầu tuyết — còn khoảng ${Math.round(animal._growTimer)} giây nữa sẽ lớn!`);
+        updateHotbarUI();
+        return true;
+    }
+    // Vòng 17 (r17-items A7): cà rốt trên gậy — cưỡi lợn (lợn cần yên? vanilla
+    // lợn cưỡi bằng yên + gậy lái; ở đây gậy vừa là yên vừa lái, đơn giản hóa).
+    if (t === 'pig' && selectedTool === 'carrot_on_a_stick') {
+        ridingEntity = { kind: 'pig', animal };
+        showNotice('🐷 Đang cưỡi lợn — cầm Cà rốt trên gậy để lái, Shift để xuống.');
+        return true;
+    }
     // Vòng 17 (A1): Allay — đưa đồ cho nó (cầm đồ trên tay, chuột phải), nó đi nhặt cùng loại rồi mang về.
     if (t === 'allay' && selectedTool && !animal.heldItem) {
         animal.heldItem = selectedTool; animal.carried = 0;
@@ -14131,11 +15657,11 @@ function handleAnimalInteract(animal) {
     // thức ăn của nó trong kho.
     const breedFood = BREED_FOOD[t];
     if (breedFood && !selectedTool && !animal.inLove) {
-        const has = breedFood === 'rawMeat' || breedFood === 'raw_fish' ? getFoodCount(breedFood) > 0
-            : breedFood === 'golden_apple' ? getFoodCount('golden_apple') > 0
-            : getCraftingMaterialCount(breedFood) > 0;
+        // Vòng 17 (r17-items): thức ăn lai giống có thể nằm ở kho đồ ăn
+        // (thịt/cá riêng) hoặc kho nguyên liệu — tính cả 2 kho.
+        const has = FOOD_DEFS[breedFood] ? getFoodCount(breedFood) > 0 : getCraftingMaterialCount(breedFood) > 0;
         if (has) {
-            if (breedFood === 'rawMeat' || breedFood === 'raw_fish' || breedFood === 'golden_apple') addFood(breedFood, -1);
+            if (FOOD_DEFS[breedFood]) addFood(breedFood, -1);
             else craftingMaterials.set(breedFood, getCraftingMaterialCount(breedFood) - 1);
             animal.inLove = 30;
             spawnParticles(animal.group.position.x, animal.group.position.y + 1.5, animal.group.position.z, 6, '#ff6b9d', 1.5, 0.6);
@@ -14193,7 +15719,7 @@ function handleAnimalInteract(animal) {
         else showNotice('🐺 Sói chưa chịu thuần... thử lại.');
         return true;
     }
-    if ((t === 'cat' || t === 'ocelot') && selectedTool === 'raw_fish' && !animal.tamed) {
+    if ((t === 'cat' || t === 'ocelot') && (selectedTool === 'cod' || selectedTool === 'salmon' || selectedTool === 'raw_fish') && !animal.tamed) {
         animal.tamed = true;
         showNotice(`🐱 ${ANIMAL_TYPES[t].name} đã thuần! Nó sẽ đi theo bạn.`);
         if (t === 'cat') unlockAdvancement('best_friends_forever');
@@ -14220,14 +15746,51 @@ function handleAnimalInteract(animal) {
 }
 function handleToolUse(target, targetType) {
     if (!selectedTool) return false;
+    // Vòng 17 (r17-items A8): gậy gỡ lỗi — chuột phải vào block: xem thông
+    // tin block (tên, id, độ cứng); đổi qua lại tấm/cầu thang/tường cùng
+    // loại đá nếu có (vd: đá → tấm đá → cầu thang đá → tường đá).
+    if (selectedTool === 'debug_stick') {
+        const fam = blockFam(targetType);
+        const variants = { slab: null, stairs: null, wall: null };
+        const baseName = (BLOCK_DEFS[targetType] ? BLOCK_DEFS[targetType].name : 'Block ' + targetType);
+        const cycle = { slab: 'stairs', stairs: 'wall', wall: 'slab' };
+        if (cycle[fam]) {
+            // Tìm block cùng gốc: cùng tên gốc, khác họ. Đơn giản: tra
+            // BLOCK_TYPES theo tên gốc (bỏ hậu tố _SLAB/_STAIRS/_WALL).
+            const idName = Object.keys(BLOCK_TYPES).find(k => BLOCK_TYPES[k] === targetType);
+            const base = idName ? idName.replace(/_(SLAB|STAIRS|WALL)$/, '') : null;
+            const nextFam = cycle[fam];
+            const nextKey = base ? base + '_' + nextFam.toUpperCase() : null;
+            if (nextKey && BLOCK_TYPES[nextKey]) {
+                setBlockInternal(target.x, target.y, target.z, BLOCK_TYPES[nextKey]);
+                showNotice(`🪄 Gậy gỡ lỗi: ${baseName} (${targetType}) → ${BLOCK_DEFS[BLOCK_TYPES[nextKey]].name} (${BLOCK_TYPES[nextKey]})`);
+                return true;
+            }
+        }
+        showNotice(`🪄 Gậy gỡ lỗi: ${baseName} — id ${targetType}, họ ${fam || '—'}, độ cứng ${BLOCK_HARDNESS[targetType] ?? '—'}.`);
+        return true;
+    }
+    // Vòng 17 (r17-items B): ma-nơ-canh — đặt thành giá giáp tại ô trống kề block ngắm.
+    if (selectedTool === 'mannequin') {
+        const px = target.x + target.normal.x, py = target.y + target.normal.y, pz = target.z + target.normal.z;
+        if (!worldBlocks.has(getPosKey(px, py, pz)) && isInsideWorld(px, py, pz)) {
+            setBlockInternal(px, py, pz, BLOCK_TYPES.ARMOR_STAND);
+            if (gameMode === 'survival') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
+            showNotice('🧍 Đã đặt Ma-nơ-canh — chuột phải vào giá giáp để mặc giáp cho nó!');
+            return true;
+        }
+        showNotice('🧍 Cần một ô trống để đặt Ma-nơ-canh.');
+        return true;
+    }
     // Vòng 17 (gapfill): tổ ong — chai lấy mật / kéo lấy sáp (cần mật đầy 5/5).
     if (targetType === BLOCK_TYPES.BEEHIVE || targetType === BLOCK_TYPES.BEE_NEST) {
         if (selectedTool === 'glass_bottle') return harvestHive(target, 'bottle');
         if (selectedTool === 'shears') return harvestHive(target, 'shears');
     }
-    // Vòng 17 (gapfill): xe mỏ đặt lên đường ray.
-    if (selectedTool === 'minecart' && blockFam(targetType) === 'rail') {
-        spawnMinecart(target.x, target.y, target.z);
+    // Vòng 17 (gapfill): xe mỏ đặt lên đường ray. (r17-items A3: mọi biến
+    // thể — xe thường/rương/lò/phễu/TNT/lệnh — đều đặt được lên ray.)
+    if (selectedTool && SPECIAL_ITEMS[selectedTool] && SPECIAL_ITEMS[selectedTool].kind === 'minecart' && blockFam(targetType) === 'rail') {
+        spawnMinecart(target.x, target.y, target.z, selectedTool);
         if (gameMode === 'survival') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
         showNotice('🛒 Xe mỏ đã đặt lên ray — chuột phải vào xe để lên!');
         return true;
@@ -14281,6 +15844,23 @@ function handleToolUse(target, targetType) {
         showNotice('🐸 Nòng nọc cần thả xuống nước.');
         return true;
     }
+    // Vòng 17 (r17-items A4): xô cá thả cá sống xuống nước (thành xô nước).
+    const FISH_BUCKET_RELEASE = { axolotl_bucket: 'axolotl', cod_bucket: 'cod', salmon_bucket: 'salmon', tropical_fish_bucket: 'tropical_fish', pufferfish_bucket: 'pufferfish' };
+    if (FISH_BUCKET_RELEASE[selectedTool]) {
+        // Lưu loại cá trước khi đổi hotbar (selectHotbarSlot đổi selectedTool).
+        const _fishType = FISH_BUCKET_RELEASE[selectedTool];
+        const px = target.x + target.normal.x, py = target.y + target.normal.y, pz = target.z + target.normal.z;
+        const dest = worldBlocks.get(getPosKey(px, py, pz));
+        if (dest === BLOCK_TYPES.WATER || targetType === BLOCK_TYPES.WATER) {
+            const tx = dest === BLOCK_TYPES.WATER ? px : target.x, ty = dest === BLOCK_TYPES.WATER ? py : target.y, tz = dest === BLOCK_TYPES.WATER ? pz : target.z;
+            spawnAnimal(_fishType, tx + 0.5, ty + 0.5, tz + 0.5, true);
+            hotbarSlots[selectedHotbarIndex] = 'water_bucket'; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI();
+            showNotice(`🐟 Đã thả ${ANIMAL_TYPES[_fishType].name} xuống nước!`);
+            return true;
+        }
+        showNotice('🐟 Cá cần thả xuống nước.');
+        return true;
+    }
     if (selectedTool === 'torchflower_seeds' || selectedTool === 'pitcher_pod') {
         if (targetType === BLOCK_TYPES.GRASS || targetType === BLOCK_TYPES.DIRT || targetType === BLOCK_TYPES.FARMLAND) {
             const px = target.x, py = target.y + 1, pz = target.z;
@@ -14306,16 +15886,22 @@ function handleToolUse(target, targetType) {
             return true;
         }
         if (targetType === BLOCK_TYPES.FARMLAND) {
+            // Vòng 17 (r17-items): gieo được cả hạt củ dền/dưa/bí (thân dưa/
+            // bí lớn lên rồi cho quả) — hạt nằm ở kho nguyên liệu, củ/quả ở kho đồ ăn.
             const crop = getCraftingMaterialCount('wheat_seeds') > 0 ? 'wheat_seeds'
+                : getCraftingMaterialCount('beetroot_seeds') > 0 ? 'beetroot_seeds'
+                : getCraftingMaterialCount('melon_seeds') > 0 ? 'melon_seeds'
+                : getCraftingMaterialCount('pumpkin_seeds') > 0 ? 'pumpkin_seeds'
                 : getFoodCount('carrot') > 0 ? 'carrot'
                 : getFoodCount('potato') > 0 ? 'potato'
-                : getCraftingMaterialCount('beetroot') > 0 ? 'beetroot' : null;
-            if (!crop) { showNotice('🌱 Cần có Hạt lúa mì / Cà rốt / Khoai tây trong kho để gieo.'); return true; }
+                : (getCraftingMaterialCount('beetroot') > 0 || getFoodCount('beetroot') > 0) ? 'beetroot' : null;
+            if (!crop) { showNotice('🌱 Cần có Hạt lúa mì / Hạt củ dền / Hạt dưa / Hạt bí / Cà rốt / Khoai tây trong kho để gieo.'); return true; }
             const above = worldBlocks.get(getPosKey(target.x, target.y + 1, target.z));
             if (above) { showNotice('🌱 Phía trên đất canh tác phải trống.'); return true; }
-            const cropBlock = crop === 'wheat_seeds' ? BLOCK_TYPES.WHEAT : crop === 'carrot' ? BLOCK_TYPES.CARROTS : crop === 'potato' ? BLOCK_TYPES.POTATOES : BLOCK_TYPES.BEETROOT;
-            if (crop === 'wheat_seeds') craftingMaterials.set('wheat_seeds', getCraftingMaterialCount('wheat_seeds') - 1);
-            else addFood(crop, -1);
+            const cropBlock = crop === 'wheat_seeds' ? BLOCK_TYPES.WHEAT : crop === 'beetroot_seeds' ? BLOCK_TYPES.BEETROOT : crop === 'melon_seeds' ? BLOCK_TYPES.MELON_STEM : crop === 'pumpkin_seeds' ? BLOCK_TYPES.PUMPKIN_STEM : crop === 'carrot' ? BLOCK_TYPES.CARROTS : crop === 'potato' ? BLOCK_TYPES.POTATOES : BLOCK_TYPES.BEETROOT;
+            if (crop === 'wheat_seeds' || crop === 'beetroot_seeds' || crop === 'melon_seeds' || crop === 'pumpkin_seeds') craftingMaterials.set(crop, getCraftingMaterialCount(crop) - 1);
+            else if (getFoodCount(crop) > 0) addFood(crop, -1);
+            else craftingMaterials.set(crop, getCraftingMaterialCount(crop) - 1);
             setBlockInternal(target.x, target.y + 1, target.z, cropBlock);
             unlockAdvancement('a_seedy_place');
             showNotice(`🌱 Đã gieo ${crop === 'wheat_seeds' ? 'lúa mì' : getMaterialDef(crop).name || crop}! Tưới nước gần đó để cây lớn.`);
@@ -14410,7 +15996,7 @@ function reelInFishing() {
         // −2% tỉ lệ đồ bỏ đi (vanilla, đơn giản hóa: dịch ngưỡng roll).
         const luck = getHeldEnchant('luck_of_the_sea');
         const roll = Math.random() - 0.02 * luck;
-        if (roll < 0.65) { addFood('raw_fish', 1); showNotice('🐟 Câu được 1 Cá sống!'); unlockAdvancement('fishy_business'); }
+        if (roll < 0.65) { const _fish = Math.random(); if (_fish < 0.45) { addFood('cod', 1); showNotice('🐟 Câu được 1 Cá tuyết!'); } else if (_fish < 0.75) { addFood('salmon', 1); showNotice('🐟 Câu được 1 Cá hồi!'); } else if (_fish < 0.9) { addFood('tropical_fish', 1); showNotice('🐠 Câu được 1 Cá nhiệt đới!'); } else { addFood('cod', 1); showNotice('🐟 Câu được 1 Cá tuyết!'); } unlockAdvancement('fishy_business'); }
         else if (roll < 0.8) { addFood('pufferfish_item', 1); showNotice('🐡 Câu được Cá nóc! (ăn cẩn thận, có độc)'); }
         else if (roll < 0.88) { addCraftingMaterial('leather', 1); showNotice('🎣 Câu được... 1 Da thuộc (đồ bỏ đi).'); }
         // Vòng 17: 5% câu được Sách phù phép ngẫu nhiên (nguồn rơi sách trong game).
@@ -14430,8 +16016,8 @@ function updateFishing(delta) {
     if (!fishingState.bitten && now >= fishingState.biteAt) {
         fishingState.bitten = true;
         fishingState.bittenAt = now;
-        spawnParticles(fishingState.x, fishingState.y, fishingState.z, 8, '#29b6f6', 1.5, 0.6);
-        playSound('hit');
+        spawnCommandParticles('fishing', fishingState.x, fishingState.y, fishingState.z, 8);
+        playSound('fishing');
         showNotice('🎣 CẮN CÂU! Bấm chuột phải NGAY để kéo lên!');
     }
     if (fishingState.bitten && now - fishingState.bittenAt > 3000) {
@@ -14445,6 +16031,13 @@ function dismountRide() {
     showNotice('Đã xuống.');
 }
 
+// Vòng 17 (r17-items A8): Sách tri thức — trong game này mọi công thức
+// đã mở sẵn (không có hệ thống khóa công thức), nên sách chỉ xác nhận
+// lại và mở bảng chế tạo để người chơi thấy đủ công thức.
+function unlockAllRecipes() {
+    showNotice('📖 Sách tri thức: tất cả công thức chế tạo đã mở sẵn trong game!');
+    openCrafting(false);
+}
 function performUse() {
     if (!isLocked || isDead || isUiOpen()) return;
     // Vòng 17: khán giả không tương tác/đặt block được.
@@ -14460,7 +16053,7 @@ function performUse() {
     if (airItem === 'trident') { throwTrident(); return; }
     if (airItem === 'firework_rocket') { useFirework(); return; }
     // Vòng 17 (gapfill 2): giáo ném / chai điềm gở / la bàn hồi sinh / túi — dùng được cả khi đang ngắm block.
-    if (airItem === 'spear') { throwSpear(); return; }
+    if (airItem === 'spear' || (airItem && airItem.endsWith('_spear'))) { throwSpear(); return; }
     if (airItem === 'ominous_bottle') { useOminousBottle(); return; }
     if (airItem === 'recovery_compass') { showRecoveryCompassInfo(); return; }
     if (airItem === 'bundle') { openBundlePanel(); return; }
@@ -14490,9 +16083,11 @@ function performUse() {
     if (useItem === 'wind_charge') { throwWindCharge(); return; }
     if (useItem && (FOOD_DEFS[useItem] || useItem === 'potion' || isPotionId(useItem))) { startEating(useItem); return; }
 
-    // Xô rỗng và cần câu cần ngắm TRÚNG nước/dung nham (tia ngắm mặc định
-    // xuyên qua chất lỏng nên trước đây 2 món này không bao giờ dùng được).
-    const needLiquid = selectedTool === 'bucket' || selectedTool === 'fishing_rod';
+    // Xô rỗng, cần câu và CHAI THỦY TINH cần ngắm TRÚNG nước/dung nham
+    // (tia ngắm mặc định xuyên qua chất lỏng nên trước đây các món này
+    // không bao giờ dùng được — Vòng 17: chai múc nước từng fail vì thiếu
+    // 'glass_bottle' ở đây, getTarget trả về block sau lưng mặt nước).
+    const needLiquid = selectedTool === 'bucket' || selectedTool === 'fishing_rod' || selectedTool === 'glass_bottle';
     const target = isTouchMode ? getTargetTouch(needLiquid) : getTarget(needLiquid);
     if (target && target.type === 'animal') { handleAnimalInteract(target.animal); return; }
     if (!target || target.type !== 'block') {
@@ -14502,6 +16097,46 @@ function performUse() {
         if (airItem === 'map') { openMapViewer(); return; }
         if (airItem === 'empty_map') { createMapFromEmpty(); return; }
         if (airItem === 'lodestone_compass') { showLodestoneCompassInfo(); return; }
+        // Vòng 17 (r17-items A7/A8): chai kinh nghiệm ném ra 3-11 XP; quả cầu
+        // lửa bắn cầu lửa; sách tri thức mở khóa mọi công thức; ma-nơ-canh
+        // đặt thành giá giáp (khi ngắm block — xem handleToolUse).
+        if (airItem === 'experience_bottle') {
+            const xp = 3 + Math.floor(Math.random() * 9);
+            gainXP(xp);
+            if (gameMode === 'survival') { craftingMaterials.set('experience_bottle', Math.max(0, getCraftingMaterialCount('experience_bottle') - 1)); if (getCraftingMaterialCount('experience_bottle') <= 0 && selectedTool === 'experience_bottle') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); } }
+            showNotice(`✨ Chai kinh nghiệm vỡ ra: +${xp} XP!`);
+            playSound('levelup'); swingHeldItem();
+            return;
+        }
+        if (airItem === 'fire_charge') {
+            const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+            const p = player.position;
+            spawnProjectile('fireball', p.x + dir.x, p.y + dir.y * 0.5, p.z + dir.z, p.x + dir.x * 20, p.y + dir.y * 20, p.z + dir.z * 20, true);
+            if (gameMode === 'survival') { craftingMaterials.set('fire_charge', Math.max(0, getCraftingMaterialCount('fire_charge') - 1)); if (getCraftingMaterialCount('fire_charge') <= 0 && selectedTool === 'fire_charge') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); } }
+            playSound('punch'); swingHeldItem();
+            return;
+        }
+        if (airItem === 'knowledge_book') {
+            unlockAllRecipes();
+            if (gameMode === 'survival') { craftingMaterials.set('knowledge_book', Math.max(0, getCraftingMaterialCount('knowledge_book') - 1)); if (getCraftingMaterialCount('knowledge_book') <= 0 && selectedTool === 'knowledge_book') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); } }
+            showNotice('📖 Sách tri thức: đã mở khóa tất cả công thức chế tạo!');
+            playSound('levelup');
+            return;
+        }
+        if (airItem === 'carrot_on_a_stick' && ridingEntity && ridingEntity.kind === 'pig') {
+            // Tăng tốc lợn cưỡi (vanilla: gậy mất 7 độ bền mỗi lần tăng tốc).
+            damageTool('carrot_on_a_stick', 7);
+            const a = ridingEntity.animal;
+            const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+            a.group.position.x += dir.x * 3; a.group.position.z += dir.z * 3;
+            showNotice('🐷 Lợn tăng tốc!');
+            return;
+        }
+        if (airItem === 'warped_fungus_on_a_stick' && ridingEntity && ridingEntity.kind === 'strider') {
+            damageTool('warped_fungus_on_a_stick', 1);
+            showNotice('🔥 Strider tăng tốc!');
+            return;
+        }
         if (tryBoardMinecart()) return;
         if (selectedBlockType || (typeof offhandItem === 'number')) showNoticeThrottled('🎯 Ngắm vào một block để đặt (tâm ngắm phải chạm block trong tầm 4.5 ô).', 'place-notarget', 3000);
         return;
@@ -14559,6 +16194,7 @@ function performUse() {
         const k = getPosKey(target.x, target.y, target.z);
         doorState.set(k, !doorState.get(k));
         markChunkDirtyAt(target.x, target.z);
+        playSound('door');
         showNotice(doorState.get(k) ? '🚪 Cửa đã mở.' : '🚪 Cửa đã đóng.');
         return;
     }
@@ -14750,11 +16386,14 @@ function performUse() {
 
     if (!overlapsPlayer) {
         addBlock(placeX, placeY, placeZ, effectiveBlock, true, false);
+        playerStats.blocksPlaced++; updateScoreboard(); // Vòng 17 (r17-final)
+        bumpStatMap(playerStats.blocksPlacedByType, effectiveBlock); // r17-final-2: thống kê theo loại
         // Vòng 17 (A1/A12/nhóm C): đặt bí ngô lên khối đồng → golem đồng; đặt cát linh hồn đủ chữ T + 3 đầu rơi trên → Wither; đặt shrieker → đăng ký để triệu hồi warden.
         if (effectiveBlock === BLOCK_TYPES.SCULK_SHRIEKER) registerShrieker(placeX, placeY, placeZ);
         // Vòng 17 (A5): đặt trial spawner / crafter bằng tay thì đăng ký để hệ trial chạy.
         if (effectiveBlock === BLOCK_TYPES.TRIAL_SPAWNER) registerTrialSpawner(placeX, placeY, placeZ);
         if (effectiveBlock === BLOCK_TYPES.CRAFTER) registerCrafter(placeX, placeY, placeZ);
+        if (effectiveBlock === BLOCK_TYPES.CAULDRON) { cauldronPositions.add(getPosKey(placeX, placeY, placeZ)); cauldronState.set(getPosKey(placeX, placeY, placeZ), { level: 0, type: 'water' }); }
         checkGolemAndWitherConstruction(placeX, placeY, placeZ, effectiveBlock);
         if (effectiveBlock === offhandItem && !selectedBlockType && gameMode === 'survival' && getBlockCount(effectiveBlock) <= 0) { offhandItem = null; updateOffhandUI(); }
     }
@@ -15011,10 +16650,27 @@ function updateWalk(subDelta) {
         if (keyDown('left')) moveDir.x -= 1;
         if (keyDown('right')) moveDir.x += 1;
         moveDir.normalize();
-        const speed = ridingEntity.kind === 'horse' ? 8 : 6;
+        const speed = ridingEntity.kind === 'horse' ? 8 : ridingEntity.kind === 'happy_ghast' ? 10 : ridingEntity.kind === 'pig' ? 4 : 6;
         const vx = (forward.x * -moveDir.z + right.x * moveDir.x) * speed;
         const vz = (forward.z * -moveDir.z + right.z * moveDir.x) * speed;
-        if (ridingEntity.kind === 'horse') {
+        if (ridingEntity.kind === 'happy_ghast') {
+            // Vòng 17 (r17-items B): cưỡi Happy Ghast bay — WASD di chuyển,
+            // Space lên cao, giữ độ cao khi không bấm gì, Shift xuống xe.
+            const a = ridingEntity.animal;
+            a.group.position.x += vx * subDelta;
+            a.group.position.z += vz * subDelta;
+            if (keyDown('jump')) a.group.position.y += 4 * subDelta;
+            player.position.set(a.group.position.x, a.group.position.y + 1.6, a.group.position.z);
+        } else if (ridingEntity.kind === 'pig') {
+            // Vòng 17 (r17-items A7): cưỡi lợn bằng cà rốt trên gậy — tốc 4,
+            // không nhảy; cầm gậy để lái (gậy bền giảm khi tăng tốc — xem performUse).
+            const a = ridingEntity.animal;
+            a.group.position.x += vx * subDelta;
+            a.group.position.z += vz * subDelta;
+            const g = getGroundBelow(a.group.position.x, a.group.position.z, a.group.position.y);
+            if (g) a.group.position.y += (g.y - a.group.position.y) * Math.min(1, subDelta * 8);
+            player.position.set(a.group.position.x, a.group.position.y + 1.6, a.group.position.z);
+        } else if (ridingEntity.kind === 'horse') {
             const a = ridingEntity.animal;
             a.group.position.x += vx * subDelta;
             a.group.position.z += vz * subDelta;
@@ -15095,9 +16751,10 @@ function updateWalk(subDelta) {
         if (player.velocity.y < -3.5) player.velocity.y = -3.5;
     } else {
         if (keyDown('jump') && player.onGround) {
+            playerStats.jumps++; // r17-final-2: thống kê số lần nhảy
             player.velocity.y = JUMP_FORCE * ((beaconBuff && beaconBuff.effect === 'jump' && performance.now() < beaconBuff.until) ? 1.3 : 1);
             player.onGround = false;
-            if (gameMode === 'survival') hunger = Math.max(0, hunger - 0.0125); // vanilla: nhảy tốn 0.05 exhaustion = 0.0125 đói
+            if (gameMode === 'survival') drainHunger(0.0125); // vanilla: nhảy tốn 0.05 exhaustion = 0.0125 đói (trừ bão hòa trước)
             playSound('jump');
         }
 
@@ -15148,8 +16805,9 @@ function updateWalk(subDelta) {
     } else {
         player.velocity.z = 0;
     }
-    // Nhảy tự động (điện thoại): đang đi mà vướng bậc 1 block thì tự nhảy lên.
-    if (gameSettings.autoJump && isTouchMode && player.onGround &&
+    // Nhảy tự động: đang đi mà vướng bậc 1 block thì tự nhảy lên (vanilla:
+    // bật trong Cài đặt; trước đây chỉ chạy trên điện thoại, nay cả PC).
+    if (gameSettings.autoJump && player.onGround &&
         (targetVelocityX !== 0 || targetVelocityZ !== 0) &&
         ((targetVelocityX !== 0 && player.velocity.x === 0) || (targetVelocityZ !== 0 && player.velocity.z === 0))) {
         player.velocity.y = JUMP_FORCE;
@@ -15170,7 +16828,10 @@ function updateWalk(subDelta) {
             player.onGround = true;
             // Vòng 17: đáp xuống ruộng thì dẫm nát thành đất thường
             // (vanilla — nhảy/rơi lên ruộng là nát, đi bộ thì không).
-            if (!isFlying && fallStartY !== null && (fallStartY - player.position.y) > 0.5 && groundBlock === BLOCK_TYPES.FARMLAND) {
+            // groundBlock tính ở đầu tick (trước khi rơi) nên lúc đáp nó
+            // vẫn là không khí — phải đọc lại khối dưới chân sau khi đáp.
+            const landBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT - 0.1, player.position.z);
+            if (!isFlying && fallStartY !== null && (fallStartY - player.position.y) > 0.5 && landBlock === BLOCK_TYPES.FARMLAND) {
                 const fx = Math.floor(player.position.x), fy = Math.floor(player.position.y - PLAYER_HEIGHT - 0.1), fz = Math.floor(player.position.z);
                 setBlockInternal(fx, fy, fz, BLOCK_TYPES.DIRT);
                 rememberDelta({ action: 'place', x: fx, y: fy, z: fz, blockType: BLOCK_TYPES.DIRT });
@@ -15478,7 +17139,36 @@ const MATERIAL_DEFS = {
     heavy_core: { name: 'Lõi nặng', color: '#90a4ae', icon: 'HC' },
     heart_of_the_sea: { name: 'Trái tim biển', color: '#4dd0e1', icon: 'HS' },
     pottery_sherd: { name: 'Mảnh gốm', color: '#d7ccc8', icon: 'PG' },
-    wind_charge: { name: 'Quả cầu gió', color: '#b2dfdb', icon: 'WC' }
+    wind_charge: { name: 'Quả cầu gió', color: '#b2dfdb', icon: 'WC' },
+    // --- Vòng 17 (r17-items A5/A6/A7/B): hạt giống, bát, nguyên liệu, mẫu
+    // cờ, tên đặc biệt, bình kinh nghiệm, quả cầu lửa, sách tri thức. ---
+    beetroot_seeds: { name: 'Hạt củ dền', color: '#ad1457', icon: 'HS' },
+    melon_seeds: { name: 'Hạt dưa hấu', color: '#4caf50', icon: 'HS' },
+    pumpkin_seeds: { name: 'Hạt bí ngô', color: '#e67e22', icon: 'HS' },
+    bowl: { name: 'Bát', color: '#d7ccc8', icon: 'Ba' },
+    clay_ball: { name: 'Viên đất sét', color: '#9e9e9e', icon: 'VB' },
+    cocoa_beans: { name: 'Hạt ca cao', color: '#795548', icon: 'CC' },
+    nether_brick: { name: 'Gạch địa ngục (viên)', color: '#5d4037', icon: 'GB' },
+    resin_brick: { name: 'Gạch nhựa cây', color: '#ef6c00', icon: 'GN' },
+    popped_chorus_fruit: { name: 'Quả Chorus nở', color: '#ce93d8', icon: 'QC' },
+    prismarine_crystals: { name: 'Tinh thể lăng trụ biển', color: '#4dd0e1', icon: 'TT' },
+    spectral_arrow: { name: 'Mũi tên quang phổ', color: '#fff59d', icon: 'SA' },
+    tipped_arrow: { name: 'Mũi tên tẩm thuốc', color: '#4e9331', icon: 'TA' },
+    experience_bottle: { name: 'Bình kinh nghiệm', color: '#7ee787', icon: 'XP' },
+    fire_charge: { name: 'Quả cầu lửa', color: '#ff6d00', icon: 'FC' },
+    golden_dandelion: { name: 'Bồ công anh vàng', color: '#ffd54f', icon: 'BD' },
+    knowledge_book: { name: 'Sách tri thức', color: '#2e7d32', icon: 'KT' },
+    // Mẫu cờ (dùng ở bàn dệt — loom cần đúng vật phẩm mẫu này).
+    flower_banner_pattern: { name: 'Mẫu cờ Hoa', color: '#fdd835', icon: 'MF' },
+    creeper_banner_pattern: { name: 'Mẫu cờ Creeper', color: '#43a047', icon: 'MC' },
+    skull_banner_pattern: { name: 'Mẫu cờ Đầu lâu', color: '#212121', icon: 'MS' },
+    mojang_banner_pattern: { name: 'Mẫu cờ Mojang', color: '#e53935', icon: 'MM' },
+    globe_banner_pattern: { name: 'Mẫu cờ Địa cầu', color: '#4fc3f7', icon: 'MG' },
+    piglin_banner_pattern: { name: 'Mẫu cờ Mõm Piglin', color: '#8d6e63', icon: 'MP' },
+    flow_banner_pattern: { name: 'Mẫu cờ Dòng chảy', color: '#00acc1', icon: 'ML' },
+    guster_banner_pattern: { name: 'Mẫu cờ Gió', color: '#b2dfdb', icon: 'MU' },
+    field_masoned_banner_pattern: { name: 'Mẫu cờ Nề', color: '#b71c1c', icon: 'MN' },
+    bordure_indented_banner_pattern: { name: 'Mẫu cờ Viền răng cưa', color: '#f5f5f5', icon: 'MB' }
 };
 function getMaterialDef(type) {
     // Vòng 17: đồ đặc biệt (elytra...) cũng cần tên/màu/icon đúng khi
@@ -15942,6 +17632,10 @@ ITEM_ORDER.push('sherd_angler', 'sherd_archer', 'sherd_arms_up', 'sherd_blade', 
     'disc_fragment', 'sulfur', 'ominous_bottle', 'torchflower_seeds', 'pitcher_pod', 'armadillo_scute', 'bundle', 'brick', 'dragon_breath', 'echo_shard', 'goat_horn');
 // Vòng 17 (blocks322): block mới 1058-1379 có trong kho Sáng tạo (trừ structure_void chỉ lấy bằng lệnh).
 ITEM_ORDER.push(BLOCK_TYPES.ACACIA_WOOD, BLOCK_TYPES.AZALEA_LEAVES, BLOCK_TYPES.BAMBOO_BUTTON, BLOCK_TYPES.BAMBOO_CHEST_RAFT, BLOCK_TYPES.BAMBOO_DOOR, BLOCK_TYPES.BAMBOO_FENCE, BLOCK_TYPES.BAMBOO_FENCE_GATE, BLOCK_TYPES.BAMBOO_HANGING_SIGN, BLOCK_TYPES.BAMBOO_MOSAIC, BLOCK_TYPES.BAMBOO_MOSAIC_SLAB, BLOCK_TYPES.BAMBOO_MOSAIC_STAIRS, BLOCK_TYPES.BAMBOO_PLANKS, BLOCK_TYPES.BAMBOO_PRESSURE_PLATE, BLOCK_TYPES.BAMBOO_RAFT, BLOCK_TYPES.BAMBOO_SIGN, BLOCK_TYPES.BAMBOO_SLAB, BLOCK_TYPES.BAMBOO_STAIRS, BLOCK_TYPES.BAMBOO_TRAPDOOR, BLOCK_TYPES.BIRCH_WOOD, BLOCK_TYPES.BRICK_SLAB, BLOCK_TYPES.BRICK_STAIRS, BLOCK_TYPES.BRICK_WALL, BLOCK_TYPES.BUSH, BLOCK_TYPES.CACTUS_FLOWER, BLOCK_TYPES.CAKE, BLOCK_TYPES.CALCITE_PILLAR, BLOCK_TYPES.CALCITE_SLAB, BLOCK_TYPES.CALCITE_STAIRS, BLOCK_TYPES.CALCITE_WALL, BLOCK_TYPES.CALIBRATED_SCULK_SENSOR, BLOCK_TYPES.CANDLE, BLOCK_TYPES.CARVED_PUMPKIN, BLOCK_TYPES.CHERRY_WOOD, BLOCK_TYPES.CHISELED_CINNABAR, BLOCK_TYPES.CHISELED_PACKED_ICE, BLOCK_TYPES.CHISELED_RESIN_BRICKS, BLOCK_TYPES.CHISELED_SOULSHALE, BLOCK_TYPES.CHISELED_SULFUR, BLOCK_TYPES.CHISELED_TUFF_BRICKS, BLOCK_TYPES.CINNABAR, BLOCK_TYPES.CINNABAR_BRICK_SLAB, BLOCK_TYPES.CINNABAR_BRICK_STAIRS, BLOCK_TYPES.CINNABAR_BRICK_WALL, BLOCK_TYPES.CINNABAR_BRICKS, BLOCK_TYPES.CINNABAR_SLAB, BLOCK_TYPES.CINNABAR_STAIRS, BLOCK_TYPES.CINNABAR_WALL, BLOCK_TYPES.CLOSED_EYEBLOSSOM, BLOCK_TYPES.COBBLED_DEEPSLATE, BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, BLOCK_TYPES.COBBLED_DEEPSLATE_STAIRS, BLOCK_TYPES.COBBLED_DEEPSLATE_WALL, BLOCK_TYPES.COBWEB, BLOCK_TYPES.COCOA, BLOCK_TYPES.COPPER_BARS, BLOCK_TYPES.COPPER_CHAIN, BLOCK_TYPES.COPPER_CHEST, BLOCK_TYPES.COPPER_GOLEM_STATUE, BLOCK_TYPES.COPPER_LANTERN, BLOCK_TYPES.COPPER_ORE, BLOCK_TYPES.COPPER_SINK, BLOCK_TYPES.COPPER_SPLEAVES, BLOCK_TYPES.COPPER_TORCH, BLOCK_TYPES.COPPER_TRAP, BLOCK_TYPES.CRACKED_DEEPSLATE_TILES, BLOCK_TYPES.CREEPER_HEAD, BLOCK_TYPES.CRIMSON_FENCE_GATE, BLOCK_TYPES.CRIMSON_FUNGUS, BLOCK_TYPES.CRIMSON_HANGING_SIGN, BLOCK_TYPES.CRIMSON_HYPHAE, BLOCK_TYPES.CRIMSON_ROOTS, BLOCK_TYPES.CRYING_OBSIDIAN, BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, BLOCK_TYPES.CUT_SANDSTONE_SLAB, BLOCK_TYPES.DARK_OAK_WOOD, BLOCK_TYPES.DARK_PRISMARINE_SLAB, BLOCK_TYPES.DARK_PRISMARINE_STAIRS, BLOCK_TYPES.DEAD_BRAIN_CORAL_FAN, BLOCK_TYPES.DEAD_BUBBLE_CORAL_FAN, BLOCK_TYPES.DEAD_BUSH, BLOCK_TYPES.DEAD_FIRE_CORAL_FAN, BLOCK_TYPES.DEAD_HORN_CORAL_FAN, BLOCK_TYPES.DEAD_TUBE_CORAL_FAN, BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, BLOCK_TYPES.DEEPSLATE_BRICK_WALL, BLOCK_TYPES.DEEPSLATE_TILE_SLAB, BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, BLOCK_TYPES.DEEPSLATE_TILE_WALL, BLOCK_TYPES.DEEPSLATE_TILES, BLOCK_TYPES.DIRT_PATH, BLOCK_TYPES.DISC_PRESS, BLOCK_TYPES.DRAGON_HEAD, BLOCK_TYPES.DRIED_GHAST, BLOCK_TYPES.DRY_GRASS, BLOCK_TYPES.END_ROD, BLOCK_TYPES.EXPOSED_CHISELED_COPPER, BLOCK_TYPES.EXPOSED_COPPER_BLOCK, BLOCK_TYPES.EXPOSED_COPPER_CHEST, BLOCK_TYPES.EXPOSED_COPPER_DOOR, BLOCK_TYPES.EXPOSED_COPPER_GRATE, BLOCK_TYPES.EXPOSED_COPPER_TRAPDOOR, BLOCK_TYPES.EXPOSED_CUT_COPPER, BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, BLOCK_TYPES.EXPOSED_CUT_COPPER_STAIRS, BLOCK_TYPES.FIREFLY_BUSH, BLOCK_TYPES.FLOWERING_AZALEA_LEAVES, BLOCK_TYPES.GILDED_BLACKSTONE, BLOCK_TYPES.GLASS_PANE, BLOCK_TYPES.GLOW_ITEM_FRAME, BLOCK_TYPES.HEAVY_CORE, BLOCK_TYPES.HEAVY_WEIGHTED_PRESSURE_PLATE, BLOCK_TYPES.HONEYCOMB_BLOCK, BLOCK_TYPES.INFESTED_CHISELED_STONE_BRICKS, BLOCK_TYPES.INFESTED_CRACKED_STONE_BRICKS, BLOCK_TYPES.INFESTED_MOSSY_STONE_BRICKS, BLOCK_TYPES.IRON_BARS, BLOCK_TYPES.JACK_O_LANTERN, BLOCK_TYPES.JUNGLE_WOOD, BLOCK_TYPES.LARGE_AMETHYST_BUD, BLOCK_TYPES.LEAF_LITTER, BLOCK_TYPES.LIGHT_WEIGHTED_PRESSURE_PLATE, BLOCK_TYPES.MANGROVE_ROOTS, BLOCK_TYPES.MANGROVE_WOOD, BLOCK_TYPES.MEDIUM_AMETHYST_BUD, BLOCK_TYPES.MUD, BLOCK_TYPES.MUD_BRICK_SLAB, BLOCK_TYPES.MUD_BRICK_STAIRS, BLOCK_TYPES.MUD_BRICK_WALL, BLOCK_TYPES.MUD_BRICKS, BLOCK_TYPES.MUDDY_MANGROVE_ROOTS, BLOCK_TYPES.NETHER_BRICK_FENCE, BLOCK_TYPES.NETHER_SPROUTS, BLOCK_TYPES.NETHER_WART, BLOCK_TYPES.OAK_WOOD, BLOCK_TYPES.OCHRE_FROGLIGHT, BLOCK_TYPES.OPEN_EYEBLOSSOM, BLOCK_TYPES.OXIDIZED_CHISELED_COPPER, BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, BLOCK_TYPES.OXIDIZED_COPPER_CHEST, BLOCK_TYPES.OXIDIZED_COPPER_DOOR, BLOCK_TYPES.OXIDIZED_COPPER_GRATE, BLOCK_TYPES.OXIDIZED_COPPER_TRAPDOOR, BLOCK_TYPES.OXIDIZED_CUT_COPPER, BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, BLOCK_TYPES.OXIDIZED_CUT_COPPER_STAIRS, BLOCK_TYPES.PACKED_MUD, BLOCK_TYPES.PALE_MOSS_BLOCK, BLOCK_TYPES.PALE_MOSS_CARPET, BLOCK_TYPES.PALE_OAK_BOAT, BLOCK_TYPES.PALE_OAK_BUTTON, BLOCK_TYPES.PALE_OAK_CHEST_BOAT, BLOCK_TYPES.PALE_OAK_DOOR, BLOCK_TYPES.PALE_OAK_FENCE, BLOCK_TYPES.PALE_OAK_FENCE_GATE, BLOCK_TYPES.PALE_OAK_HANGING_SIGN, BLOCK_TYPES.PALE_OAK_LEAVES, BLOCK_TYPES.PALE_OAK_LOG, BLOCK_TYPES.PALE_OAK_PLANKS, BLOCK_TYPES.PALE_OAK_PRESSURE_PLATE, BLOCK_TYPES.PALE_OAK_SAPLING, BLOCK_TYPES.PALE_OAK_SIGN, BLOCK_TYPES.PALE_OAK_SLAB, BLOCK_TYPES.PALE_OAK_STAIRS, BLOCK_TYPES.PALE_OAK_TRAPDOOR, BLOCK_TYPES.PALE_OAK_WOOD, BLOCK_TYPES.PEARLESCENT_FROGLIGHT, BLOCK_TYPES.PIGLIN_HEAD, BLOCK_TYPES.PINK_PETALS, BLOCK_TYPES.PLAYER_HEAD, BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, BLOCK_TYPES.POLISHED_BLACKSTONE_BUTTON, BLOCK_TYPES.POLISHED_BLACKSTONE_PRESSURE_PLATE, BLOCK_TYPES.POLISHED_TUFF_SLAB, BLOCK_TYPES.POLISHED_TUFF_STAIRS, BLOCK_TYPES.POLISHED_TUFF_WALL, BLOCK_TYPES.POPLAR_BOAT, BLOCK_TYPES.POPLAR_BUTTON, BLOCK_TYPES.POPLAR_CHEST_BOAT, BLOCK_TYPES.POPLAR_FENCE, BLOCK_TYPES.POPLAR_FENCE_GATE, BLOCK_TYPES.POPLAR_HANGING_SIGN, BLOCK_TYPES.POPLAR_LEAVES, BLOCK_TYPES.POPLAR_PRESSURE_PLATE, BLOCK_TYPES.POPLAR_SAPLING, BLOCK_TYPES.POPLAR_SIGN, BLOCK_TYPES.POPLAR_TRAPDOOR, BLOCK_TYPES.POPLAR_WOOD, BLOCK_TYPES.POTTED_ACACIA_SAPLING, BLOCK_TYPES.POTTED_AZALEA, BLOCK_TYPES.POTTED_BIRCH_SAPLING, BLOCK_TYPES.POTTED_CACTUS, BLOCK_TYPES.POTTED_CACTUS_FLOWER, BLOCK_TYPES.POTTED_CHERRY_SAPLING, BLOCK_TYPES.POTTED_CLOSED_EYEBLOSSOM, BLOCK_TYPES.POTTED_CRIMSON_FUNGUS, BLOCK_TYPES.POTTED_CRIMSON_ROOTS, BLOCK_TYPES.POTTED_DARK_OAK_SAPLING, BLOCK_TYPES.POTTED_DEAD_BUSH, BLOCK_TYPES.POTTED_FLOWERING_AZALEA, BLOCK_TYPES.POTTED_JUNGLE_SAPLING, BLOCK_TYPES.POTTED_MANGROVE_PROPAGULE, BLOCK_TYPES.POTTED_OAK_SAPLING, BLOCK_TYPES.POTTED_OPEN_EYEBLOSSOM, BLOCK_TYPES.POTTED_PALE_OAK_SAPLING, BLOCK_TYPES.POTTED_SPRUCE_SAPLING, BLOCK_TYPES.POTTED_TORCHFLOWER, BLOCK_TYPES.POTTED_WARPED_FUNGUS, BLOCK_TYPES.POTTED_WARPED_ROOTS, BLOCK_TYPES.PRISMARINE_BRICK_SLAB, BLOCK_TYPES.PRISMARINE_BRICK_STAIRS, BLOCK_TYPES.QUARTZ_PILLAR, BLOCK_TYPES.RED_NETHER_BRICK_SLAB, BLOCK_TYPES.RED_NETHER_BRICK_STAIRS, BLOCK_TYPES.RED_NETHER_BRICK_WALL, BLOCK_TYPES.RED_NETHER_BRICKS, BLOCK_TYPES.RESIN_BLOCK, BLOCK_TYPES.RESIN_BRICK_SLAB, BLOCK_TYPES.RESIN_BRICK_STAIRS, BLOCK_TYPES.RESIN_BRICK_WALL, BLOCK_TYPES.RESIN_BRICKS, BLOCK_TYPES.RESIN_CLUMP, BLOCK_TYPES.ROOTED_DIRT, BLOCK_TYPES.SHORT_GRASS, BLOCK_TYPES.SHROOMLIGHT, BLOCK_TYPES.SKELETON_SKULL, BLOCK_TYPES.SMOOTH_QUARTZ_SLAB, BLOCK_TYPES.SMOOTH_QUARTZ_STAIRS, BLOCK_TYPES.SMOOTH_RED_SANDSTONE_SLAB, BLOCK_TYPES.SMOOTH_RED_SANDSTONE_STAIRS, BLOCK_TYPES.SMOOTH_SANDSTONE_SLAB, BLOCK_TYPES.SMOOTH_SANDSTONE_STAIRS, BLOCK_TYPES.SMOOTH_STONE_SLAB, BLOCK_TYPES.SOULSHALE, BLOCK_TYPES.SPRUCE_WOOD, BLOCK_TYPES.STRIPPED_ACACIA_WOOD, BLOCK_TYPES.STRIPPED_BAMBOO_BLOCK, BLOCK_TYPES.STRIPPED_BIRCH_WOOD, BLOCK_TYPES.STRIPPED_CHERRY_WOOD, BLOCK_TYPES.STRIPPED_CRIMSON_HYPHAE, BLOCK_TYPES.STRIPPED_CRIMSON_STEM, BLOCK_TYPES.STRIPPED_DARK_OAK_WOOD, BLOCK_TYPES.STRIPPED_JUNGLE_WOOD, BLOCK_TYPES.STRIPPED_MANGROVE_WOOD, BLOCK_TYPES.STRIPPED_OAK_WOOD, BLOCK_TYPES.STRIPPED_PALE_OAK_LOG, BLOCK_TYPES.STRIPPED_PALE_OAK_WOOD, BLOCK_TYPES.STRIPPED_POPLAR_LOG, BLOCK_TYPES.STRIPPED_POPLAR_WOOD, BLOCK_TYPES.STRIPPED_SPRUCE_WOOD, BLOCK_TYPES.STRIPPED_WARPED_HYPHAE, BLOCK_TYPES.STRIPPED_WARPED_STEM, BLOCK_TYPES.TALL_DRY_GRASS, BLOCK_TYPES.TALL_SEAGRASS, BLOCK_TYPES.TERRACOTTA, BLOCK_TYPES.TRIPWIRE, BLOCK_TYPES.TUFF_BRICK_SLAB, BLOCK_TYPES.TUFF_BRICK_STAIRS, BLOCK_TYPES.TUFF_BRICK_WALL, BLOCK_TYPES.TUFF_SLAB, BLOCK_TYPES.TUFF_STAIRS, BLOCK_TYPES.TUFF_WALL, BLOCK_TYPES.TURTLE_EGG, BLOCK_TYPES.VERDANT_FROGLIGHT, BLOCK_TYPES.WARPED_FENCE_GATE, BLOCK_TYPES.WARPED_FUNGUS, BLOCK_TYPES.WARPED_HANGING_SIGN, BLOCK_TYPES.WARPED_HYPHAE, BLOCK_TYPES.WARPED_ROOTS, BLOCK_TYPES.WAXED_CHISELED_COPPER, BLOCK_TYPES.WAXED_COPPER_BULB, BLOCK_TYPES.WAXED_COPPER_CHEST, BLOCK_TYPES.WAXED_COPPER_DOOR, BLOCK_TYPES.WAXED_COPPER_GRATE, BLOCK_TYPES.WAXED_COPPER_TRAPDOOR, BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, BLOCK_TYPES.WAXED_CUT_COPPER_STAIRS, BLOCK_TYPES.WAXED_EXPOSED_CHISELED_COPPER, BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, BLOCK_TYPES.WAXED_EXPOSED_COPPER_BULB, BLOCK_TYPES.WAXED_EXPOSED_COPPER_CHEST, BLOCK_TYPES.WAXED_EXPOSED_COPPER_DOOR, BLOCK_TYPES.WAXED_EXPOSED_COPPER_GRATE, BLOCK_TYPES.WAXED_EXPOSED_COPPER_TRAPDOOR, BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_STAIRS, BLOCK_TYPES.WAXED_OXIDIZED_CHISELED_COPPER, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BULB, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_CHEST, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_DOOR, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_GRATE, BLOCK_TYPES.WAXED_OXIDIZED_COPPER_TRAPDOOR, BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_STAIRS, BLOCK_TYPES.WAXED_WEATHERED_CHISELED_COPPER, BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, BLOCK_TYPES.WAXED_WEATHERED_COPPER_BULB, BLOCK_TYPES.WAXED_WEATHERED_COPPER_CHEST, BLOCK_TYPES.WAXED_WEATHERED_COPPER_DOOR, BLOCK_TYPES.WAXED_WEATHERED_COPPER_GRATE, BLOCK_TYPES.WAXED_WEATHERED_COPPER_TRAPDOOR, BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_STAIRS, BLOCK_TYPES.WEATHERED_CHISELED_COPPER, BLOCK_TYPES.WEATHERED_COPPER_BLOCK, BLOCK_TYPES.WEATHERED_COPPER_CHEST, BLOCK_TYPES.WEATHERED_COPPER_DOOR, BLOCK_TYPES.WEATHERED_COPPER_GRATE, BLOCK_TYPES.WEATHERED_COPPER_TRAPDOOR, BLOCK_TYPES.WEATHERED_CUT_COPPER, BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, BLOCK_TYPES.WEATHERED_CUT_COPPER_STAIRS, BLOCK_TYPES.WILDFLOWERS, BLOCK_TYPES.WITHER_SKELETON_SKULL, BLOCK_TYPES.ZOMBIE_HEAD);
+// Vòng 17 (r17-items): 45 block thiếu (D) + thân dưa/bí có trong kho Sáng tạo.
+ITEM_ORDER.push(BLOCK_TYPES.WHITE_STAINED_GLASS_PANE, BLOCK_TYPES.ORANGE_STAINED_GLASS_PANE, BLOCK_TYPES.MAGENTA_STAINED_GLASS_PANE, BLOCK_TYPES.LIGHT_BLUE_STAINED_GLASS_PANE, BLOCK_TYPES.YELLOW_STAINED_GLASS_PANE, BLOCK_TYPES.LIME_STAINED_GLASS_PANE, BLOCK_TYPES.PINK_STAINED_GLASS_PANE, BLOCK_TYPES.GRAY_STAINED_GLASS_PANE, BLOCK_TYPES.LIGHT_GRAY_STAINED_GLASS_PANE, BLOCK_TYPES.CYAN_STAINED_GLASS_PANE, BLOCK_TYPES.PURPLE_STAINED_GLASS_PANE, BLOCK_TYPES.BLUE_STAINED_GLASS_PANE, BLOCK_TYPES.BROWN_STAINED_GLASS_PANE, BLOCK_TYPES.GREEN_STAINED_GLASS_PANE, BLOCK_TYPES.RED_STAINED_GLASS_PANE, BLOCK_TYPES.BLACK_STAINED_GLASS_PANE,
+    BLOCK_TYPES.END_STONE_BRICK_SLAB, BLOCK_TYPES.END_STONE_BRICK_STAIRS, BLOCK_TYPES.END_STONE_BRICK_WALL, BLOCK_TYPES.MOSSY_COBBLESTONE_SLAB, BLOCK_TYPES.MOSSY_COBBLESTONE_STAIRS, BLOCK_TYPES.MOSSY_COBBLESTONE_WALL, BLOCK_TYPES.MOSSY_STONE_BRICK_SLAB, BLOCK_TYPES.MOSSY_STONE_BRICK_STAIRS, BLOCK_TYPES.MOSSY_STONE_BRICK_WALL, BLOCK_TYPES.NETHER_BRICK_SLAB, BLOCK_TYPES.NETHER_BRICK_STAIRS, BLOCK_TYPES.NETHER_BRICK_WALL, BLOCK_TYPES.STONE_BRICK_SLAB, BLOCK_TYPES.STONE_BRICK_STAIRS, BLOCK_TYPES.STONE_BRICK_WALL,
+    BLOCK_TYPES.CHISELED_POLISHED_BLACKSTONE, BLOCK_TYPES.CHISELED_QUARTZ_BLOCK, BLOCK_TYPES.CRACKED_DEEPSLATE_BRICKS, BLOCK_TYPES.CRACKED_POLISHED_BLACKSTONE_BRICKS, BLOCK_TYPES.MANGROVE_PROPAGULE, BLOCK_TYPES.PALE_HANGING_MOSS, BLOCK_TYPES.PETRIFIED_OAK_SLAB, BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, BLOCK_TYPES.SHORT_DRY_GRASS, BLOCK_TYPES.SMALL_AMETHYST_BUD, BLOCK_TYPES.TINTED_GLASS, BLOCK_TYPES.WAXED_EXPOSED_COPPER, BLOCK_TYPES.WAXED_OXIDIZED_COPPER, BLOCK_TYPES.WAXED_WEATHERED_COPPER, BLOCK_TYPES.MELON_STEM, BLOCK_TYPES.PUMPKIN_STEM);
 // Vòng 17 (creative-tabs): bổ sung món còn thiếu trong kho Sáng tạo —
 // 2 block (Tinh thể End 1004, Kho báu đáng sợ/Ominous Vault 1054),
 // 14 SPECIAL_ITEMS (chùy, kéo, xô, cần câu, thuyền, yên, la bàn...),
@@ -15970,6 +17664,27 @@ ITEM_ORDER.push(BLOCK_TYPES.ACACIA_WOOD, BLOCK_TYPES.AZALEA_LEAVES, BLOCK_TYPES.
     'template_eye', 'template_flow', 'template_host', 'template_netherite_upgrade', 'template_rib', 'template_sentry', 'template_silence', 'template_snout',
     'template_spire', 'template_tide', 'template_vex', 'template_ward', 'template_wayfinder', 'template_wild', 'torchflower_seeds', 'trial_key',
     'water_bucket', 'wheat_item', 'wheat_seeds', 'wind_charge'].forEach(_id => { if (!ITEM_ORDER.includes(_id)) ITEM_ORDER.push(_id); });
+// Vòng 17 (r17-items): vật phẩm mới có trong kho Sáng tạo (tab tự phân
+// theo creativeTabFor: đồ ăn→food, giáp/dụng cụ→combat/tools, xe mỏ/xô
+// cá/harness/giáp nautilus→transport, nguyên liệu/mẫu cờ→misc/brewing).
+ITEM_ORDER.push(
+    'beef', 'porkchop', 'chicken', 'mutton', 'rabbit', 'cod', 'salmon', 'tropical_fish',
+    'cooked_beef', 'cooked_porkchop', 'cooked_chicken', 'cooked_mutton', 'cooked_rabbit', 'cooked_cod', 'cooked_salmon',
+    'melon_slice', 'poisonous_potato', 'rabbit_stew', 'suspicious_stew', 'golden_carrot', 'beetroot', 'spider_eye', 'glow_berries',
+    'chainmail_helmet', 'chainmail_chestplate', 'chainmail_leggings', 'chainmail_boots',
+    'copper_sword', 'copper_pickaxe', 'copper_axe', 'copper_shovel', 'copper_hoe',
+    'copper_helmet', 'copper_chestplate', 'copper_leggings', 'copper_boots',
+    'wooden_spear', 'stone_spear', 'copper_spear', 'golden_spear', 'iron_spear', 'diamond_spear', 'netherite_spear',
+    'copper_nautilus_armor', 'iron_nautilus_armor', 'golden_nautilus_armor', 'diamond_nautilus_armor', 'netherite_nautilus_armor',
+    'chest_minecart', 'furnace_minecart', 'hopper_minecart', 'tnt_minecart', 'command_block_minecart',
+    'axolotl_bucket', 'cod_bucket', 'salmon_bucket', 'tropical_fish_bucket', 'pufferfish_bucket',
+    'carrot_on_a_stick', 'warped_fungus_on_a_stick', 'harness', 'mannequin', 'debug_stick',
+    'clay_ball', 'cocoa_beans', 'nether_brick', 'resin_brick', 'popped_chorus_fruit', 'prismarine_crystals',
+    'spectral_arrow', 'tipped_arrow', 'experience_bottle', 'fire_charge', 'golden_dandelion', 'knowledge_book',
+    'beetroot_seeds', 'melon_seeds', 'pumpkin_seeds', 'bowl',
+    'flower_banner_pattern', 'creeper_banner_pattern', 'skull_banner_pattern', 'mojang_banner_pattern', 'globe_banner_pattern',
+    'piglin_banner_pattern', 'flow_banner_pattern', 'guster_banner_pattern', 'field_masoned_banner_pattern', 'bordure_indented_banner_pattern'
+);
 // Nung trong lò — đầu vào là thứ người chơi THỰC SỰ đào được:
 // quặng sắt/vàng rơi ra Sắt thô/Vàng thô (không rơi block quặng), nên lò
 // phải nhận sắt thô/vàng thô; sỏi nung ra sa thạch là sai nên đã bỏ.
@@ -16011,6 +17726,12 @@ function getDropForBlock(type, tool, posKey) {
     if (type === BLOCK_TYPES.SUSPICIOUS_GRAVEL) return { item: BLOCK_TYPES.GRAVEL, count: 1 };
     if (type === BLOCK_TYPES.AMETHYST_BUD_SMALL || type === BLOCK_TYPES.AMETHYST_BUD_MEDIUM || type === BLOCK_TYPES.AMETHYST_BUD_LARGE) return null;
     if (type === BLOCK_TYPES.SULFUR_ORE) return { item: 'sulfur', count: 1 };
+    // Vòng 17 (r17-items): đất sét phá ra 4 viên đất sét (nung thành gạch);
+    // ca cao rơi hạt ca cao; quả phát sáng rơi dạng ăn được; củ dền lớn rơi
+    // thêm hạt giống (vanilla: cây củ dền rơi 0-3 hạt).
+    if (type === BLOCK_TYPES.CLAY) return { item: 'clay_ball', count: 4 };
+    if (type === BLOCK_TYPES.COCOA) return { item: 'cocoa_beans', count: 1 + Math.floor(Math.random() * 2) };
+    if (type === BLOCK_TYPES.GLOW_BERRIES) return { item: 'glow_berries', count: 1 + Math.floor(Math.random() * 2) };
     if (type === BLOCK_TYPES.PAINTING) return { item: BLOCK_TYPES.PAINTING, count: 1 };
     if (type === BLOCK_TYPES.ITEM_FRAME) return { item: BLOCK_TYPES.ITEM_FRAME, count: 1 };
     if (type === BLOCK_TYPES.ARMOR_STAND) return { item: BLOCK_TYPES.ARMOR_STAND, count: 1 };
@@ -16041,6 +17762,7 @@ function getDropForBlock(type, tool, posKey) {
             if (type === BLOCK_TYPES.BEETROOT) return { item: 'beetroot', count: 2 };
             if (type === BLOCK_TYPES.SUGAR_CANE) return { item: 'sugar_cane', count: 2 };
             if (type === BLOCK_TYPES.MELON_STEM) return { item: BLOCK_TYPES.MELON, count: 1 };
+            if (type === BLOCK_TYPES.PUMPKIN_STEM) return { item: BLOCK_TYPES.PUMPKIN, count: 1 };
             if (type === BLOCK_TYPES.PUMPKIN_STEM) return { item: BLOCK_TYPES.PUMPKIN, count: 1 };
         }
         return { item: type, count: 1 };
@@ -16310,7 +18032,7 @@ function tickEffects(delta) {
             const witherFx = getEffectLevel('wither');
             if (witherFx > 0 && myHealth > 0) damageLocalPlayer(ticks * witherFx, 'Hiệu ứng Héo', true);
             const hungerFx = getEffectLevel('hunger');
-            if (hungerFx > 0 && hunger > 0) { hunger = Math.max(0, hunger - ticks * hungerFx); }
+            if (hungerFx > 0 && (hunger > 0 || saturation > 0)) drainHunger(ticks * hungerFx); // Vòng 17 (thức ăn): hiệu ứng Đói cũng trừ bão hòa trước
         }
         // Vòng 17 (A8): Bão hòa — hồi đói (đói đầy thì hồi máu như Tái sinh);
         // Độc chết người — như độc nhưng GIẾT được; Đóng băng — mất 1 máu/2s
@@ -16318,7 +18040,8 @@ function tickEffects(delta) {
         // đơn giản hóa: mất máu ngay khi có hiệu ứng).
         const sat = getEffectLevel('saturation');
         if (sat > 0 && myHealth > 0) {
-            if (hunger < MAX_HUNGER) hunger = Math.min(MAX_HUNGER, hunger + ticks * sat);
+            // Vòng 17 (thức ăn): hiệu ứng Bão hòa hồi cả đói lẫn bão hòa (vanilla).
+            if (hunger < MAX_HUNGER) { hunger = Math.min(MAX_HUNGER, hunger + ticks * sat); saturation = Math.min(hunger, saturation + ticks * sat); }
             else if (myHealth < MAX_HEALTH + healthBoostBonus) { myHealth = Math.min(MAX_HEALTH + healthBoostBonus, myHealth + ticks * sat); renderHearts(); }
         }
         const fp = getEffectLevel('fatal_poison');
@@ -16331,6 +18054,7 @@ const noteState = new Map(); // nốt nhạc riêng từng khối nhạc (không
 const grownCrops = new Set(); // cây đã lớn hẳn (đủ nước + đất) — phá ra được nông sản
 let lastPlateKey = null; // tấm áp lực đang bị đứng lên (để tắt điện khi bước ra)
 const growthTimers = new Map();
+const driedGhastTimers = new Map(); // Vòng 17 (r17-items B): key -> giây đã ngâm nước của ghast khô
 let redstoneTimer = 0, flowTimer = 0, growthTimer = 0, lightTimer = 0;
 const dynamicLights = [];
 function setBlockInternal(x, y, z, type) {
@@ -16930,6 +18654,7 @@ function openChestPanel(cx, cy, cz, opts = {}) {
     // opts.store: kho khác (rương Ender dùng kho chung toàn cục);
     // opts.title/subtitle/anger: dùng chung UI cho hộp Shulker / máy phát / máy thả.
     if (opts.anger !== false) angerPiglinsNear(cx, cy, cz, 16);
+    playSound('chest');
     // Mỗi rương có kho riêng theo vị trí (bản cũ mọi rương dùng chung 1 kho
     // nên cất vào rương A lại lấy được ở rương B).
     const storeKey = getPosKey(cx, cy, cz);
@@ -16982,6 +18707,7 @@ function openGrindstonePanel() {
     ]);
 }
 function openAnvilPanel() {
+    playSound('anvil');
     const tool = selectedTool;
     const toolDef = tool ? SPECIAL_ITEMS[tool] : null;
     const ench = tool ? (toolEnchants.get(tool) || {}) : {};
@@ -16989,9 +18715,9 @@ function openAnvilPanel() {
         ? Object.keys(ench).map(k => (ENCHANT_DEFS[k] ? ENCHANT_DEFS[k].name : k) + (k === 'unbreaking' ? '' : ' ' + ROMAN[ench[k]] || '')).join(', ')
         : 'chưa có phù phép';
     const acts = [
-        { label: tool ? `Sửa ${toolDef.name} (độ bền ${getToolDurability(tool)}/${getToolMaxDurability(tool)})` : 'Hãy cầm một công cụ (kiếm/cúp/rìu/cung) rồi mở đe',
+        { label: (tool && toolDef) ? `Sửa ${toolDef.name} (độ bền ${getToolDurability(tool)}/${getToolMaxDurability(tool)})` : 'Hãy cầm một công cụ (kiếm/cúp/rìu/cung) rồi mở đe',
           desc: `Thỏi sắt đang có: ${getCraftingMaterialCount('iron_ingot')}`, button: 'Sửa',
-          enabled: !!tool && getCraftingMaterialCount('iron_ingot') > 0,
+          enabled: !!toolDef && getCraftingMaterialCount('iron_ingot') > 0,
           onClick: () => { craftingMaterials.set('iron_ingot', getCraftingMaterialCount('iron_ingot') - 1); toolDurability.set(tool, getToolMaxDurability(tool)); showNotice(`Đã sửa ${toolDef.name}!`); closeCrafting(); } }
     ];
     // Vòng 17 (gapfill): đe đổi tên đồ — tốn 1 cấp XP ở Sinh tồn (vanilla).
@@ -17111,6 +18837,7 @@ function updateBrewingStands() {
 function brewGive(id, n = 1) { if (FOOD_DEFS[id]) addFood(id, n); else addCraftingMaterial(id, n); }
 function openBrewingPanel(x, y, z) {
     if (isDead || inventoryOpen || adminOpen || chatOpen) return;
+    playSound('brew');
     brewingPanelPos = getPosKey(x, y, z);
     getBrewingStand(brewingPanelPos);
     craftingOpen = true; genericPanelOpen = true; lookTouchId = null; clearKeys();
@@ -17316,11 +19043,15 @@ function consumeHeldMaterial(id) {
 // ---------- Xe mỏ + ray ----------
 const minecarts = [];
 let ridingMinecart = null;
-function spawnMinecart(bx, by, bz) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 1.3), new THREE.MeshLambertMaterial({ color: 0x616161 }));
+function spawnMinecart(bx, by, bz, variantId) {
+    // Vòng 17 (r17-items A3): xe mỏ biến thể — màu khác nhau, giữ đúng id
+    // để tháo ra trả lại đúng món; hành vi riêng ở updateMinecarts.
+    const variant = variantId || 'minecart';
+    const color = variant === 'chest_minecart' ? 0x8b5a2b : variant === 'furnace_minecart' ? 0x3a3a3a : variant === 'hopper_minecart' ? 0x4a4a55 : variant === 'tnt_minecart' ? 0xb03030 : variant === 'command_block_minecart' ? 0xd08020 : 0x616161;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 1.3), new THREE.MeshLambertMaterial({ color }));
     mesh.position.set(bx + 0.5, by + 0.9, bz + 0.5);
     scene.add(mesh);
-    const cart = { mesh, x: bx + 0.5, y: by + 0.9, z: bz + 0.5, vx: 0, vz: 0, vy: 0 };
+    const cart = { mesh, x: bx + 0.5, y: by + 0.9, z: bz + 0.5, vx: 0, vz: 0, vy: 0, itemId: variant, variant, fuel: 0, storeKey: 'minecart_' + Math.floor(Math.random() * 1e9) };
     minecarts.push(cart);
     return cart;
 }
@@ -17329,8 +19060,9 @@ function removeMinecart(cart, giveBack) {
     const i = minecarts.indexOf(cart); if (i >= 0) minecarts.splice(i, 1);
     if (ridingMinecart === cart) ridingMinecart = null;
     if (giveBack) {
-        if (gameMode === 'creative') { const e = hotbarSlots.findIndex(s => s === null || s === undefined); if (e >= 0) { hotbarSlots[e] = 'minecart'; updateHotbarUI(); } }
-        else spawnDrop('minecart', cart.x, cart.y + 0.5, cart.z, 1);
+        const id = cart.itemId || 'minecart';
+        if (gameMode === 'creative') { const e = hotbarSlots.findIndex(s => s === null || s === undefined); if (e >= 0) { hotbarSlots[e] = id; updateHotbarUI(); } }
+        else spawnDrop(id, cart.x, cart.y + 0.5, cart.z, 1);
     }
 }
 function nearestMinecart(maxDist) {
@@ -17345,6 +19077,16 @@ function tryBoardMinecart() {
     const c = nearestMinecart(3.5);
     if (!c) return false;
     if (isSneaking) { removeMinecart(c, true); showNotice('🛒 Đã tháo xe mỏ.'); return true; }
+    // Vòng 17 (r17-items A3): xe mỏ rương — chuột phải mở kho chứa (không ngồi lên).
+    if (c.variant === 'chest_minecart') { openChestPanel(Math.floor(c.x), Math.floor(c.y), Math.floor(c.z), { store: getStoreFor(c.storeKey), title: '🛒 Xe mỏ chở rương', subtitle: 'Cất / lấy đồ như rương thường. Kho theo xe, mất khi xe bị phá.' }); return true; }
+    // Vòng 17 (r17-items A3): xe mỏ lò — cầm than/chất đốt chuột phải để nạp nhiên liệu.
+    if (c.variant === 'furnace_minecart' && (selectedTool === 'coal' || getCraftingMaterialCount('coal') > 0 || getCraftingMaterialCount('charcoal') > 0)) {
+        const fuelItem = getCraftingMaterialCount('coal') > 0 ? 'coal' : 'charcoal';
+        craftingMaterials.set(fuelItem, getCraftingMaterialCount(fuelItem) - 1);
+        c.fuel = (c.fuel || 0) + 60; // 1 than = 60 giây tự chạy (vanilla ~3 phút; rút ngắn cho game nhanh)
+        showNotice(`🔥 Đã nạp 1 ${getMaterialDef(fuelItem).name} cho xe mỏ lò (nhiên liệu còn ${Math.round(c.fuel)}s).`);
+        return true;
+    }
     ridingMinecart = c;
     showNotice('🛒 Đang ngồi xe mỏ — ray tăng tốc để chạy nhanh, Shift để xuống.');
     return true;
@@ -17402,6 +19144,54 @@ function updateMinecarts(delta) {
             else { c.vz = v; c.vx = 0; c.z += v * delta; c.x = cx + 0.5; }
             c.y = railY + 0.9;
         }
+        // Vòng 17 (r17-items A3): hành vi riêng của từng biến thể xe mỏ.
+        if (c.variant === 'furnace_minecart' && c.fuel > 0 && famBelow === 'rail') {
+            // Lò tự chạy bằng than: tăng tốc theo hướng đang chạy (hoặc +X
+            // nếu đang đứng yên), tối đa 4 m/s; hết nhiên liệu thì dừng.
+            c.fuel -= delta;
+            const axis = Math.abs(c.vx) >= Math.abs(c.vz) ? 'x' : 'z';
+            const dir = axis === 'x' ? (c.vx !== 0 ? Math.sign(c.vx) : 1) : (c.vz !== 0 ? Math.sign(c.vz) : 1);
+            if (axis === 'x') { c.vx = Math.min(4, Math.abs(c.vx) + 3 * delta) * dir; c.vz = 0; c.x += c.vx * delta; }
+            else { c.vz = Math.min(4, Math.abs(c.vz) + 3 * delta) * dir; c.vx = 0; c.z += c.vz * delta; }
+        }
+        if (c.variant === 'hopper_minecart') {
+            // Phễu hút đồ rơi trong vòng 1.5 block vào kho của xe.
+            c._hopperTimer = (c._hopperTimer || 0) - delta;
+            if (c._hopperTimer <= 0) {
+                c._hopperTimer = 0.5;
+                for (const d of [...droppedItems]) {
+                    if (Math.hypot(d.x - c.x, d.y - c.y, d.z - c.z) < 1.5) {
+                        const store = getStoreFor(c.storeKey);
+                        store.set(d.type, (store.get(d.type) || 0) + d.amount);
+                        removeDrop(d);
+                    }
+                }
+            }
+        }
+        if (c.variant === 'tnt_minecart') {
+            // TNT nổ khi va chạm mạnh (tốc độ > 6 m/s rồi dừng đột ngột)
+            // hoặc rơi từ cao > 3 block.
+            const speed = Math.hypot(c.vx, c.vz);
+            if ((speed > 6 && famBelow !== 'rail') || (c.vy < -12)) {
+                explodeTNT(Math.floor(c.x), Math.floor(c.y), Math.floor(c.z), 'tnt');
+                removeMinecart(c, false);
+                continue;
+            }
+            c._prevSpeed = speed;
+        }
+        if (c.variant === 'command_block_minecart' && famBelow === 'rail') {
+            // Xe lệnh chạy lệnh khi qua ray kích hoạt có điện (vanilla).
+            // Lệnh mặc định: /say (đổi bằng cách đặt lệnh vào xe qua /data —
+            // game đơn giản hóa: chạy lệnh đã lưu trong c.command, mặc định
+            // là thông báo; nếu chưa đặt lệnh thì không làm gì).
+            const belowType = worldBlocks.get(getPosKey(Math.floor(c.x), Math.floor(c.y - 0.9), Math.floor(c.z)));
+            if (belowType === BLOCK_TYPES.ACTIVATOR_RAIL && isPoweredAt(Math.floor(c.x), Math.floor(c.y - 0.9), Math.floor(c.z)) && !c._cmdRan) {
+                c._cmdRan = true;
+                if (c.command) { executeLocalAdmin(c.command); showNotice(`⌨️ Xe mỏ lệnh đã chạy: /${c.command}`); }
+                else showNotice('⌨️ Xe mỏ lệnh qua ray kích hoạt — chưa có lệnh nào được gán (dùng /data để gán lệnh).');
+            }
+            if (belowType !== BLOCK_TYPES.ACTIVATOR_RAIL) c._cmdRan = false;
+        }
         c.mesh.position.set(c.x, c.y, c.z);
         c.mesh.rotation.y = Math.abs(c.vx) >= Math.abs(c.vz) ? 0 : Math.PI / 2;
     }
@@ -17438,15 +19228,18 @@ function throwTrident() {
 }
 // Vòng 17 (gapfill 2): ném giáo — tốc 20, 7 máu khi trúng mob (xem updateProjectiles), chạm block/mob thì rơi ra nhặt lại được. BUG đã sửa: hàm này từng được gọi ở performUse nhưng chưa định nghĩa.
 function throwSpear() {
-    if (selectedTool !== 'spear' && offhandItem !== 'spear') return false;
+    // Vòng 17 (r17-items B): ném được mọi cấp giáo (wooden/stone/copper/
+    // golden/iron/diamond/netherite) — sát thương lấy từ SPECIAL_ITEMS.
+    const spearId = (selectedTool && (selectedTool === 'spear' || selectedTool.endsWith('_spear'))) ? selectedTool : (offhandItem && (offhandItem === 'spear' || offhandItem.endsWith('_spear'))) ? offhandItem : null;
+    if (!spearId) return false;
     const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
     const p = player.position;
-    spawnProjectile('spear', p.x + dir.x, p.y + dir.y * 0.5, p.z + dir.z, p.x + dir.x * 20, p.y + dir.y * 20, p.z + dir.z * 20, true);
+    spawnProjectile('spear', p.x + dir.x, p.y + dir.y * 0.5, p.z + dir.z, p.x + dir.x * 20, p.y + dir.y * 20, p.z + dir.z * 20, true, { spearId });
     if (gameMode === 'survival') {
-        if (selectedTool === 'spear') { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
+        if (selectedTool === spearId) { hotbarSlots[selectedHotbarIndex] = null; selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
         else { offhandItem = null; updateOffhandUI(); }
     }
-    damageTool('spear', 1);
+    damageTool(spearId, 1);
     playSound('punch'); swingHeldItem();
     return true;
 }
@@ -17497,11 +19290,11 @@ function useFirework() {
         player.velocity.x += dir.x * 12; player.velocity.z += dir.z * 12;
         player.velocity.y = Math.max(player.velocity.y + 3, 2);
         spawnParticles(player.position.x, player.position.y - 0.5, player.position.z, 14, '#ff5252', 2, 0.6);
-        playSound('ignite');
+        playSound('firework');
         showNotice('🎆 Pháo hoa tăng tốc Elytra!');
     } else {
         fireworks.push({ x: player.position.x + dir.x, y: player.position.y + 0.5, z: player.position.z + dir.z, t: 0, color: ['#ff5252', '#ffd54f', '#69f0ae', '#40c4ff', '#e040fb'][Math.floor(Math.random() * 5)] });
-        playSound('ignite');
+        playSound('firework');
         showNotice('🎆 Pháo hoa bay lên trời!');
     }
 }
@@ -17677,8 +19470,13 @@ const BANNER_PATTERNS = [
     { id: 'lozenge', name: 'Hình thoi', need: null }, { id: 'bordure', name: 'Viền', need: null },
     { id: 'chief', name: 'Nửa trên', need: null }, { id: 'base', name: 'Nửa dưới', need: null },
     { id: 'chevron', name: 'Chữ V', need: null }, { id: 'roundel', name: 'Hình tròn', need: null },
-    { id: 'creeper', name: 'Mặt Creeper', need: null }, { id: 'skull', name: 'Đầu lâu', need: 'wither_skeleton_skull' },
-    { id: 'flower', name: 'Hoa', need: BLOCK_TYPES.OXEYE_DAISY }
+    { id: 'creeper', name: 'Mặt Creeper', need: 'creeper_banner_pattern' }, { id: 'skull', name: 'Đầu lâu', need: 'skull_banner_pattern' },
+    { id: 'flower', name: 'Hoa', need: 'flower_banner_pattern' },
+    // Vòng 17 (r17-items A5): 7 mẫu cờ còn lại — cần đúng vật phẩm mẫu cờ.
+    { id: 'mojang', name: 'Mojang', need: 'mojang_banner_pattern' }, { id: 'globe', name: 'Địa cầu', need: 'globe_banner_pattern' },
+    { id: 'piglin', name: 'Mõm Piglin', need: 'piglin_banner_pattern' }, { id: 'flow', name: 'Dòng chảy', need: 'flow_banner_pattern' },
+    { id: 'guster', name: 'Gió', need: 'guster_banner_pattern' }, { id: 'field_masoned', name: 'Nề', need: 'field_masoned_banner_pattern' },
+    { id: 'bordure_indented', name: 'Viền răng cưa', need: 'bordure_indented_banner_pattern' }
 ];
 let lastPatternedBanner = null; // {base, layers: [{pattern, dye}, ...]} — tối đa 6 lớp (vanilla)
 const bannerState = new Map(); // posKey -> {base, layers, nx, ny, nz}
@@ -17719,6 +19517,44 @@ function drawBannerPattern(ctx, pattern, dyeHex, w, h) {
     else if (pattern === 'flower') {
         for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 - Math.PI / 2; ctx.beginPath(); ctx.arc(w / 2 + Math.cos(a) * w * 0.2, h * 0.4 + Math.sin(a) * w * 0.2, w * 0.13, 0, Math.PI * 2); ctx.fill(); }
         ctx.fillStyle = '#fdd835'; ctx.beginPath(); ctx.arc(w / 2, h * 0.4, w * 0.1, 0, Math.PI * 2); ctx.fill();
+    }
+    // Vòng 17 (r17-items A5): vẽ 7 họa tiết mới.
+    else if (pattern === 'mojang') { // logo Mojang: mặt vuông + 2 mắt
+        ctx.fillRect(w * 0.2, h * 0.2, w * 0.6, h * 0.45);
+        ctx.fillStyle = '#212121'; ctx.fillRect(w * 0.3, h * 0.3, w * 0.12, h * 0.12); ctx.fillRect(w * 0.58, h * 0.3, w * 0.12, h * 0.12);
+        ctx.fillRect(w * 0.38, h * 0.48, w * 0.24, h * 0.06);
+    }
+    else if (pattern === 'globe') { // địa cầu: vòng tròn + đường kinh/vĩ tuyến
+        ctx.beginPath(); ctx.arc(w / 2, h * 0.4, w * 0.32, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = u; ctx.beginPath(); ctx.arc(w / 2, h * 0.4, w * 0.32, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w / 2, h * 0.08); ctx.lineTo(w / 2, h * 0.72); ctx.moveTo(w * 0.18, h * 0.4); ctx.lineTo(w * 0.82, h * 0.4); ctx.stroke();
+    }
+    else if (pattern === 'piglin') { // mõm piglin: 2 lỗ mũi + hàm
+        ctx.fillRect(w * 0.25, h * 0.25, w * 0.5, h * 0.3);
+        ctx.fillStyle = '#212121'; ctx.fillRect(w * 0.35, h * 0.32, w * 0.1, h * 0.12); ctx.fillRect(w * 0.55, h * 0.32, w * 0.1, h * 0.12);
+        ctx.fillStyle = dyeHex; ctx.fillRect(w * 0.3, h * 0.58, w * 0.4, h * 0.12);
+    }
+    else if (pattern === 'flow') { // dòng chảy: 3 sóng ngang
+        ctx.strokeStyle = dyeHex; ctx.lineWidth = u * 1.4;
+        for (let r = 0; r < 3; r++) { ctx.beginPath(); ctx.moveTo(w * 0.15, h * (0.25 + r * 0.18)); ctx.quadraticCurveTo(w * 0.35, h * (0.15 + r * 0.18), w * 0.5, h * (0.25 + r * 0.18)); ctx.quadraticCurveTo(w * 0.65, h * (0.35 + r * 0.18), w * 0.85, h * (0.25 + r * 0.18)); ctx.stroke(); }
+    }
+    else if (pattern === 'guster') { // gió: xoáy 3 cánh
+        ctx.save(); ctx.translate(w / 2, h * 0.4); ctx.strokeStyle = dyeHex; ctx.lineWidth = u * 1.4;
+        for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI * 2 / 3); ctx.beginPath(); ctx.arc(0, -w * 0.12, w * 0.16, Math.PI, Math.PI * 1.8); ctx.stroke(); }
+        ctx.restore();
+    }
+    else if (pattern === 'field_masoned') { // nề: lưới gạch
+        ctx.strokeStyle = dyeHex; ctx.lineWidth = u * 0.8;
+        for (let r = 0; r < 4; r++) { ctx.beginPath(); ctx.moveTo(0, h * (0.15 + r * 0.15)); ctx.lineTo(w, h * (0.15 + r * 0.15)); ctx.stroke(); }
+        for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(w * (0.25 + c * 0.25), 0); ctx.lineTo(w * (0.25 + c * 0.25), h * 0.75); ctx.stroke(); }
+    }
+    else if (pattern === 'bordure_indented') { // viền răng cưa: tam giác quanh mép
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) { const x0 = w * i / 6; ctx.moveTo(x0, 0); ctx.lineTo(x0 + w / 12, h * 0.08); ctx.lineTo(x0 + w / 6, 0); }
+        ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) { const x0 = w * i / 6; ctx.moveTo(x0, h); ctx.lineTo(x0 + w / 12, h * 0.92); ctx.lineTo(x0 + w / 6, h); }
+        ctx.fill();
     }
 }
 function createBannerOverlay(x, y, z, n, state) {
@@ -17908,6 +19744,10 @@ function useRespawnAnchor(target) {
     explodeTNT(target.x, target.y, target.z, 'anchor');
     showNotice('💥 Neo hồi sinh PHÁT NỔ ở Overworld! (Chỉ dùng được ở Nether)');
 }
+// Vòng 17 (gapfill, sửa 2026-12-07): khung ống dẫn đếm theo TYPE id —
+// trước đây đếm bằng regex /prismarine/i trên tên hiển thị tiếng Việt
+// ("Đá lăng kính") nên luôn ra 0 và ống dẫn không bao giờ kích hoạt.
+const CONDUIT_FRAME_TYPES = new Set([BLOCK_TYPES.PRISMARINE, BLOCK_TYPES.PRISMARINE_BRICKS, BLOCK_TYPES.DARK_PRISMARINE, BLOCK_TYPES.SEA_LANTERN]);
 function updateConduits() {
     const px = player.position.x, py = player.position.y, pz = player.position.z;
     for (const key of [...conduitPositions]) {
@@ -17919,7 +19759,7 @@ function updateConduits() {
         for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) {
             const t = worldBlocks.get(getPosKey(x + dx, y + dy, z + dz));
             if (!t) continue;
-            if (t === BLOCK_TYPES.SEA_LANTERN || (BLOCK_DEFS[t] && /prismarine/i.test(BLOCK_DEFS[t].name))) prism++;
+            if (CONDUIT_FRAME_TYPES.has(t)) prism++;
         }
         if (prism < 16) continue;
         const d = Math.hypot(x + 0.5 - px, y + 0.5 - py, z + 0.5 - pz);
@@ -18002,6 +19842,7 @@ function gapfillBlockChange(x, y, z) {
 
 // ---------- Bàn phù phép: 3 lựa chọn ngẫu nhiên đúng vanilla ----------
 function openEnchantPanelV2() {
+    playSound('enchant');
     const nearby = countNearbyBookshelves();
     const tool = currentItemKey();
     const toolDef = tool ? SPECIAL_ITEMS[tool] : null;
@@ -18165,6 +20006,7 @@ function updateGapfill(delta) {
 const cauldronState = new Map(); // posKey -> {level:0..3, type:'water'|'lava'}
 function useCauldron(target) {
     const key = getPosKey(target.x, target.y, target.z);
+    cauldronPositions.add(key); // Vòng 17 (r17-final): ghi nhớ vạc để mưa làm đầy
     const st = cauldronState.get(key) || { level: 0, type: 'water' };
     if (selectedTool === 'water_bucket') {
         st.level = 3; st.type = 'water'; cauldronState.set(key, st);
@@ -18588,7 +20430,7 @@ function triggerSculkSensors(x, y, z) {
         const _st = worldBlocks.get(getPosKey(sx, sy, sz));
         if (_st !== BLOCK_TYPES.SCULK_SENSOR && _st !== BLOCK_TYPES.CALIBRATED_SCULK_SENSOR) continue; // Vòng 17 (blocks322): cảm biến đã hiệu chuẩn cũng nghe rung động.
         sculkSignal.set(getPosKey(sx, sy, sz), performance.now() + 1500);
-        spawnParticles(sx + 0.5, sy + 1, sz + 0.5, 4, '#7cfc00', 1.2, 0.5);
+        spawnParticles(sx + 0.5, sy + 1, sz + 0.5, 4, PARTICLE_COLORS.sculk_soul, 1.2, 0.5);
         for (let hx = -8; hx <= 8; hx++) for (let hy = -4; hy <= 4; hy++) for (let hz = -8; hz <= 8; hz++) {
             if (worldBlocks.get(getPosKey(sx + hx, sy + hy, sz + hz)) === BLOCK_TYPES.SCULK_SHRIEKER) triggerShrieker(sx + hx, sy + hy, sz + hz);
         }
@@ -18964,8 +20806,22 @@ function useBrushOnSuspicious(target) {
 function useOminousBottle() {
     if (gameMode === 'survival' && getCraftingMaterialCount('ominous_bottle') <= 0) { showNotice('Hết chai điềm gở!'); return; }
     if (gameMode === 'survival') craftingMaterials.set('ominous_bottle', getCraftingMaterialCount('ominous_bottle') - 1);
-    applyEffect('bad_omen', 6000, 1);
-    showNotice('😈 Bạn đã uống Chai điềm gở — hiệu ứng Điềm gở 100 phút! (Vào làng sẽ kích hoạt Raid — game chưa có làng/raid nên chỉ có hiệu ứng.)');
+    // Vòng 17 (r17-final): TRIAL OMEN — uống chai điềm gở gần trial spawner
+    // (trong 16 block, vanilla: trong trial chamber) thì nhận Điềm thử thách
+    // thay vì Điềm gở; trial spawner đã có sẵn (updateTrialSpawners).
+    let nearTrial = false;
+    try {
+        for (const st of trialSpawners.values()) {
+            if (Math.hypot(st.x - player.position.x, st.y - player.position.y, st.z - player.position.z) <= 16) { nearTrial = true; break; }
+        }
+    } catch (e) {}
+    if (nearTrial) {
+        applyEffect('trial_omen', 900, 1);
+        showNotice('😈 Bạn đã uống Chai điềm gở gần Trial Spawner — hiệu ứng Điềm thử thách 15 phút! (Trial spawner sẽ sinh quái khó hơn — ominous trial.)');
+    } else {
+        applyEffect('bad_omen', 6000, 1);
+        showNotice('😈 Bạn đã uống Chai điềm gở — hiệu ứng Điềm gở 100 phút! (Vào làng sẽ kích hoạt Raid. Uống gần Trial Spawner sẽ nhận Điềm thử thách thay vì Điềm gở.)');
+    }
     playSound('drink');
 }
 // --- La bàn hồi sinh: chỉ về chỗ chết gần nhất. ---
@@ -18994,12 +20850,149 @@ function findNearestLightningRod() {
     }
     return best;
 }
+// ---------- Vòng 17 (r17-final): tick phụ 1 giây cho misc ----------
+// Chạy từ updateGapfill2 (mỗi giây 1 lần): chữa dân làng zombie, cá heo
+// dẫn kho báu, rùa đẻ trứng/nở trứng, ong thụ phấn, mưa làm đầy vạc.
+const turtleEggState = new Map(); // posKey -> {hatchIn: giây còn lại}
+const cauldronPositions = new Set(); // key các vạc đã biết (để mưa làm đầy)
+const BEE_FLOWERS = new Set();
+function feedDolphinTreasure(animal) {
+    // Rương kho báu chôn gần nhất trong `structures` (làng/sinh ở Overworld).
+    let best = null, bestD = Infinity;
+    for (const s of structures) {
+        if (s.type !== 'buried_treasure') continue;
+        const d = Math.hypot(s.x - animal.group.position.x, s.z - animal.group.position.z);
+        if (d < bestD) { bestD = d; best = s; }
+    }
+    if (!best) { showNotice('🐬 Cá heo vui vẻ bơi quanh bạn — nhưng gần đây không có kho báu chôn nào!'); return; }
+    animal.guideTarget = { x: best.x, z: best.z };
+    const dx = best.x - player.position.x, dz = best.z - player.position.z;
+    const dir = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 'Đông' : 'Tây') : (dz > 0 ? 'Nam' : 'Bắc');
+    showNotice(`🐬 Cá heo dẫn đường tới kho báu! Hướng ${dir}, cách ~${Math.round(Math.hypot(dx, dz))} block — bơi theo nó!`);
+    spawnParticles(animal.group.position.x, animal.group.position.y + 1, animal.group.position.z, 10, '#4fc3f7', 2, 0.8);
+    playSound('pickup');
+}
+function updateR17FinalMisc() {
+    // --- Chữa dân làng zombie: hết giờ thì biến thành dân làng (giảm giá vĩnh viễn). ---
+    for (const a of [...animals]) {
+        if (a.type === 'zombie_villager' && a.curing) {
+            a.curing -= 1;
+            if (Math.random() < 0.5) spawnParticles(a.group.position.x, a.group.position.y + 1.5, a.group.position.z, 3, '#ffeb3b', 1.5, 0.6);
+            if (a.curing <= 0) {
+                const p = a.group.position;
+                removeAnimal(a);
+                const v = spawnAnimal('villager', p.x, p.y, p.z, true);
+                if (v) {
+                    v.cured = true; // giảm giá vĩnh viễn 20% (xem villagerTradePrice)
+                    v.profession = 'none'; v.villagerLevel = 1; v.tradesDone = 0;
+                    assignVillagerProfession(v, 'none', null);
+                    showNotice('💚 Dân làng zombie đã chữa khỏi! Nó trở lại thành dân làng — và sẽ giảm giá vĩnh viễn 20% để cảm ơn bạn.');
+                    spawnParticles(p.x, p.y + 1.5, p.z, 16, '#7cfc00', 2.5, 0.8);
+                    playSound('levelup');
+                    try { unlockAdvancement('zombie_doctor'); } catch (e) {}
+                }
+            }
+        }
+        // --- Cá heo dẫn kho báu: bơi dần về hướng rương chôn. ---
+        if (a.type === 'dolphin' && a.guideTarget) {
+            const p = a.group.position;
+            const dx = a.guideTarget.x - p.x, dz = a.guideTarget.z - p.z;
+            const d = Math.hypot(dx, dz);
+            if (d < 4) {
+                showNotice('🐬 Cá heo dừng lại — kho báu chôn ở ngay dưới đây! Đào xuống mà xem!');
+                spawnParticles(p.x, p.y + 1, p.z, 14, '#ffd54f', 2.5, 0.8);
+                playSound('levelup');
+                a.guideTarget = null;
+            } else if (d > 200) a.guideTarget = null; // đi quá xa thì thôi
+            else {
+                p.x += (dx / d) * 2.5; p.z += (dz / d) * 2.5;
+                if (Math.random() < 0.4) spawnParticles(p.x, p.y + 0.5, p.z, 2, '#4fc3f7', 1, 0.5);
+            }
+        }
+        // --- Rùa mang thai: đứng trên cát (bãi biển) thì đẻ trứng. ---
+        if (a.type === 'turtle' && a.pregnant && !a.isBaby) {
+            const p = a.group.position;
+            const g = (typeof getGroundBelow === 'function') ? getGroundBelow(Math.round(p.x), Math.round(p.z), 90) : null;
+            if (g) {
+                const groundBlock = worldBlocks.get(getPosKey(Math.round(p.x), g.y, Math.round(p.z)));
+                const aboveBlock = worldBlocks.get(getPosKey(Math.round(p.x), g.y + 1, Math.round(p.z)));
+                if (groundBlock === BLOCK_TYPES.SAND && !aboveBlock) {
+                    const ex = Math.round(p.x), ez = Math.round(p.z), ey = g.y + 1;
+                    setBlockInternal(ex, ey, ez, BLOCK_TYPES.TURTLE_EGG);
+                    turtleEggState.set(getPosKey(ex, ey, ez), { hatchIn: 60 }); // rút gọn: 60s thay vì vài phút vanilla
+                    a.pregnant = false;
+                    showNotice('🐢 Rùa đã đẻ trứng trên bãi cát! Trứng sẽ nở thành rùa con sau ~60 giây — đừng phá nó nhé.');
+                    spawnParticles(ex + 0.5, ey + 0.5, ez + 0.5, 10, '#fff9c4', 1.5, 0.6);
+                    playSound('pickup');
+                }
+            }
+        }
+        // --- Ong thụ phấn: bay qua hoa thì mang phấn; qua cây trồng thì cây lớn nhanh hơn. ---
+        if (a.type === 'bee') {
+            const p = a.group.position;
+            if (Math.hypot(p.x - player.position.x, p.z - player.position.z) > 32) continue;
+            const bx = Math.floor(p.x), by = Math.floor(p.y), bz = Math.floor(p.z);
+            let nearFlower = false, nearCropKey = null;
+            for (let dx = -2; dx <= 2 && (!nearFlower || !nearCropKey); dx++) for (let dy = -2; dy <= 2 && (!nearFlower || !nearCropKey); dy++) for (let dz = -2; dz <= 2 && (!nearFlower || !nearCropKey); dz++) {
+                const bt = worldBlocks.get(getPosKey(bx + dx, by + dy, bz + dz));
+                if (bt === undefined) continue;
+                if (BEE_FLOWERS.has(bt)) nearFlower = true;
+                else if (blockFam(bt) === 'crop') nearCropKey = getPosKey(bx + dx, by + dy, bz + dz);
+            }
+            if (nearFlower && !a.pollinated) {
+                a.pollinated = true;
+                spawnParticles(p.x, p.y + 0.5, p.z, 3, '#fff176', 1, 0.5);
+            }
+            if (a.pollinated && nearCropKey) {
+                // Tăng tốc lớn: +3/30 tiến độ mỗi lần ong bay qua (tương đương
+                // cây được thụ phấn — vanilla: ong làm cây trồng lớn nhanh).
+                growthTimers.set(nearCropKey, (growthTimers.get(nearCropKey) || 0) + 3);
+                a.pollinated = false;
+                const [cx, cy, cz] = nearCropKey.split(',').map(Number);
+                spawnParticles(cx + 0.5, cy + 0.5, cz + 0.5, 4, '#7cfc00', 1, 0.5);
+            }
+        }
+    }
+    // --- Trứng rùa nở thành rùa con. ---
+    for (const [key, st] of [...turtleEggState.entries()]) {
+        st.hatchIn -= 1;
+        if (worldBlocks.get(key) !== BLOCK_TYPES.TURTLE_EGG) { turtleEggState.delete(key); continue; }
+        if (st.hatchIn <= 0) {
+            turtleEggState.delete(key);
+            const [x, y, z] = key.split(',').map(Number);
+            setBlockInternal(x, y, z, 0);
+            const baby = spawnAnimal('turtle', x + 0.5, y + 1, z + 0.5, true);
+            if (baby) { baby.isBaby = true; baby.group.scale.setScalar(0.5); }
+            showNotice('🐢 Trứng rùa đã nở thành rùa con! (Rùa con lớn lên sẽ rơi Vảy rùa.)');
+            spawnParticles(x + 0.5, y + 1, z + 0.5, 10, '#aed581', 1.5, 0.6);
+        }
+    }
+    // --- Mưa làm đầy vạc: vạc nước ngoài trời (có bầu trời phía trên) dâng dần 1 mức/8s mưa. ---
+    if (weather.raining && currentDimension === 'overworld') {
+        updateR17FinalMisc._rainFill = (updateR17FinalMisc._rainFill || 0) + 1;
+        if (updateR17FinalMisc._rainFill >= 8) {
+            updateR17FinalMisc._rainFill = 0;
+            for (const key of [...cauldronPositions]) {
+                const st = cauldronState.get(key);
+                if (!st || st.type !== 'water' || st.level >= 3) continue;
+                const [x, y, z] = key.split(',').map(Number);
+                if (typeof isExposedToSky === 'function' && !isExposedToSky(x, y + 1, z)) continue;
+                st.level++; cauldronState.set(key, st);
+                if (Math.hypot(x - player.position.x, z - player.position.z) < 24) showNotice(`🌧️ Mưa làm đầy vạc! (nước ${st.level}/3)`);
+            }
+        }
+    } else updateR17FinalMisc._rainFill = 0;
+}
+// Hoa ong thụ phấn được (danh sách hoa trong game).
+for (const _f of [BLOCK_TYPES.DANDELION, BLOCK_TYPES.POPPY, BLOCK_TYPES.BLUE_ORCHID, BLOCK_TYPES.ALLIUM, BLOCK_TYPES.AZURE_BLUET, BLOCK_TYPES.RED_TULIP, BLOCK_TYPES.ORANGE_TULIP, BLOCK_TYPES.WHITE_TULIP, BLOCK_TYPES.PINK_TULIP, BLOCK_TYPES.OXEYE_DAISY, BLOCK_TYPES.CORNFLOWER, BLOCK_TYPES.LILY_OF_THE_VALLEY, BLOCK_TYPES.SUNFLOWER, BLOCK_TYPES.LILAC, BLOCK_TYPES.ROSE_BUSH, BLOCK_TYPES.PEONY, BLOCK_TYPES.TORCHFLOWER]) if (_f !== undefined) BEE_FLOWERS.add(_f);
 // --- Tick phụ Vòng 17 gapfill 2 (gọi từ updateGapfill, mỗi giây 1 lần cho phần nặng). ---
 let gapfill2SecondTimer = 0, gapfill2OxidationTimer = 0, gapfill2SnifferTimer = 0, gapfill2BudTimer = 0, gapfill2RodTimer = 0, gapfill2ScuteTimer = 0;
 function updateGapfill2(delta) {
     gapfill2SecondTimer += delta;
     if (gapfill2SecondTimer < 1) return;
     gapfill2SecondTimer = 0;
+    updateR17FinalMisc(); // Vòng 17 (r17-final): chữa/cá heo/rùa/ong/vạc mưa
+    playerStats.playSeconds++; updateScoreboard(); // Vòng 17 (r17-final): thời gian chơi + bảng điểm
     const liq = playerLiquidState();
     // Mũ mai rùa: đầu ngập nước thì thở dưới nước (vanilla: +10s mỗi lần xuống nước — rút gọn: duy trì hiệu ứng khi đang đội + ngập nước).
     if (armorSlots.helmet === 'turtle_helmet' && liq.headInWater) applyEffect('water_breathing', 3, 1);
@@ -19072,13 +21065,30 @@ function updateGapfill2(delta) {
     }
     // Rùa con lớn lên -> rơi 1 Vảy rùa (vanilla).
     for (const a of animals) {
-        if (a.type !== 'turtle' || !a.isBaby) continue;
+        if (a.type !== 'turtle' || !a.isBaby || a.noGrow) continue;
         if (!a._scuteTimer) { a._scuteTimer = 120; continue; }
         a._scuteTimer -= 1;
         if (a._scuteTimer <= 0) {
             a.isBaby = false; a.group.scale.setScalar(1);
             spawnDrop('turtle_scute', a.group.position.x, a.group.position.y + 1, a.group.position.z, 1);
             showNotice('🐢 Rùa con đã lớn — rơi 1 Vảy rùa!');
+        }
+    }
+    // Vòng 17 (r17-items B): Ghastling lớn lên thành Happy Ghast (vanilla
+    // ~20 phút — game rút còn 120 giây; ăn cầu tuyết rút 10% mỗi viên).
+    for (const a of animals) {
+        if (a.type !== 'ghastling' || a.noGrow) continue;
+        if (!a._growTimer) { a._growTimer = 120; continue; }
+        a._growTimer -= 1;
+        if (a._growTimer <= 0) {
+            const pos = a.group.position;
+            animalById.delete(a.id);
+            const ai = animals.indexOf(a); if (ai >= 0) animals.splice(ai, 1);
+            if (a.group && a.group.parent) a.group.parent.remove(a.group);
+            const adult = spawnAnimal('happy_ghast', pos.x, pos.y, pos.z, true);
+            if (adult) { adult.tamed = true; }
+            showNotice('👻 Ghastling đã lớn thành Happy Ghast! Đeo dây cương (harness) rồi chuột phải để cưỡi bay.');
+            playSound('levelup');
         }
     }
     // Armadillo thỉnh thoảng rơi vảy (vanilla: 5-10 phút/lần — rút gọn 60 giây/lần khi gần người chơi).
@@ -19543,9 +21553,34 @@ function updateGrowthAndDecay(delta) {
         const [x, y, z] = key.split(',').map(Number);
         if (Math.abs(x - px) > 20 || Math.abs(z - pz) > 20) continue;
         const fam = blockFam(t);
+        if (t === BLOCK_TYPES.DRIED_GHAST) {
+            // Vòng 17 (r17-items B): ghast khô ngâm trong nước (Overworld/
+            // End, không phải Nether) sẽ nở thành Ghastling. Vanilla ~20
+            // phút — game rút còn 60 giây ngâm nước để chơi được trong phiên.
+            const inWater = currentDimension !== 'nether' && (
+                worldBlocks.get(getPosKey(x + 1, y, z)) === BLOCK_TYPES.WATER || worldBlocks.get(getPosKey(x - 1, y, z)) === BLOCK_TYPES.WATER ||
+                worldBlocks.get(getPosKey(x, y + 1, z)) === BLOCK_TYPES.WATER || worldBlocks.get(getPosKey(x, y - 1, z)) === BLOCK_TYPES.WATER ||
+                worldBlocks.get(getPosKey(x, y, z + 1)) === BLOCK_TYPES.WATER || worldBlocks.get(getPosKey(x, y, z - 1)) === BLOCK_TYPES.WATER);
+            if (!inWater) { driedGhastTimers.delete(key); continue; }
+            const tm = (driedGhastTimers.get(key) || 0) + 1;
+            driedGhastTimers.set(key, tm);
+            if (tm >= 60) {
+                driedGhastTimers.delete(key);
+                setBlockInternal(x, y, z, 0);
+                const g = spawnAnimal('ghastling', x + 0.5, y + 1, z + 0.5, true);
+                if (g) { g.isBaby = true; g.group.scale.setScalar(0.6); g._growTimer = 120; }
+                showNotice('👻 Ghast khô đã nở thành Ghastling! Cho nó ăn cầu tuyết để lớn nhanh, rồi đeo dây cương để cưỡi.');
+                playSound('levelup');
+                done++;
+            }
+            continue;
+        }
         if (fam === 'leaves') {
             let nearWood = false;
-            for (let dx = -3; dx <= 3 && !nearWood; dx++) for (let dy = -2; dy <= 2 && !nearWood; dy++) for (let dz = -3; dz <= 3 && !nearWood; dz++)
+            // Lá rụng (không còn gỗ gần): tầm dọc phải là ±3 như tầm
+            // ngang — lá ngọn cây tự sinh nằm ở dy=+3 so với gỗ ngọn,
+            // tầm ±2 cũ làm nó rụng oan như lá không còn gỗ.
+            for (let dx = -3; dx <= 3 && !nearWood; dx++) for (let dy = -3; dy <= 3 && !nearWood; dy++) for (let dz = -3; dz <= 3 && !nearWood; dz++)
                 if (blockFam(worldBlocks.get(getPosKey(x + dx, y + dy, z + dz))) === 'wood') nearWood = true;
             // Lá rụng (không còn gỗ gần): rơi mầm như vật phẩm rơi trên đất
             // để người chơi phải đi nhặt (vanilla 5%) — KHÔNG cộng thẳng
@@ -19776,6 +21811,83 @@ const CRAFTING_RECIPES = [
     { id: 'firework_rocket', result: 'firework_rocket', count: 3, name: 'Pháo hoa', ingredients: [['paper', 1], ['gunpowder', 1]], hint: 'Bắn lên trời, hoặc tăng tốc khi đang lượn Elytra' },
     { id: 'book_and_quill', result: 'book_and_quill', name: 'Sách và bút lông', ingredients: [['book', 1], ['ink_sac', 1], ['feather', 1]], hint: 'Chuột phải để mở ra viết, ký tên thành sách đã viết' },
     { id: 'minecart', result: 'minecart', name: 'Xe mỏ', ingredients: [['iron_ingot', 5]], hint: 'Đặt lên đường ray rồi chuột phải để lên xe' },
+    // --- Vòng 17 (r17-items): công thức đồ đồng / giáo / xe mỏ biến thể /
+    // bát / súp / mẫu cờ / harness / tên đặc biệt / quả cầu lửa / gậy. ---
+    // Đồ đồng: sát thương = đá, tốc độ 5, bền 190 (vanilla 1.21.9).
+    { id: 'copper_sword', result: 'copper_sword', name: 'Kiếm đồng', ingredients: [['copper_ingot', 2], ['stick', 1]], hint: 'Sát thương như kiếm đá, nhanh hơn, bền 190', shape: ['C', 'C', 'S'], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'copper_pickaxe', result: 'copper_pickaxe', name: 'Cúp đồng', ingredients: [['copper_ingot', 3], ['stick', 2]], hint: 'Cấp đào như đá (đào được sắt), tốc độ 5', shape: ['CCC', ' S ', ' S '], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'copper_axe', result: 'copper_axe', name: 'Rìu đồng', ingredients: [['copper_ingot', 3], ['stick', 2]], hint: 'Sát thương như rìu đá', shape: ['CC', 'CS', ' S'], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'copper_shovel', result: 'copper_shovel', name: 'Xẻng đồng', ingredients: [['copper_ingot', 1], ['stick', 2]], hint: 'Như xẻng đá, nhanh hơn', shape: ['C', 'S', 'S'], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'copper_hoe', result: 'copper_hoe', name: 'Cuốc đồng', ingredients: [['copper_ingot', 2], ['stick', 2]], hint: 'Như cuốc đá, nhanh hơn', shape: ['CC', ' S', ' S'], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'copper_helmet', result: 'copper_helmet', name: 'Mũ đồng', ingredients: [['copper_ingot', 5]], hint: 'Giáp 2, bền 121', shape: ['CCC', 'C C'], keys: { C: 'copper_ingot' } },
+    { id: 'copper_chestplate', result: 'copper_chestplate', name: 'Áo đồng', ingredients: [['copper_ingot', 8]], hint: 'Giáp 4, bền 176', shape: ['C C', 'CCC', 'CCC'], keys: { C: 'copper_ingot' } },
+    { id: 'copper_leggings', result: 'copper_leggings', name: 'Quần đồng', ingredients: [['copper_ingot', 7]], hint: 'Giáp 3, bền 165', shape: ['CCC', 'C C', 'C C'], keys: { C: 'copper_ingot' } },
+    { id: 'copper_boots', result: 'copper_boots', name: 'Giày đồng', ingredients: [['copper_ingot', 4]], hint: 'Giáp 1, bền 143', shape: ['C C', 'C C'], keys: { C: 'copper_ingot' } },
+    // Giáo 1.21.11: 1 vật liệu + 2 gậy theo đường chéo (vật liệu góc trên
+    // phải, gậy giữa + góc dưới trái). Netherite chỉ nâng cấp ở bàn rèn.
+    { id: 'wooden_spear', result: 'wooden_spear', name: 'Giáo gỗ', ingredients: [[BLOCK_TYPES.PLANKS, 1], ['stick', 2]], hint: 'Đâm 1, bền 59', shape: ['  P', ' S ', 'S  '], keys: { P: BLOCK_TYPES.PLANKS, S: 'stick' } },
+    { id: 'stone_spear', result: 'stone_spear', name: 'Giáo đá', ingredients: [[BLOCK_TYPES.COBBLESTONE, 1], ['stick', 2]], hint: 'Đâm 2, bền 131', shape: ['  C', ' S ', 'S  '], keys: { C: BLOCK_TYPES.COBBLESTONE, S: 'stick' } },
+    { id: 'copper_spear', result: 'copper_spear', name: 'Giáo đồng', ingredients: [['copper_ingot', 1], ['stick', 2]], hint: 'Đâm 2, bền 190', shape: ['  C', ' S ', 'S  '], keys: { C: 'copper_ingot', S: 'stick' } },
+    { id: 'golden_spear', result: 'golden_spear', name: 'Giáo vàng', ingredients: [['gold_ingot', 1], ['stick', 2]], hint: 'Đâm 1, bền 32', shape: ['  G', ' S ', 'S  '], keys: { G: 'gold_ingot', S: 'stick' } },
+    { id: 'iron_spear', result: 'iron_spear', name: 'Giáo sắt', ingredients: [['iron_ingot', 1], ['stick', 2]], hint: 'Đâm 3, bền 250', shape: ['  I', ' S ', 'S  '], keys: { I: 'iron_ingot', S: 'stick' } },
+    { id: 'diamond_spear', result: 'diamond_spear', name: 'Giáo kim cương', ingredients: [['diamond', 1], ['stick', 2]], hint: 'Đâm 4, bền 1561', shape: ['  D', ' S ', 'S  '], keys: { D: 'diamond', S: 'stick' } },
+    // Xe mỏ biến thể: xe mỏ thường + rương/lò/phễu/TNT.
+    { id: 'chest_minecart', result: 'chest_minecart', name: 'Xe mỏ chở rương', ingredients: [['minecart', 1], [BLOCK_TYPES.CHEST, 1]], hint: 'Chứa đồ, mở rương khi chuột phải vào xe' },
+    { id: 'furnace_minecart', result: 'furnace_minecart', name: 'Xe mỏ lò', ingredients: [['minecart', 1], [BLOCK_TYPES.FURNACE, 1]], hint: 'Cho than vào lò rồi đẩy — tự chạy bằng than' },
+    { id: 'hopper_minecart', result: 'hopper_minecart', name: 'Xe mỏ phễu', ingredients: [['minecart', 1], [BLOCK_TYPES.HOPPER, 1]], hint: 'Tự hút đồ rơi gần đường ray' },
+    { id: 'tnt_minecart', result: 'tnt_minecart', name: 'Xe mỏ TNT', ingredients: [['minecart', 1], [BLOCK_TYPES.TNT, 1]], hint: 'Nổ khi va chạm mạnh hoặc rơi từ cao' },
+    // Bát + súp (súp cần bát, ăn xong trả bát).
+    { id: 'bowl', result: 'bowl', count: 4, name: 'Bát', ingredients: [[BLOCK_TYPES.PLANKS, 3]], hint: '3 ván → 4 bát (để nấu súp)', shape: ['P P', ' P '], keys: { P: BLOCK_TYPES.PLANKS } },
+    { id: 'rabbit_stew', result: 'rabbit_stew', name: 'Súp thỏ', ingredients: [['bowl', 1], ['cooked_rabbit', 1], ['carrot', 1], ['baked_potato', 1], [BLOCK_TYPES.BROWN_MUSHROOM, 1], [BLOCK_TYPES.RED_MUSHROOM, 1]], hint: 'No 10 — món no nhất trong các súp' },
+    { id: 'suspicious_stew', result: 'suspicious_stew', name: 'Súp đáng ngờ', ingredients: [['bowl', 1], [BLOCK_TYPES.RED_MUSHROOM, 1], [BLOCK_TYPES.BROWN_MUSHROOM, 1], [BLOCK_TYPES.DANDELION, 1]], hint: 'Ăn cho hiệu ứng ngẫu nhiên theo hoa (bồ công anh: no căng)' },
+    { id: 'melon_slice_9', result: 'melon_slice', count: 9, name: 'Lát dưa hấu', ingredients: [[BLOCK_TYPES.MELON, 1]], hint: '1 quả dưa → 9 lát' },
+    { id: 'melon_seeds', result: 'melon_seeds', name: 'Hạt dưa hấu', ingredients: [['melon_slice', 1]], hint: 'Gieo trên đất canh tác → thân dưa' },
+    { id: 'pumpkin_seeds', result: 'pumpkin_seeds', count: 4, name: 'Hạt bí ngô', ingredients: [[BLOCK_TYPES.PUMPKIN, 1]], hint: '1 bí ngô → 4 hạt, gieo trên đất canh tác' },
+    { id: 'beetroot_seeds', result: 'beetroot_seeds', name: 'Hạt củ dền', ingredients: [['beetroot', 1]], hint: 'Gieo trên đất canh tác → cây củ dền (ngoài ra phá cây củ dền lớn cũng rơi hạt)' },
+    // Mẫu cờ (loom): giấy + vật gợi ý họa tiết.
+    { id: 'flower_banner_pattern', result: 'flower_banner_pattern', name: 'Mẫu cờ Hoa', ingredients: [['paper', 1], [BLOCK_TYPES.OXEYE_DAISY, 1]], hint: 'Dùng ở bàn dệt để dệt hoa lên cờ' },
+    { id: 'creeper_banner_pattern', result: 'creeper_banner_pattern', name: 'Mẫu cờ Creeper', ingredients: [['paper', 1], [BLOCK_TYPES.CREEPER_HEAD, 1]], hint: 'Dùng ở bàn dệt để dệt mặt Creeper' },
+    { id: 'skull_banner_pattern', result: 'skull_banner_pattern', name: 'Mẫu cờ Đầu lâu', ingredients: [['paper', 1], ['wither_skeleton_skull', 1]], hint: 'Dùng ở bàn dệt để dệt đầu lâu' },
+    { id: 'mojang_banner_pattern', result: 'mojang_banner_pattern', name: 'Mẫu cờ Mojang', ingredients: [['paper', 1], ['enchanted_golden_apple', 1]], hint: 'Dùng ở bàn dệt để dệt logo Mojang' },
+    { id: 'piglin_banner_pattern', result: 'piglin_banner_pattern', name: 'Mẫu cờ Mõm Piglin', ingredients: [['paper', 1], [BLOCK_TYPES.PIGLIN_HEAD, 1]], hint: 'Dùng ở bàn dệt để dệt mõm Piglin' },
+    { id: 'flow_banner_pattern', result: 'flow_banner_pattern', name: 'Mẫu cờ Dòng chảy', ingredients: [['paper', 1], ['template_flow', 1]], hint: 'Dùng ở bàn dệt để dệt họa tiết Dòng chảy' },
+    { id: 'guster_banner_pattern', result: 'guster_banner_pattern', name: 'Mẫu cờ Gió', ingredients: [['paper', 1], ['breeze_rod', 1]], hint: 'Dùng ở bàn dệt để dệt họa tiết Gió' },
+    { id: 'field_masoned_banner_pattern', result: 'field_masoned_banner_pattern', name: 'Mẫu cờ Nề', ingredients: [['paper', 1], [BLOCK_TYPES.BRICK, 1]], hint: 'Dùng ở bàn dệt để dệt họa tiết Nề' },
+    { id: 'bordure_indented_banner_pattern', result: 'bordure_indented_banner_pattern', name: 'Mẫu cờ Viền răng cưa', ingredients: [['paper', 1], [BLOCK_TYPES.VINE, 1]], hint: 'Dùng ở bàn dệt để dệt viền răng cưa' },
+    // Gậy điều khiển + harness + tên đặc biệt + quả cầu lửa + bồ công anh vàng.
+    { id: 'carrot_on_a_stick', result: 'carrot_on_a_stick', name: 'Cà rốt trên gậy', ingredients: [['fishing_rod', 1], ['carrot', 1]], hint: 'Cưỡi lợn: chuột phải vào lợn để lên, cầm gậy để lái' },
+    { id: 'warped_fungus_on_a_stick', result: 'warped_fungus_on_a_stick', name: 'Nấm Warped trên gậy', ingredients: [['fishing_rod', 1], [BLOCK_TYPES.WARPED_FUNGUS, 1]], hint: 'Cưỡi Strider: cầm gậy để tăng tốc' },
+    { id: 'harness', result: 'harness', name: 'Dây cương Ghast', ingredients: [['leather', 3], [BLOCK_TYPES.GLASS, 2], [BLOCK_TYPES.WOOL, 1]], hint: 'Đeo cho Happy Ghast trưởng thành để cưỡi bay', shape: ['LLL', 'GWG'], keys: { L: 'leather', G: BLOCK_TYPES.GLASS, W: BLOCK_TYPES.WOOL } },
+    { id: 'spectral_arrow', result: 'spectral_arrow', count: 2, name: 'Mũi tên quang phổ', ingredients: [['arrow', 4], ['glowstone_dust', 1]], hint: 'Bắn trúng: mục tiêu phát sáng 10 giây, nhìn xuyên tường' },
+    { id: 'tipped_arrow', result: 'tipped_arrow', count: 8, name: 'Mũi tên tẩm thuốc', ingredients: [['arrow', 8], ['lingering_potion_poison', 1]], hint: 'Bắn trúng: mục tiêu trúng độc (dùng thuốc lưu lại độc)' },
+    { id: 'fire_charge', result: 'fire_charge', count: 3, name: 'Quả cầu lửa', ingredients: [['gunpowder', 1], ['blaze_powder', 1], ['coal', 1]], hint: 'Chuột phải để bắn cầu lửa (hoặc bỏ vào máy phát)' },
+    { id: 'golden_dandelion', result: 'golden_dandelion', name: 'Bồ công anh vàng', ingredients: [[BLOCK_TYPES.DANDELION, 1], ['gold_nugget', 1]], hint: 'Cho thú con ăn để nó không lớn lên nữa' },
+    { id: 'mannequin', result: 'mannequin', name: 'Ma-nơ-canh', ingredients: [[BLOCK_TYPES.ARMOR_STAND, 1], [BLOCK_TYPES.CARVED_PUMPKIN, 1]], hint: 'Đặt xuống đất rồi mặc giáp cho nó trưng bày' },
+    // Khối gạch từ viên gạch (nether/resin) + kính nhuộm tấm từ kính nhuộm.
+    { id: 'nether_bricks_from_brick', result: BLOCK_TYPES.NETHER_BRICKS, name: 'Gạch địa ngục (khối)', ingredients: [['nether_brick', 4]], hint: '4 viên gạch địa ngục → 1 khối', shape: ['NN', 'NN'], keys: { N: 'nether_brick' } },
+    { id: 'resin_bricks_from_brick', result: BLOCK_TYPES.RESIN_BRICKS, name: 'Gạch nhựa cây (khối)', ingredients: [['resin_brick', 4]], hint: '4 viên gạch nhựa → 1 khối', shape: ['RR', 'RR'], keys: { R: 'resin_brick' } },
+    // Vòng 17 (r17-items D): tấm kính nhuộm (6 kính nhuộm → 16 tấm),
+    // kính nhuộm màu (1 kính + 4 mảnh thạch anh tím → 2), đồng sáp
+    // (tổ ong + khối đồng → khối đồng đã sáp), tấm/cầu thang/tường đá mới.
+    { id: 'tinted_glass', result: BLOCK_TYPES.TINTED_GLASS, count: 2, name: 'Kính nhuộm màu', ingredients: [[BLOCK_TYPES.GLASS, 1], ['amethyst_shard', 4]], hint: 'Kính thường + 4 mảnh thạch anh tím → 2 kính nhuộm màu (chắn sáng)' },
+    { id: 'waxed_exposed_copper', result: BLOCK_TYPES.WAXED_EXPOSED_COPPER, name: 'Đồng lộ thiên đã sáp', ingredients: [['honeycomb', 1], [BLOCK_TYPES.EXPOSED_COPPER_BLOCK, 1]], hint: 'Tổ ong + khối đồng lộ thiên → không bị oxy hóa nữa' },
+    { id: 'waxed_weathered_copper', result: BLOCK_TYPES.WAXED_WEATHERED_COPPER, name: 'Đồng phong hóa đã sáp', ingredients: [['honeycomb', 1], [BLOCK_TYPES.WEATHERED_COPPER_BLOCK, 1]], hint: 'Tổ ong + khối đồng phong hóa' },
+    { id: 'waxed_oxidized_copper', result: BLOCK_TYPES.WAXED_OXIDIZED_COPPER, name: 'Đồng oxy hóa đã sáp', ingredients: [['honeycomb', 1], [BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, 1]], hint: 'Tổ ong + khối đồng oxy hóa' },
+    { id: 'end_stone_brick_slab', result: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 6, name: 'Tấm gạch đá End', ingredients: [[BLOCK_TYPES.END_STONE_BRICKS, 3]], hint: '3 khối → 6 tấm', shape: ['BBB'], keys: { B: BLOCK_TYPES.END_STONE_BRICKS } },
+    { id: 'end_stone_brick_stairs', result: BLOCK_TYPES.END_STONE_BRICK_STAIRS, count: 4, name: 'Cầu thang gạch đá End', ingredients: [[BLOCK_TYPES.END_STONE_BRICKS, 6]], hint: '6 khối → 4 cầu thang', shape: ['B  ', 'BB ', 'BBB'], keys: { B: BLOCK_TYPES.END_STONE_BRICKS } },
+    { id: 'end_stone_brick_wall', result: BLOCK_TYPES.END_STONE_BRICK_WALL, count: 6, name: 'Tường gạch đá End', ingredients: [[BLOCK_TYPES.END_STONE_BRICKS, 6]], hint: '6 khối → 6 tường', shape: ['BBB', 'BBB'], keys: { B: BLOCK_TYPES.END_STONE_BRICKS } },
+    { id: 'mossy_cobblestone_slab', result: BLOCK_TYPES.MOSSY_COBBLESTONE_SLAB, count: 6, name: 'Tấm đá cuội rêu', ingredients: [[BLOCK_TYPES.MOSSY_COBBLESTONE, 3]], hint: '3 khối → 6 tấm', shape: ['BBB'], keys: { B: BLOCK_TYPES.MOSSY_COBBLESTONE } },
+    { id: 'mossy_cobblestone_stairs', result: BLOCK_TYPES.MOSSY_COBBLESTONE_STAIRS, count: 4, name: 'Cầu thang đá cuội rêu', ingredients: [[BLOCK_TYPES.MOSSY_COBBLESTONE, 6]], hint: '6 khối → 4 cầu thang', shape: ['B  ', 'BB ', 'BBB'], keys: { B: BLOCK_TYPES.MOSSY_COBBLESTONE } },
+    { id: 'mossy_cobblestone_wall', result: BLOCK_TYPES.MOSSY_COBBLESTONE_WALL, count: 6, name: 'Tường đá cuội rêu', ingredients: [[BLOCK_TYPES.MOSSY_COBBLESTONE, 6]], hint: '6 khối → 6 tường', shape: ['BBB', 'BBB'], keys: { B: BLOCK_TYPES.MOSSY_COBBLESTONE } },
+    { id: 'mossy_stone_brick_slab', result: BLOCK_TYPES.MOSSY_STONE_BRICK_SLAB, count: 6, name: 'Tấm gạch đá rêu', ingredients: [[BLOCK_TYPES.MOSSY_STONE_BRICKS, 3]], hint: '3 khối → 6 tấm', shape: ['BBB'], keys: { B: BLOCK_TYPES.MOSSY_STONE_BRICKS } },
+    { id: 'mossy_stone_brick_stairs', result: BLOCK_TYPES.MOSSY_STONE_BRICK_STAIRS, count: 4, name: 'Cầu thang gạch đá rêu', ingredients: [[BLOCK_TYPES.MOSSY_STONE_BRICKS, 6]], hint: '6 khối → 4 cầu thang', shape: ['B  ', 'BB ', 'BBB'], keys: { B: BLOCK_TYPES.MOSSY_STONE_BRICKS } },
+    { id: 'mossy_stone_brick_wall', result: BLOCK_TYPES.MOSSY_STONE_BRICK_WALL, count: 6, name: 'Tường gạch đá rêu', ingredients: [[BLOCK_TYPES.MOSSY_STONE_BRICKS, 6]], hint: '6 khối → 6 tường', shape: ['BBB', 'BBB'], keys: { B: BLOCK_TYPES.MOSSY_STONE_BRICKS } },
+    { id: 'nether_brick_slab', result: BLOCK_TYPES.NETHER_BRICK_SLAB, count: 6, name: 'Tấm gạch địa ngục', ingredients: [[BLOCK_TYPES.NETHER_BRICKS, 3]], hint: '3 khối → 6 tấm', shape: ['BBB'], keys: { B: BLOCK_TYPES.NETHER_BRICKS } },
+    { id: 'nether_brick_stairs', result: BLOCK_TYPES.NETHER_BRICK_STAIRS, count: 4, name: 'Cầu thang gạch địa ngục', ingredients: [[BLOCK_TYPES.NETHER_BRICKS, 6]], hint: '6 khối → 4 cầu thang', shape: ['B  ', 'BB ', 'BBB'], keys: { B: BLOCK_TYPES.NETHER_BRICKS } },
+    { id: 'nether_brick_wall', result: BLOCK_TYPES.NETHER_BRICK_WALL, count: 6, name: 'Tường gạch địa ngục', ingredients: [[BLOCK_TYPES.NETHER_BRICKS, 6]], hint: '6 khối → 6 tường', shape: ['BBB', 'BBB'], keys: { B: BLOCK_TYPES.NETHER_BRICKS } },
+    { id: 'stone_brick_slab', result: BLOCK_TYPES.STONE_BRICK_SLAB, count: 6, name: 'Tấm gạch đá', ingredients: [[BLOCK_TYPES.STONE_BRICKS, 3]], hint: '3 khối → 6 tấm', shape: ['BBB'], keys: { B: BLOCK_TYPES.STONE_BRICKS } },
+    { id: 'stone_brick_stairs', result: BLOCK_TYPES.STONE_BRICK_STAIRS, count: 4, name: 'Cầu thang gạch đá', ingredients: [[BLOCK_TYPES.STONE_BRICKS, 6]], hint: '6 khối → 4 cầu thang', shape: ['B  ', 'BB ', 'BBB'], keys: { B: BLOCK_TYPES.STONE_BRICKS } },
+    { id: 'stone_brick_wall', result: BLOCK_TYPES.STONE_BRICK_WALL, count: 6, name: 'Tường gạch đá', ingredients: [[BLOCK_TYPES.STONE_BRICKS, 6]], hint: '6 khối → 6 tường', shape: ['BBB', 'BBB'], keys: { B: BLOCK_TYPES.STONE_BRICKS } },
     { id: 'crossbow', result: 'crossbow', name: 'Nỏ', ingredients: [['stick', 3], ['string', 2], ['iron_ingot', 1]], hint: 'Nạp chậm hơn cung, bắn mạnh hơn' },
     { id: 'beehive', result: BLOCK_TYPES.BEEHIVE, name: 'Tổ ong', ingredients: [[BLOCK_TYPES.PLANKS, 6], ['honeycomb', 3]], hint: 'Ong bay vào làm mật; dùng chai lấy mật, kéo lấy sáp' },
     { id: 'lodestone', result: BLOCK_TYPES.LODESTONE, name: 'Đá nam châm', ingredients: [[BLOCK_TYPES.STONE_BRICKS, 8], ['netherite_ingot', 1]], hint: 'Dùng la bàn lên đá để la bàn chỉ về đó' },
@@ -20032,6 +22144,12 @@ CRAFTING_RECIPES.push(
     { id: 'golden_apple', result: 'golden_apple', name: 'Táo vàng', ingredients: [['apple', 1], ['gold_ingot', 8]], hint: 'Hồi máu dần trong 6 giây' },
     { id: 'enchanted_golden_apple', result: 'enchanted_golden_apple', name: 'Táo vàng phù phép', ingredients: [['apple', 1], [BLOCK_TYPES.GOLD_BLOCK, 8]], hint: 'Vanilla: 1 táo + 8 khối vàng — ăn để mở thành tựu Quá mạnh!' }
 );
+// Vòng 17 (r17-items D): 16 tấm kính nhuộm — 6 kính nhuộm cùng màu → 16 tấm.
+for (const _c of ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']) {
+    const _glass = BLOCK_TYPES['STAINED_GLASS_' + _c.toUpperCase()];
+    const _pane = BLOCK_TYPES[_c.toUpperCase() + '_STAINED_GLASS_PANE'];
+    if (_glass && _pane) CRAFTING_RECIPES.push({ id: _c + '_stained_glass_pane', result: _pane, count: 16, name: 'Tấm kính nhuộm ' + (BLOCK_DEFS[_glass] ? BLOCK_DEFS[_glass].name.replace('Kính nhuộm ', '') : _c), ingredients: [[_glass, 6]], hint: '6 kính nhuộm → 16 tấm kính', shape: ['GGG', 'GGG'], keys: { G: _glass } });
+}
 // ===== Vòng 17 (R17-recipes): công thức sinh từ dữ liệu vanilla 26.3 =====
 // Nguồn: client.jar 26.3 chính thức của Mojang (data/minecraft/recipe/*.json).
 // Mỗi mục đã đối chiếu: chỉ giữ công thức mà mọi nguyên liệu + kết quả đều
@@ -20508,6 +22626,18 @@ const V17_SMELT_EXTRA = [
     { input: BLOCK_TYPES.CHERRY_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
     { input: "rawMeat", output: "cookedMeat", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
     { input: "raw_fish", output: "cooked_fish", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    // Vòng 17 (r17-items A1/A7): thịt/cá riêng từng loại + nguyên liệu mới.
+    { input: "beef", output: "cooked_beef", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "porkchop", output: "cooked_porkchop", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "chicken", output: "cooked_chicken", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "mutton", output: "cooked_mutton", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "rabbit", output: "cooked_rabbit", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "cod", output: "cooked_cod", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "salmon", output: "cooked_salmon", xp: 0.35, kinds: ["smelting","campfire_cooking","smoking"] },
+    { input: "clay_ball", output: "brick", xp: 0.3, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.NETHERRACK, output: "nether_brick", xp: 0.1, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.RESIN_CLUMP, output: "resin_brick", xp: 0.1, kinds: ["smelting"] },
+    { input: "chorus_fruit", output: "popped_chorus_fruit", xp: 0.1, kinds: ["smelting"] },
     { input: "raw_copper", output: "copper_ingot", xp: 0.7, kinds: ["blasting","smelting"] },
     { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.CRACKED_NETHER_BRICKS, xp: 0.1, kinds: ["smelting"] },
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.CRACKED_STONE_BRICKS, xp: 0.1, kinds: ["smelting"] },
@@ -20527,6 +22657,26 @@ for (const s of V17_SMELT_EXTRA) { SMELT_RECIPES[s.input] = s.output; V17_SMELT_
 
 // Máy cắt đá: 1 block đầu vào → 1 block đầu ra (không tốn thêm nguyên liệu).
 const V17_STONECUTTING = [
+    // Vòng 17 (r17-items D): cắt 5 loại đá mới thành tấm/cầu thang/tường.
+    { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_WALL, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.CHISELED_POLISHED_BLACKSTONE, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.CRACKED_POLISHED_BLACKSTONE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.CRACKED_DEEPSLATE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.CHISELED_QUARTZ_BLOCK, count: 1 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_SLAB, count: 1 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_WALL, count: 1 },
@@ -20926,7 +23076,7 @@ function craftRecipe(recipeId) {
     // cụ — không chỉ công thức unlock (bản cũ: cúp/rìu/kiếm đá, cúp gỗ...
     // không có unlock nên chế trùng thoải mái). Mắt Ender là vật tiêu hao
     // nên vẫn chế lại được; block thì chế lại thoải mái (ownsIt đã false).
-    const TOOL_KINDS = new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor', 'mace']);
+    const TOOL_KINDS = new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor', 'mace', 'spear', 'trident', 'crossbow']);
     const _toolDef = SPECIAL_ITEMS[recipe.result];
     const isSingleTool = !!_toolDef && (TOOL_KINDS.has(_toolDef.kind) || recipe.result === 'lighter');
     if (isSingleTool && ownsIt && recipe.result !== SPECIAL_ITEMS.eye_of_ender.id) {
@@ -20983,6 +23133,7 @@ function craftRecipe(recipeId) {
     // không được reset tâm/pixel — nên không gọi onMapCrafted() cho map_copy.
     if (recipe.result === 'map' && recipe.id !== 'map_copy') onMapCrafted();
     selectItem(recipe.result);
+    bumpStatMap(playerStats.itemsCrafted, recipe.result, recipe.count || (recipe.result === BLOCK_TYPES.TORCH ? 4 : 1)); // r17-final-2: thống kê đồ đã chế
     playSound('craft');
     renderCraftingUI();
     return true;
@@ -21715,6 +23866,15 @@ function _shapeFood(id, color) {
         case 'cookie': return _shapeCookie(color);
         case 'rawMeat': case 'rottenFlesh': return _shapeMeat(color, false);
         case 'cookedMeat': return _shapeMeat(color, true);
+        case 'beef': case 'porkchop': case 'chicken': case 'mutton': case 'rabbit': return _shapeMeat(color, false);
+        case 'cooked_beef': case 'cooked_porkchop': case 'cooked_chicken': case 'cooked_mutton': case 'cooked_rabbit': return _shapeMeat(color, true);
+        case 'cod': case 'salmon': case 'tropical_fish': return _shapeFish(color, false);
+        case 'cooked_cod': case 'cooked_salmon': return _shapeFish(color, true);
+        case 'melon_slice': return _shapeSlice(color, '#4caf50');
+        case 'poisonous_potato': return _shapeRoot(color);
+        case 'rabbit_stew': case 'suspicious_stew': return _shapeBowl(color);
+        case 'spider_eye': return _shapeOrb(color);
+        case 'glow_berries': return _shapeBerries(color);
         case 'raw_fish': case 'pufferfish_item': return _shapeFish(color, false);
         case 'cooked_fish': return _shapeFish(color, true);
         case 'berries': return _shapeBerries(color);
@@ -21761,6 +23921,16 @@ function getItemIconCanvas(item) {
                 const liquid = id === 'water_bucket' ? '#29b6f6' : id === 'lava_bucket' ? '#ff6d00' : id === 'milk_bucket' ? '#f5f5f5' : null;
                 return _bucketIcon(liquid);
             }
+            case 'spear': return _art(ICON_SWORD, pal);
+            case 'trident': return _art(ICON_SWORD, pal);
+            case 'crossbow': return _art(ICON_BOW, _palFor('#8d6e63'));
+            case 'minecart': return _art(ICON_BOAT, pal);
+            case 'nautilus_armor': return _art(ICON_CHEST, pal);
+            case 'horse_armor': return _art(ICON_CHEST, pal);
+            case 'harness': return _art(ICON_SADDLE, pal);
+            case 'carrot_on_a_stick': case 'warped_fungus_on_a_stick': return _art(ICON_ROD, _palFor('#8d6e63'));
+            case 'mannequin': return _art(ICON_CHEST, pal);
+            case 'debug_stick': return _art(ICON_ROD, _palFor('#00e5ff'));
         }
         if (id === 'elytra') return _art(ICON_ELYTRA, _palFor('#b39ddb'));
         if (id === 'eye_of_ender') return _art(ICON_EYE_ENDER, _palFor('#7b1fa2'));
@@ -22068,7 +24238,7 @@ document.addEventListener('touchmove', (e) => { if (dragState) e.preventDefault(
 // ghi lại vào sổ cái, cộng dồn mọi thay đổi khác xảy ra trong lúc mở kho
 // (nhặt đồ, chế tạo, mặc/cởi giáp...) qua snapshot — không mất đồ, không nhân đồ.
 const INV_STORAGE_COUNT = 27;
-const INV_SINGLE_KINDS = new Set(['armor', 'sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'boat', 'shield', 'totem', 'saddle', 'spyglass', 'horse']);
+const INV_SINGLE_KINDS = new Set(['armor', 'sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'boat', 'shield', 'totem', 'saddle', 'spyglass', 'horse', 'spear', 'trident', 'crossbow', 'carrot_on_a_stick', 'warped_fungus_on_a_stick', 'debug_stick']);
 const INV_SINGLE_IDS = new Set(['lighter', 'elytra']);
 function getMaxStack(id) {
     const def = SPECIAL_ITEMS[id];
@@ -22143,7 +24313,7 @@ function creativeTabFor(id) {
         const sp = SPECIAL_ITEMS[id];
         if (sp) {
             if (sp.kind === 'armor' || sp.kind === 'sword' || sp.kind === 'bow' || sp.kind === 'crossbow' || sp.kind === 'mace' || sp.kind === 'trident' || sp.kind === 'spear' || sp.kind === 'shield' || sp.kind === 'totem' || sp.kind === 'elytra') return 'combat';
-            if (sp.kind === 'horse_armor' || id === 'saddle' || id === 'boat' || id === 'minecart') return 'transport';
+            if (sp.kind === 'horse_armor' || sp.kind === 'nautilus_armor' || sp.kind === 'minecart' || sp.kind === 'harness' || id === 'saddle' || id === 'boat' || id === 'minecart') return 'transport';
             return 'tools';
         }
         return 'misc';
@@ -22209,7 +24379,15 @@ function creativeMatchesSearch(id, q) {
     if (!words.length) return true;
     const def = getItemDef(id);
     const vnAlias = (typeof id === 'number') ? (CREATIVE_VN_ALIAS[creativeBlockKey(id)] || '') : '';
-    const hay = creativeNorm(def.name) + ' ' + creativeNorm(vnAlias) + ' ' + creativeNorm(String(id)) + ' ' + creativeNorm(creativeEnglishName(id));
+    // Vòng 17 (r17-items C): tìm bằng id vanilla cũng ra (vd gõ
+    // 'wooden_sword' thấy 'Kiếm gỗ', gõ 'raw_beef' thấy 'Thịt bò sống').
+    let vanillaAlias = '';
+    try {
+        if (typeof ITEM_ALIASES !== 'undefined') {
+            for (const [van, game] of Object.entries(ITEM_ALIASES)) if (String(game) === String(id)) vanillaAlias += ' ' + van;
+        }
+    } catch (e) {}
+    const hay = creativeNorm(def.name) + ' ' + creativeNorm(vnAlias) + ' ' + creativeNorm(String(id)) + ' ' + creativeNorm(creativeEnglishName(id)) + ' ' + creativeNorm(vanillaAlias);
     return words.every(w => hay.includes(w));
 }
 // Hotbar đã lưu (tab "Kho đồ đã lưu"): 9 preset, lưu ở localStorage.
@@ -22800,6 +24978,28 @@ function renderCreativeSaved(container) {
     });
     container.appendChild(wrap);
 }
+// Vẽ preview cho danh mục Sáng tạo theo từng đợt (60 ô/lượt qua
+// setTimeout) để mở tab 600+ món không đơ main thread: ô hiện màu +
+// mã trước, ảnh texture/icon tô sau. Đổi tab thì token cũ hết hiệu lực.
+let invCreativePaintQueue = [];
+let invCreativePaintToken = 0;
+function invCreativePaintNext() {
+    const token = ++invCreativePaintToken;
+    const step = () => {
+        if (token !== invCreativePaintToken) return;
+        for (let n = 0; n < 60; n++) {
+            const pv = invCreativePaintQueue.shift();
+            if (!pv) break;
+            if (!pv.isConnected) continue;
+            const slot = pv.closest('.inv-slot');
+            const it = slot ? slot.dataset.item : null;
+            if (it === null || it === undefined) continue;
+            paintItemPreview(pv, /^\d+$/.test(it) ? Number(it) : it);
+        }
+        if (invCreativePaintQueue.length) setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+}
 function renderInventoryGrid(filter) {
     if (!inventoryGridEl) return;
     const q = (filter || '').trim().toLowerCase();
@@ -22838,19 +25038,25 @@ function renderInventoryGrid(filter) {
         if (tab === 'saved') {
             renderCreativeSaved(inventoryGridEl);
         } else {
+            invCreativePaintQueue = [];
             for (let k = 0; k < items.length; k++) {
                 const id = items[k];
                 const slot = document.createElement('div');
                 slot.className = 'inv-slot';
                 slot.dataset.idx = String(k);
+                slot.dataset.item = String(id);
                 slot.innerHTML = `<div class="inv-preview"></div><span class="inv-count">${getMaxStack(id) > 1 ? getMaxStack(id) : ''}</span>`;
-                paintItemPreview(slot.querySelector('.inv-preview'), id);
+                const pv0 = slot.querySelector('.inv-preview');
+                const def0 = getItemDef(id);
+                pv0.style.backgroundColor = def0.color; pv0.innerText = def0.icon || '';
+                invCreativePaintQueue.push(pv0);
                 slot.title = getItemDef(id).name + ' — Sáng tạo: bấm để gán vào ô hotbar đang chọn';
                 slot.addEventListener('click', (e) => { e.stopPropagation(); if (suppressNextClick) return; invClickCreativeStorage(k, e); });
                 slot.addEventListener('contextmenu', (e) => { e.preventDefault(); if (suppressNextClick) return; invClickCreativeStorageRight(k); });
                 bindInvSlotDrag(slot, 'storage', k);
                 inventoryGridEl.appendChild(slot);
             }
+            invCreativePaintNext();
             if (!items.length) {
                 const empty = document.createElement('div');
                 empty.innerText = q ? `Không tìm thấy món nào cho "${filter}".` : 'Tab này chưa có món nào.';
@@ -23592,6 +25798,7 @@ function giveLootItems(items) {
     for (const [id, amt] of items) {
         const g = resolveGiveArg(String(id));
         if (g && g.kind === 'block') { addCraftingMaterial(g.id, amt); n += amt; }
+        else if (g && g.kind === 'item' && FOOD_DEFS[g.id] && !SPECIAL_ITEMS[g.id]) { addFood(g.id, amt); n += amt; }
         else if (g && g.kind === 'item' && MATERIAL_DEFS[g.id]) { addCraftingMaterial(g.id, amt); n += amt; }
         else if (g && g.kind === 'item' && SPECIAL_ITEMS[g.id]) {
             const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
@@ -23812,6 +26019,30 @@ function resolveBlockArg(arg) {
     // Tên vật liệu (stick, coal...) không phải block — báo không có.
     return null;
 }
+// Vòng 17 (r17-items C): 47 bí danh id vanilla → id game đang dùng.
+// /give + Creative search + /item + /clear + loot đều đi qua
+// resolveGiveArg nên alias chạy ở mọi chỗ. Thịt/cá: id vanilla dùng tên
+// 'raw_beef'/'steak' trong danh sách Balanced Diet, còn vật phẩm game là
+// 'beef'/'cooked_beef' — alias cả 2 chiều tên cũ/mới để /give nào cũng được.
+const ITEM_ALIASES = {
+    wooden_sword: 'wood_sword', wooden_shovel: 'wood_shovel', wooden_pickaxe: 'wood_pickaxe', wooden_axe: 'wood_axe', wooden_hoe: 'wood_hoe',
+    stone_axe: 'axe', stone_pickaxe: 'pickaxe', iron_sword: 'sword',
+    golden_sword: 'gold_sword', golden_pickaxe: 'gold_pickaxe', golden_axe: 'gold_axe', golden_shovel: 'gold_shovel', golden_hoe: 'gold_hoe',
+    golden_helmet: 'gold_helmet', golden_chestplate: 'gold_chestplate', golden_leggings: 'gold_leggings', golden_boots: 'gold_boots',
+    white_dye: 'dye_white', orange_dye: 'dye_orange', magenta_dye: 'dye_magenta', light_blue_dye: 'dye_light_blue', yellow_dye: 'dye_yellow',
+    lime_dye: 'dye_lime', pink_dye: 'dye_pink', gray_dye: 'dye_gray', light_gray_dye: 'dye_light_gray', cyan_dye: 'dye_cyan',
+    purple_dye: 'dye_purple', blue_dye: 'dye_blue', brown_dye: 'dye_brown', green_dye: 'dye_green', red_dye: 'dye_red', black_dye: 'dye_black',
+    ender_eye: 'eye_of_ender', flint_and_steel: 'lighter', totem_of_undying: 'totem', redstone: 'redstone_dust',
+    lapis_lazuli: 'lapis', slime_ball: 'slimeball', glistering_melon_slice: 'glistering_melon', pufferfish: 'pufferfish_item',
+    rotten_flesh: 'rottenFlesh', sweet_berries: 'berries', filled_map: 'map', disc_fragment_5: 'disc_fragment',
+    splash_potion: 'splash_potion_healing', lingering_potion: 'lingering_potion_healing',
+    raw_beef: 'beef', steak: 'cooked_beef', raw_chicken: 'chicken', raw_cod: 'cod', raw_mutton: 'mutton',
+    raw_porkchop: 'porkchop', raw_rabbit: 'rabbit', raw_salmon: 'salmon',
+    writable_book: 'book_and_quill',
+    // Tương thích đồ ăn cũ: kho người chơi còn rawMeat/cookedMeat/raw_fish/
+    // cooked_fish thì /give tên cũ vẫn nhận (vật phẩm cũ KHÔNG bị xóa).
+    raw_meat: 'rawMeat', cooked_meat: 'cookedMeat'
+};
 // Vòng 17: /give nhận cả block (id số) lẫn vật phẩm dạng chuỗi
 // (trứng spawn / sách phù phép / thuốc / nguyên liệu / dụng cụ).
 // Trả về {kind:'block', id} | {kind:'item', id} | null.
@@ -23822,8 +26053,13 @@ function resolveBlockArg(arg) {
 function resolveGiveArg(arg) {
     if (arg === undefined || arg === null || String(arg).trim() === '') return null;
     const key = String(arg).trim().toLowerCase().replace(/-/g, '_');
-    if (MATERIAL_DEFS[key]) return { kind: 'item', id: key };
-    if (SPECIAL_ITEMS[key]) return { kind: 'item', id: key };
+    // Vòng 17 (r17-items C): bí danh vanilla → id game (vd wooden_sword).
+    const aliased = ITEM_ALIASES[key] || key;
+    if (SPECIAL_ITEMS[aliased]) return { kind: 'item', id: aliased };
+    // Vòng 17 (r17-items A1): đồ ăn cũng /give được (trước đây chỉ nhận
+    // MATERIAL/SPECIAL nên /give beef... luôn báo không hợp lệ).
+    if (FOOD_DEFS[aliased]) return { kind: 'item', id: aliased };
+    if (MATERIAL_DEFS[aliased]) return { kind: 'item', id: aliased };
     // Tên tiếng Việt trong MATERIAL_DEFS (vd: "trứng sinh lợn").
     for (const [id, def] of Object.entries(MATERIAL_DEFS)) {
         if (def.name && def.name.toLowerCase() === key) return { kind: 'item', id };
@@ -24015,15 +26251,30 @@ const PARTICLE_COLORS = {
     flame: '#ff8c00', smoke: '#555555', heart: '#ff5a8a', magic: '#9b59b6', enchant: '#7b1fa2',
     water: '#3498db', splash: '#5dade2', explosion: '#ff6d00', lava: '#ff4500', snow: '#ffffff',
     slime: '#7cb342', portal: '#7b1fa2', crit: '#ffd54f', happy_villager: '#7cfc00', angry_villager: '#e53935',
-    bubble: '#a5e5ff', cloud: '#ecf0f1', note: '#f1c40f', dust: '#d7ccc8', spark: '#fff176'
+    bubble: '#a5e5ff', cloud: '#ecf0f1', note: '#f1c40f', dust: '#d7ccc8', spark: '#fff176',
+    // Vòng 17 (hạt): mở rộng theo vanilla dùng trong game.
+    totem: '#9ccc65', sonic_boom: '#00bcd4', damage_indicator: '#ff5252', sweep_attack: '#e0e0e0',
+    dragon_breath: '#c86dd7', end_rod: '#e8f5ff', firework: '#ff4081', fishing: '#5dade2',
+    elder_guardian: '#80cbc4', witch: '#7b1fa2', effect: '#7b1fa2', entity_effect: '#7b1fa2',
+    enchanted_hit: '#b39ddb', falling_dust: '#d7ccc8', dripping_water: '#3498db', dripping_lava: '#ff4500',
+    dripping_honey: '#ffb300', dripping_obsidian_tear: '#7b1fa2', landing_water: '#3498db',
+    landing_lava: '#ff4500', landing_honey: '#ffb300', landing_obsidian_tear: '#7b1fa2',
+    campfire_cosy_smoke: '#9e9e9e', cherry_leaves: '#ffb7c5', crimson_spore: '#d81b60',
+    warped_spore: '#26a69a', mycelium: '#8d6e63', nautilus: '#4dd0e1', dolphin: '#4fc3f7',
+    sneeze: '#aed581', spit: '#eceff1', squid_ink: '#212121', glow: '#fff176', wax_on: '#ffd54f',
+    wax_off: '#ffcc80', scrape: '#a1887f', electric_spark: '#ffee58', sculk_soul: '#00e5ff',
+    sculk_charge: '#00b8d4', dust_pillar: '#bcaaa4', block: '#9e9e9e', item: '#ffffff',
+    rain: '#5dade2', poof: '#eceff1', flash: '#ffffff', large_smoke: '#616161'
 };
+// Hạt nào có hình riêng (không phải chấm vuông chung): heart/note vẽ hình thật.
+const PARTICLE_SHAPES = { heart: 'heart', note: 'note' };
 function spawnCommandParticles(name, x, y, z, count) {
     const color = PARTICLE_COLORS[name];
     if (!color) return false;
-    spawnParticles(x, y, z, Math.max(1, Math.min(200, count || 10)), color, 2.5, 0.9);
+    spawnParticles(x, y, z, Math.max(1, Math.min(200, count || 10)), color, 2.5, 0.9, PARTICLE_SHAPES[name]);
     return true;
 }
-const PLAYABLE_SOUNDS = ['break', 'place', 'pickup', 'jump', 'eat', 'craft', 'explosion', 'hit', 'punch', 'levelup', 'hiss', 'thunder', 'sleep', 'reset', 'moo', 'oink', 'baa', 'cluck', 'squeak', 'yip', 'zombie', 'ignite', 'cook', 'sand', 'inventory', 'fly_toggle'];
+const PLAYABLE_SOUNDS = ['break', 'place', 'pickup', 'jump', 'eat', 'craft', 'explosion', 'explosion_big', 'hit', 'punch', 'levelup', 'hiss', 'thunder', 'sleep', 'reset', 'moo', 'oink', 'baa', 'cluck', 'squeak', 'yip', 'zombie', 'ignite', 'cook', 'sand', 'inventory', 'fly_toggle', 'splash', 'drink', 'dig', 'click', 'throw', 'bow', 'chest', 'door', 'anvil', 'enchant', 'brew', 'fire', 'lava', 'waterflow', 'rain', 'portal', 'cave', 'swim', 'dive', 'villager', 'meow', 'buzz', 'croak', 'blub', 'squish', 'chime', 'snort', 'growl', 'screech', 'gurgle', 'rattle', 'teleport', 'sniff', 'sweep', 'totem', 'firework', 'fishing', 'sonic', 'sculk', 'ghast', 'blaze', 'skeleton', 'enderman', 'spider', 'witch', 'wither', 'warden', 'goat', 'neigh', 'camel', 'hoglin', 'evoker', 'guardian', 'shulker', 'pillager', 'ravager', 'dolphin', 'parrot', 'sniffer', 'llama', 'strider', 'golem', 'break_stone', 'break_wood', 'break_sand', 'break_gravel', 'break_dirt', 'break_grass', 'break_snow', 'break_glass', 'break_metal', 'break_leaves', 'break_cloth', 'break_ice'];
 let defaultGameMode = 'survival'; // chế độ mặc định cho người mới vào (chơi mạng: server giữ)
 // ---------- Vòng 17: lệnh CHỈ XEM (ai cũng dùng được, chạy tại máy) ----------
 // /help — danh sách lệnh đầy đủ; /seed — seed của map; /locate — tìm công trình.
@@ -24277,7 +26528,7 @@ function executeLocalAdmin(cmd) {
                 // luôn báo "chỉ cho chính mình" nên gõ sai tên block cũng
                 // ra thông báo lạc đề).
                 if (parts[2] !== undefined && resolveGiveArg(parts[2]) !== null) { showNotice('Chơi đơn chỉ cho đồ được chính mình.'); return; }
-                showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1379, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
+                showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1426, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
                 return;
             }
             bi = 2;
@@ -24288,6 +26539,10 @@ function executeLocalAdmin(cmd) {
             addCraftingMaterial(g.id, amt);
             updateHotbarUI();
             showNotice(`🎁 Đã cho bạn ${amt}x ${BLOCK_DEFS[g.id].name}!`);
+        } else if (g && g.kind === 'item' && FOOD_DEFS[g.id] && !SPECIAL_ITEMS[g.id]) {
+            addFood(g.id, amt);
+            updateHotbarUI();
+            showNotice(`🎁 Đã cho bạn ${amt}x ${FOOD_DEFS[g.id].name}!`);
         } else if (g && g.kind === 'item' && MATERIAL_DEFS[g.id]) {
             addCraftingMaterial(g.id, amt);
             updateHotbarUI();
@@ -24299,7 +26554,7 @@ function executeLocalAdmin(cmd) {
             hotbarSlots[emptyIdx] = g.id;
             selectHotbarSlot(emptyIdx);
             showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name}!`);
-        } else showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1379, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
+        } else showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1426, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
     } else if (c === 'heal') {
         myHealth = attrMaxHealth; hunger = MAX_HEALTH;
         lastHeartsRendered = -1; lastHungerActive = -1;
@@ -24951,7 +27206,7 @@ function executeLocalAdmin(cmd) {
         if ((parts[5] || '').toLowerCase() !== 'with') { showNotice('Dùng: /item replace entity <mục tiêu> <ô> with <vật phẩm> [số lượng]'); return; }
         const item = parts[6];
         const count = parts[7] !== undefined ? Math.max(1, Math.min(64, Math.round(Number(parts[7])) || 1)) : undefined;
-        if (!item || !resolveGiveArg(item)) { showNotice('Vật phẩm không hợp lệ — dùng tên block (stone...), ID 1-1379, hoặc tên vật phẩm.'); return; }
+        if (!item || !resolveGiveArg(item)) { showNotice('Vật phẩm không hợp lệ — dùng tên block (stone...), ID 1-1426, hoặc tên vật phẩm.'); return; }
         const ok = applyItemFx({ id: myPlayerId, slot, item, count });
         if (!ok) { showNotice('Ô không hợp lệ: hotbar.0-8, offhand, armor.helmet/chestplate/leggings/boots.'); return; }
         const g = resolveGiveArg(item);
@@ -25695,6 +27950,7 @@ function animate() {
     // updatePhysics dùng delta thật).
     const worldDelta = tickFrozen ? 0 : delta * (tickRate / 20);
     updateF3Overlays(time); // Vòng 17: vẽ lại hitbox (F3+B) / biên chunk (F3+G) khi đang bật.
+    trackStatsFrame(); // r17-final-2: thống kê thời gian/khoảng cách di chuyển.
 
     frames++;
     if (time > lastFpsUpdate + 1000) {
@@ -25752,6 +28008,8 @@ function animate() {
         frames = 0;
         posVal.innerText = `${player.position.x.toFixed(1)}, ${player.position.y.toFixed(1)}, ${player.position.z.toFixed(1)}`;
         blocksCount.innerText = worldBlocks.size;
+        // Vòng 17 (âm thanh môi trường): mưa/cổng/hang/lửa/bơi theo vị trí.
+        if (typeof tickAmbientSounds === 'function') tickAmbientSounds();
         // Vòng 17 (A10): /setidletimeout — quá thời gian không chạm phím/chuột thì báo AFK.
         if (idleTimeoutMin > 0 && !isAfk && Date.now() - lastActivityAt > idleTimeoutMin * 60000) {
             isAfk = true;
@@ -25835,9 +28093,14 @@ function animate() {
         const reallyMoving = isMoving && movedDist > 0.01;
         if (reallyMoving) bobPhase += delta * (isSprinting ? 11 : 8);
         if (reallyMoving) {
-            // Tiếng bước chân (vanilla): mỗi sải chân kêu 1 tiếng (nhánh 'step' đã có sẵn trong playSound).
+            // Tiếng bước chân theo chất liệu mặt đất (đá/gỗ/cát/cỏ... khác nhau).
             const stepIndex = Math.floor(bobPhase / Math.PI);
-            if (stepIndex !== lastStepIndex) { lastStepIndex = stepIndex; playSound('step'); }
+            if (stepIndex !== lastStepIndex) {
+                lastStepIndex = stepIndex;
+                const gy = Math.floor(player.position.y - PLAYER_HEIGHT) - 1;
+                const groundType = blockAt(Math.floor(player.position.x), gy, Math.floor(player.position.z)) || BLOCK_TYPES.GRASS;
+                playBlockSound('step', groundType);
+            }
         }
         if (reallyMoving && comfortSettings.headBob) camera.position.y += Math.sin(bobPhase * 2) * 0.02;
         if (shakeTrauma > 0) {
@@ -26048,6 +28311,7 @@ window.addEventListener('beforeunload', () => {
 
 // Khởi chạy
 initComfortSettingsUI();
+applyAllSettings(); // r17-final-2: áp cài đặt đã lưu (độ sáng, mây, chat, ngôn ngữ...) ngay khi tải game.
 startMusicLoop();
 if (camera) { camera.fov = comfortSettings.fov; camera.updateProjectionMatrix(); }
 initMaterials();

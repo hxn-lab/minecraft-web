@@ -93,7 +93,7 @@ const wss = new WebSocket.Server({ server, maxPayload: 64 * 1024 });
 
 let nextPlayerId = 1;
 const MAX_HEALTH = 20;
-const MAX_BLOCK_TYPE = 1379; // 1000 block + cổng 1001-1003 + tinh thể End 1004 + khối mới 1005-1057 (Vòng 17 gapfill + A3/A5/A12) + 1058-1379 (Vòng 17 blocks322) // 1000 block + cổng 1001-1003 + tinh thể End 1004 + khối mới 1005-1057 (Vòng 17 gapfill + A3/A5/A12)
+const MAX_BLOCK_TYPE = 1426; // 1000 block + cổng 1001-1003 + tinh thể End 1004 + khối mới 1005-1057 (Vòng 17 gapfill + A3/A5/A12) + 1058-1379 (Vòng 17 blocks322) + 1380-1426 (Vòng 17 r17-items: 45 block thiếu + thân dưa/bí)
 const TNT_DAMAGE_RADIUS = 5;
 const players = new Map();
 const worldDeltas = new Map();
@@ -178,8 +178,8 @@ const EFFECT_NAMES = ['speed', 'slowness', 'haste', 'strength', 'jump_boost', 'r
 const ENCHANT_NAMES = ['sharpness', 'smite', 'unbreaking', 'efficiency', 'loyalty', 'multishot', 'piercing', 'quick_charge', 'mending', 'fortune', 'silk_touch', 'looting', 'fire_aspect', 'protection', 'fire_protection', 'blast_protection', 'projectile_protection', 'thorns', 'feather_falling', 'respiration', 'aqua_affinity', 'depth_strider', 'frost_walker', 'soul_speed', 'swift_sneak', 'wind_burst', 'density', 'breach', 'bane_of_arthropods', 'sweeping_edge', 'curse_of_binding', 'curse_of_vanishing', 'channeling', 'riptide', 'impaling', 'lure', 'luck_of_the_sea', 'knockback', 'power', 'punch', 'flame', 'infinity', 'lunge'];
 // Vòng 17 (A7): cấp tối đa từng phù phép (đồng bộ ENCHANT_DEFS ở game.js).
 const ENCHANT_MAX = { sharpness: 5, smite: 5, unbreaking: 3, efficiency: 5, loyalty: 3, multishot: 1, piercing: 4, quick_charge: 3, mending: 1, fortune: 3, silk_touch: 1, looting: 3, fire_aspect: 2, protection: 4, fire_protection: 4, blast_protection: 4, projectile_protection: 4, thorns: 3, feather_falling: 4, respiration: 3, aqua_affinity: 1, depth_strider: 3, frost_walker: 2, soul_speed: 3, swift_sneak: 3, wind_burst: 3, density: 5, breach: 4, bane_of_arthropods: 5, sweeping_edge: 3, curse_of_binding: 1, curse_of_vanishing: 1, channeling: 1, riptide: 3, impaling: 5, lure: 3, luck_of_the_sea: 3, knockback: 2, power: 5, punch: 2, flame: 1, infinity: 1, lunge: 3 };
-const PLAYABLE_SOUND_NAMES = ['break', 'place', 'pickup', 'jump', 'eat', 'craft', 'explosion', 'hit', 'punch', 'levelup', 'hiss', 'thunder', 'sleep', 'reset', 'moo', 'oink', 'baa', 'cluck', 'squeak', 'yip', 'zombie', 'ignite', 'cook', 'sand', 'inventory', 'fly_toggle'];
-const PARTICLE_NAMES = ['flame', 'smoke', 'heart', 'magic', 'enchant', 'water', 'splash', 'explosion', 'lava', 'snow', 'slime', 'portal', 'crit', 'happy_villager', 'angry_villager', 'bubble', 'cloud', 'note', 'dust', 'spark'];
+const PLAYABLE_SOUND_NAMES = ['break', 'place', 'pickup', 'jump', 'eat', 'craft', 'explosion', 'explosion_big', 'hit', 'punch', 'levelup', 'hiss', 'thunder', 'sleep', 'reset', 'moo', 'oink', 'baa', 'cluck', 'squeak', 'yip', 'zombie', 'ignite', 'cook', 'sand', 'inventory', 'fly_toggle', 'splash', 'drink', 'dig', 'click', 'throw', 'bow', 'chest', 'door', 'anvil', 'enchant', 'brew', 'fire', 'lava', 'waterflow', 'rain', 'portal', 'cave', 'swim', 'dive', 'villager', 'meow', 'buzz', 'croak', 'blub', 'squish', 'chime', 'snort', 'growl', 'screech', 'gurgle', 'rattle', 'teleport', 'sniff', 'sweep', 'totem', 'firework', 'fishing', 'sonic', 'sculk', 'ghast', 'blaze', 'skeleton', 'enderman', 'spider', 'witch', 'wither', 'warden', 'goat', 'neigh', 'camel', 'hoglin', 'evoker', 'guardian', 'shulker', 'pillager', 'ravager', 'dolphin', 'parrot', 'sniffer', 'llama', 'strider', 'golem', 'break_stone', 'break_wood', 'break_sand', 'break_gravel', 'break_dirt', 'break_grass', 'break_snow', 'break_glass', 'break_metal', 'break_leaves', 'break_cloth', 'break_ice'];
+const PARTICLE_NAMES = ['flame', 'smoke', 'heart', 'magic', 'enchant', 'water', 'splash', 'explosion', 'lava', 'snow', 'slime', 'portal', 'crit', 'happy_villager', 'angry_villager', 'bubble', 'cloud', 'note', 'dust', 'spark', 'totem', 'sonic_boom', 'damage_indicator', 'sweep_attack', 'dragon_breath', 'end_rod', 'firework', 'fishing', 'elder_guardian', 'witch', 'effect', 'entity_effect', 'enchanted_hit', 'falling_dust', 'dripping_water', 'dripping_lava', 'dripping_honey', 'dripping_obsidian_tear', 'landing_water', 'landing_lava', 'landing_honey', 'landing_obsidian_tear', 'campfire_cosy_smoke', 'cherry_leaves', 'crimson_spore', 'warped_spore', 'mycelium', 'nautilus', 'dolphin', 'sneeze', 'spit', 'squid_ink', 'glow', 'wax_on', 'wax_off', 'scrape', 'electric_spark', 'sculk_soul', 'sculk_charge', 'dust_pillar', 'block', 'item', 'rain', 'poof', 'flash', 'large_smoke'];
 const ADVANCEMENT_IDS = ['minecraft', 'stone_age', 'getting_an_upgrade', 'acquire_hardware', 'suit_up', 'hot_stuff', 'we_need_to_go_deeper', 'diamonds', 'cover_me_with_diamonds', 'enchanter', 'overpowered', 'sweet_dreams', 'nether', 'return_to_sender', 'into_fire', 'local_brewery', 'the_end', 'free_the_end', 'the_end_again', 'the_next_generation', 'adventure_time', 'monsters_hunted', 'sniper_duel', 'a_seedy_place', 'husbandry', 'fishy_business'];
 // Hạt giống thế giới: server chọn 1 lần lúc mở, gửi cho mọi client trong
 // `init` — mọi máy sinh địa hình từ cùng 1 seed nên map giống hệt nhau.
@@ -608,7 +608,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         }
         const blockType = Math.round(Number(parts[2]));
         if (!Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Block không hợp lệ (ID 1-1379).'); return;
+            denyAdmin(ws, 'Block không hợp lệ (ID 1-1426).'); return;
         }
         for (const t of who) broadcast({ type: 'give', id: t.id, name: t.name, blockType, amount });
         adminLog(`${adminSender.name} cho ${who.map(p => p.name).join(', ')} ${amount}x block ${blockType}`);
@@ -719,7 +719,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         const blockType = Math.round(Number(parts[7]));
         const lightLevel = parts[8] !== undefined ? Math.max(0, Math.min(15, Math.round(Number(parts[8])))) : undefined;
         if (parts.length < 8 || !nums.every(Number.isFinite) || !Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Dùng: /fill <x1> <y1> <z1> <x2> <y2> <z2> <block> [cấp sáng] (block = ID 1-1379)');
+            denyAdmin(ws, 'Dùng: /fill <x1> <y1> <z1> <x2> <y2> <z2> <block> [cấp sáng] (block = ID 1-1426)');
             return;
         }
         const [x1, y1, z1, x2, y2, z2] = nums.map(Math.round);
@@ -741,7 +741,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         const blockType = Math.round(Number(parts[4]));
         const lightLevel = parts[5] !== undefined ? Math.max(0, Math.min(15, Math.round(Number(parts[5])))) : undefined;
         if (parts.length < 5 || !nums.every(Number.isFinite) || !Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Dùng: /setblock <x> <y> <z> <block> [cấp sáng] (block = ID 1-1379)');
+            denyAdmin(ws, 'Dùng: /setblock <x> <y> <z> <block> [cấp sáng] (block = ID 1-1426)');
             return;
         }
         const [x, y, z] = nums.map(Math.round);
@@ -1474,7 +1474,9 @@ function publicPlayer(p) {
         hp: p.hp,
         isAdmin: !!p.isAdmin,
         adminLevel: p.adminLevel || 0,
-        gameMode: p.gameMode || 'survival'
+        gameMode: p.gameMode || 'survival',
+        model: p.model || 'steve', // Vòng 17 (r17-final): Steve/Alex
+        skin: p.skin || null // Vòng 17 (r17-final): skin tùy chỉnh (dataURL PNG 64x64, <= ~30KB)
     };
 }
 
@@ -1612,6 +1614,9 @@ wss.on('connection', (ws) => {
                 }
             }
             if (typeof data.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(data.color)) player.color = data.color;
+            // Vòng 17 (r17-final): model Steve/Alex + skin tùy chỉnh (chỉ chuyển tiếp, giới hạn kích thước).
+            if (data.model === 'steve' || data.model === 'alex') player.model = data.model;
+            if (typeof data.skin === 'string' && data.skin.startsWith('data:image/png;base64,') && data.skin.length <= 30000) player.skin = data.skin;
             broadcast({ type: 'player_joined', player: publicPlayer(player) });
         } else if (data.type === 'move') {
             if (!player || player.hp <= 0) return;
@@ -1995,6 +2000,12 @@ wss.on('connection', (ws) => {
             if (nowChat - (player.lastChatAt || 0) < 700) return; // chống spam chat
             player.lastChatAt = nowChat;
             broadcast({ type: 'chat', from: player ? player.name : 'Player', text });
+        } else if (data.type === 'player_died') {
+            // Vòng 17 (r17-final-2): relay tin chết kiểu vanilla cho cả phòng (trừ người gửi — máy họ đã hiện).
+            broadcast({ type: 'player_died', id: player.id, name: player.name, reason: String(data.reason || '').slice(0, 100) }, ws);
+        } else if (data.type === 'advancement') {
+            // Vòng 17 (r17-final-2): relay tin thành tựu cho cả phòng (trừ người gửi).
+            broadcast({ type: 'advancement', id: player.id, name: player.name, advId: String(data.advId || '').slice(0, 100), advName: String(data.advName || '').slice(0, 100) }, ws);
         } else if (data.type === 'resync_request') {
             // Client thấy checksum lệch: gửi lại toàn bộ delta để hội tụ.
             const nowRs = Date.now();
@@ -2093,7 +2104,7 @@ const TERMINAL_HELP = [
     '  say <tin nhắn>                    - gửi tin nhắn chat tới cả phòng',
     '  msg <người chơi> <tin nhắn>       - nhắn riêng 1 người',
     '  gamemode <creative|survival|adventure|spectator> <người chơi> - đổi chế độ chơi',
-    '  give <người chơi> <blockId|vật phẩm> [số lượng] - cho block (ID 1-1379) hoặc vật phẩm (spawn_egg_pig, potion_strength...)',
+    '  give <người chơi> <blockId|vật phẩm> [số lượng] - cho block (ID 1-1426) hoặc vật phẩm (spawn_egg_pig, potion_strength...)',
     '  tp <người chơi> <x> <y> <z>       - dịch chuyển người chơi tới tọa độ',
     '  tp <người chơi> <người chơi>      - dịch chuyển người chơi tới chỗ người khác',
     '  kick <người chơi> [lý do]         - đuổi người chơi khỏi phòng',

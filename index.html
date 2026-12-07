@@ -271,6 +271,18 @@
         #username-input { font-size: 18px; padding: 8px 12px; border-radius: 6px; border: 2px solid #888; width: 240px; text-align: center; font-family: monospace; }
         #username-hint { font-size: 12px; color: #ccc; max-width: 420px; margin: 8px auto; }
         #skin-picker { margin: 10px 0; display: flex; gap: 8px; justify-content: center; align-items: center; }
+        /* Vòng 17 (r17-final): chọn Steve/Alex + tải skin + bảng điểm. */
+        #skin-model-picker { margin: 6px 0; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .model-option { padding: 5px 10px; border: 2px solid transparent; border-radius: 6px; background: #e8e8e8; cursor: pointer; font-size: 14px; }
+        .model-option.selected { border-color: #fff; background: #fff; font-weight: bold; }
+        .skin-upload-label { padding: 5px 10px; border-radius: 6px; background: #e8e8e8; cursor: pointer; font-size: 14px; }
+        #skin-model-hint { font-size: 12px; color: #666; margin: 2px 0 8px; }
+        #scoreboard { position: absolute; top: 70px; right: 10px; min-width: 190px; max-width: 250px; background: rgba(0,0,0,0.55); color: #fff; border-radius: 6px; padding: 8px 10px; font-size: 13px; line-height: 1.5; pointer-events: none; z-index: 40; }
+        #scoreboard .sb-title { font-weight: bold; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.35); margin-bottom: 4px; padding-bottom: 2px; }
+        #scoreboard .sb-obj { color: #ffe082; font-size: 12px; }
+        #scoreboard .sb-big { font-size: 26px; font-weight: bold; line-height: 1.1; color: #fff; }
+        #scoreboard .sb-row { color: #eee; }
+        #scoreboard .sb-hint { font-size: 11px; color: #bbb; margin-top: 4px; }
         .skin-option { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
         .skin-option.selected { border-color: #fff; transform: scale(1.15); }
         /* Vòng 17: nút phân biệt theo vai trò — chính (xanh lá), phụ (xám xanh),
@@ -317,6 +329,29 @@
         .adv-meta { font-size: 11px; margin-top: 3px; color: #ffd54f; }
         .adv-card.locked .adv-meta { color: #ffb3b3; }
         #adv-close { display: block; margin: 14px auto 0; padding: 8px 26px; font-family: monospace; font-size: 14px; cursor: pointer; background: linear-gradient(#7cb342, #558b2f); color: #fff; border: 2px solid #1b5e20; border-radius: 6px; }
+        /* Vòng 17 (r17-final-2): màn hình Thống kê 4 tab — dùng chung kiểu hộp của Tiến bộ. */
+        #stats-screen, #settings-screen, #keybinds-screen { display: none; position: absolute; inset: 0; z-index: 70; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); font-family: monospace; }
+        #stats-screen.open, #settings-screen.open, #keybinds-screen.open { display: flex; }
+        #stats-box, #settings-box, #keybinds-box { width: min(860px, 94vw); max-height: 88vh; overflow-y: auto; background: #c6c6c6; border: 3px solid #000; box-shadow: 0 0 0 2px #555, 0 8px 30px rgba(0,0,0,.6); border-radius: 4px; color: #3f3f3f; padding: 16px 18px; }
+        #stats-box h2, #settings-box h2, #keybinds-box h2 { margin: 0 0 4px; color: #3f3f3f; text-shadow: 1px 1px 0 #fff; font-size: 22px; }
+        #stats-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .stats-tab { padding: 6px 12px; font-family: monospace; font-size: 13px; cursor: pointer; background: #8b8b8b; color: #fff; border: 2px solid #000; border-radius: 4px; text-shadow: 1px 1px 0 #000; }
+        .stats-tab.active { background: #5a9e2f; }
+        #stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+        .stats-row { display: flex; justify-content: space-between; gap: 10px; background: #8b8b8b; border: 2px solid #373737; border-radius: 4px; padding: 8px 10px; color: #fff; font-size: 13px; }
+        .stats-row b { color: #ffd54f; }
+        #stats-close, #settings-close, #keybinds-close { display: block; margin: 14px auto 0; padding: 8px 26px; font-family: monospace; font-size: 14px; cursor: pointer; background: linear-gradient(#7cb342, #558b2f); color: #fff; border: 2px solid #1b5e20; border-radius: 6px; }
+        .set-section { margin: 12px 0; padding: 10px 12px; background: #bdbdbd; border: 2px solid #888; border-radius: 4px; }
+        .set-section h3 { margin: 0 0 8px; font-size: 15px; color: #3f3f3f; }
+        .set-row { display: flex; align-items: center; gap: 10px; margin: 7px 0; font-size: 13px; }
+        .set-row label { flex: 1; }
+        .set-row input[type="range"] { width: 180px; }
+        .set-row select { font-family: monospace; font-size: 13px; padding: 3px; }
+        .set-row .set-val { min-width: 44px; text-align: right; font-weight: bold; }
+        .kb-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+        .kb-row label { flex: 1; }
+        .kb-btn { min-width: 110px; padding: 5px 10px; font-family: monospace; font-size: 13px; cursor: pointer; background: #8b8b8b; color: #fff; border: 2px solid #000; border-radius: 4px; }
+        .kb-btn.waiting { background: #c62828; }
         #dimension-badge { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); z-index: 25; background: rgba(0,0,0,0.6); color: #ffd54f; padding: 4px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; pointer-events: none; }
         #pause-menu { position: absolute; inset: 0; z-index: 55; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); font-family: monospace; }
         #pause-panel { text-align: center; background: #c6c6c6; border: 2px solid #000; padding: 28px 36px; border-radius: 4px; color: #3f3f3f; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #555, 0 15px 40px rgba(0,0,0,0.7); }
@@ -1806,7 +1841,7 @@
     <div id="lightning-flash"></div>
     <div id="chat-notif"></div>
     <div id="chat-box">
-        <input id="chat-input" type="text" maxlength="200" placeholder="Nhắn tin... (lệnh admin bắt đầu bằng /)" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="200" data-i18n-ph="chat_placeholder" placeholder="Nhắn tin... (lệnh admin bắt đầu bằng /)" autocomplete="off">
     </div>
     <div id="admin-panel">
         <div id="admin-panel-box">
@@ -1917,9 +1952,37 @@
             <button id="adv-close">Đóng (Esc)</button>
         </div>
     </div>
+    <!-- Vòng 17 (r17-final-2): màn hình Thống kê 4 tab + Cài đặt + Cài đặt phím -->
+    <div id="stats-screen">
+        <div id="stats-box">
+            <h2 data-i18n="stats_title">📊 Thống kê</h2>
+            <div id="stats-tabs"></div>
+            <div id="stats-grid"></div>
+            <button id="stats-reset">↺ Đặt lại thống kê</button>
+            <button id="stats-close">Đóng (Esc)</button>
+        </div>
+    </div>
+    <div id="settings-screen">
+        <div id="settings-box">
+            <h2 data-i18n="settings_title">⚙️ Cài đặt</h2>
+            <div id="settings-body"></div>
+            <button id="settings-close">Đóng (Esc)</button>
+        </div>
+    </div>
+    <div id="keybinds-screen">
+        <div id="keybinds-box">
+            <h2 data-i18n="keybinds_title">⌨️ Cài đặt phím</h2>
+            <p style="font-size:13px;color:#555;margin:0 0 8px;">Bấm vào phím rồi bấm phím mới để đổi. Esc để hủy khi đang chờ phím mới.</p>
+            <div id="keybinds-body"></div>
+            <button id="keybinds-reset">↺ Đặt lại mặc định</button>
+            <button id="keybinds-close">Đóng (Esc)</button>
+        </div>
+    </div>
     <div id="drag-ghost"></div>
 
     <div id="boss-bar" style="display:none"><div id="boss-name">🐉 Rồng Ender</div><div id="boss-track"><div id="boss-fill"></div></div></div>
+    <!-- Vòng 17 (r17-final): bảng điểm bên phải màn hình (không phải lệnh /scoreboard). -->
+    <div id="scoreboard" style="display:none"></div>
     <!-- Vòng 17: chữ lớn giữa màn hình cho /title -->
     <div id="big-title"><div id="big-title-text"></div><div id="big-title-sub"></div></div>
     <div id="big-title-actionbar"></div>
@@ -1927,13 +1990,13 @@
     <div id="title-screen">
         <div id="title-bg" aria-hidden="true"></div>
         <div id="title-panel">
-            <p id="title-splash">Chạy ngay trên trình duyệt!</p>
+            <p id="title-splash" data-i18n="title_splash">Chạy ngay trên trình duyệt!</p>
             <h1 id="game-title">MINECRAFT</h1>
-            <p id="title-sub">Web Edition · 1000 blocks · Địa Ngục &amp; The End</p>
+            <p id="title-sub" data-i18n="title_sub">Web Edition · 1000 blocks · Địa Ngục &amp; The End</p>
             <p id="title-brand">⚗️ by <b>hxn-lab</b></p>
-            <label for="username-input" id="username-label">Tên người chơi</label>
+            <label for="username-input" id="username-label" data-i18n="username_label">Tên người chơi</label>
             <input id="username-input" type="text" maxlength="16" placeholder="Steve_1234" autocomplete="off">
-            <p id="username-hint">3–16 ký tự, chỉ chữ/số/gạch dưới. Lưu trên máy của bạn — đây là tên hiển thị, không phải tài khoản Mojang/Microsoft.</p>
+            <p id="username-hint" data-i18n="username_hint">3–16 ký tự, chỉ chữ/số/gạch dưới. Lưu trên máy của bạn — đây là tên hiển thị, không phải tài khoản Mojang/Microsoft.</p>
             <div id="skin-picker"><span>Màu nhân vật:</span>
                 <button class="skin-option" data-color="#e74c3c" style="background:#e74c3c" aria-label="Đỏ"></button>
                 <button class="skin-option" data-color="#3498db" style="background:#3498db" aria-label="Xanh dương"></button>
@@ -1942,10 +2005,18 @@
                 <button class="skin-option" data-color="#1abc9c" style="background:#1abc9c" aria-label="Xanh ngọc"></button>
                 <button class="skin-option" data-color="#e67e22" style="background:#e67e22" aria-label="Cam"></button>
             </div>
-            <button id="btn-singleplayer" class="title-btn primary">▶ Chơi đơn</button>
-            <button id="btn-multiplayer" class="title-btn primary">👥 Chơi mạng</button>
-            <button id="btn-howto" class="title-btn small secondary">📖 Hướng dẫn</button>
-            <p id="title-note">Chơi mạng = vào phòng chung của máy chủ đang chạy trang này. Không có danh sách máy chủ.</p>
+            <!-- Vòng 17 (r17-final): chọn Steve/Alex + tải skin tùy chỉnh (PNG 64x64). -->
+            <div id="skin-model-picker"><span>Nhân vật:</span>
+                <button class="model-option" data-model="steve" aria-label="Steve">🧑 Steve</button>
+                <button class="model-option" data-model="alex" aria-label="Alex">👩 Alex</button>
+                <label class="skin-upload-label" title="Tải skin PNG 64x64 kiểu Minecraft">🖼 Tải skin <input id="skin-upload" type="file" accept="image/png,image/jpeg" style="display:none"></label>
+                <button class="model-option" id="skin-clear" type="button" title="Gỡ skin tùy chỉnh">✖ Gỡ skin</button>
+            </div>
+            <p id="skin-model-hint" data-i18n="skin_model_hint">Alex tay thon, tóc cam dài. Skin tùy chỉnh: ảnh PNG 64x64 kiểu Minecraft (vùng đầu ở góc trên-trái).</p>
+            <button id="btn-singleplayer" class="title-btn primary" data-i18n="btn_single">▶ Chơi đơn</button>
+            <button id="btn-multiplayer" class="title-btn primary" data-i18n="btn_multi">👥 Chơi mạng</button>
+            <button id="btn-howto" class="title-btn small secondary" data-i18n="btn_howto">📖 Hướng dẫn</button>
+            <p id="title-note" data-i18n="title_note">Chơi mạng = vào phòng chung của máy chủ đang chạy trang này. Không có danh sách máy chủ.</p>
         </div>
     </div>
     <!-- Vòng 17: màn hình tùy chọn tạo thế giới (như vanilla Create New World).
@@ -2024,19 +2095,30 @@
     </div>
     <div id="pause-menu" style="display:none">
         <div id="pause-panel">
-            <h2>⏸ Tạm dừng</h2>
-            <button id="btn-resume" class="title-btn primary">▶ Tiếp tục chơi</button>
-            <button id="btn-quit-to-title" class="title-btn danger">🏠 Quay lại menu chính</button>
+            <h2 id="pause-title" data-i18n="pause_title">⏸ Tạm dừng</h2>
+            <button id="btn-resume" class="title-btn primary" data-i18n="pause_resume">▶ Tiếp tục chơi</button>
+            <button id="btn-quit-to-title" class="title-btn danger" data-i18n="pause_quit">🏠 Quay lại menu chính</button>
             <button id="btn-pause-gamemode" class="title-btn secondary">🎨 Đổi chế độ chơi (Sáng tạo ⇄ Sinh tồn)</button>
             <button id="btn-pause-music" class="title-btn secondary">🎵 Nhạc nền: Bật</button>
-            <button id="btn-pause-fullscreen" class="title-btn secondary">⛶ Toàn màn hình</button>
+            <button id="btn-pause-fullscreen" class="title-btn secondary" data-i18n="pause_fullscreen">⛶ Toàn màn hình</button>
+            <button id="btn-pause-stats" class="title-btn secondary" data-i18n="pause_stats">📊 Thống kê</button>
+            <button id="btn-pause-settings" class="title-btn secondary" data-i18n="pause_settings">⚙️ Cài đặt</button>
             <div id="comfort-settings" style="text-align:left; margin: 16px auto 0; padding: 12px 14px; background: #e8e8e8; border: 2px solid #888; border-radius: 6px; font-size: 14px; line-height: 1.9; max-width: 340px;">
                 <b>⚙️ Cài đặt thoải mái (chống mỏi mắt / chóng mặt)</b><br>
                 <label><input type="checkbox" id="set-headbob"> Lắc đầu khi đi</label><br>
                 <label><input type="checkbox" id="set-flashes"> Chớp sáng mạnh (sét / bị đánh / nổ)</label><br>
                 <label><input type="checkbox" id="set-shake"> Rung màn hình khi bị đánh/nổ</label><br>
                 <label><input type="checkbox" id="set-calm"> Màu dịu hơn (giảm chói)</label><br>
-                <label>Góc nhìn (FOV): <input type="range" id="set-fov" min="60" max="85" step="1" style="width:120px; vertical-align:middle;"> <span id="set-fov-val"></span></label>
+                <label>Góc nhìn (FOV): <input type="range" id="set-fov" min="60" max="85" step="1" style="width:120px; vertical-align:middle;"> <span id="set-fov-val"></span></label><br>
+                <b>🏆 Bảng điểm (bên phải màn hình)</b><br>
+                <label><input type="checkbox" id="set-scoreboard-show" checked> Hiện bảng điểm</label><br>
+                <label>Mục tiêu chính: <select id="set-scoreboard-obj">
+                    <option value="kills">⚔️ Số mob đã hạ</option>
+                    <option value="deaths">💀 Số lần chết</option>
+                    <option value="playtime">⏱ Thời gian chơi</option>
+                    <option value="blocks">⛏ Block đã phá</option>
+                    <option value="trades">🤝 Lần trao đổi</option>
+                </select></label>
             </div>
             <p id="pause-brand">⚗️ <b>hxn-lab</b></p>
         </div>
@@ -2105,6 +2187,48 @@
                 markSkin(b.dataset.color);
             });
         });
+        // Vòng 17 (r17-final): SPLASH xoay — mỗi lần mở game hiện 1 câu ngẫu nhiên (kiểu vanilla).
+        var SPLASHES = ['Chạy ngay trên trình duyệt!', '100% khối vuông!', 'Đào đi, đừng ngại!', 'Creeper nổ tung!', 'Kim cương ở dưới sâu!', 'Đừng đào thẳng xuống!', 'Rồng Ender đang chờ!', 'Xây nhà thật to!', 'Đêm xuống, quái ra!', 'Nấu ăn cho no bụng!', 'Cưỡi ngựa phi khắp map!', 'Đi mine thôi!', 'TNT là bạn, không phải thù!', 'Bơi cùng cá heo!', 'Làng có dân làng mới!', 'Thử thách The End!', 'Đốt đuốc lên nào!', 'Sắt, vàng, kim cương!', 'Chế tạo đủ thứ!', 'Phiêu lưu không giới hạn!', 'Trồng lúa, nuôi gà!', 'Đánh boss Wither!', 'Ngủ một giấc an lành!', 'Đừng để zombie cắn!', 'Câu cá thư giãn!', 'Bay bằng Elytra!', 'Lên Nether lấy đồ!', 'Băng qua sa mạc!', 'Tìm kho báu chôn giấu!', 'Chăn cừu lấy len!', 'Ngư dân bán cá ngon!', 'Dân làng ngốc không bán gì!', 'Thương nhân lang thang tới rồi!', 'Rùa đẻ trứng trên biển!', 'Ong bay đi thụ phấn!', 'Tuyết rơi trắng xóa!', 'Mưa làm đầy vạc!', 'Uống chai điềm gở nào!', 'Lên cấp, mở món mới!', 'Trao đổi với dân làng!', 'Anh hùng của làng!', 'Chữa zombie thành dân làng!', 'Bản đồ kho báu!', 'Đào hầm sâu hơn nữa!', 'Xây cầu qua sông!', 'Thả diều... à nhầm, thả pháo hoa!', 'Đi đâu cũng có quái!', '1000 block đang chờ!'];
+        var splashEl = document.getElementById('title-splash');
+        if (splashEl) splashEl.textContent = SPLASHES[Math.floor(Math.random() * SPLASHES.length)];
+        // Vòng 17 (r17-final): chọn Steve/Alex + tải skin tùy chỉnh.
+        var savedModel = null;
+        try { savedModel = localStorage.getItem('mc_skin_model') || 'steve'; } catch (e) {}
+        function markModel(m) {
+            document.querySelectorAll('.model-option[data-model]').forEach(function (b) { b.classList.toggle('selected', b.dataset.model === m); });
+        }
+        markModel(savedModel || 'steve');
+        document.querySelectorAll('.model-option[data-model]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                try { localStorage.setItem('mc_skin_model', b.dataset.model); } catch (e) {}
+                if (typeof setSkinModel === 'function') setSkinModel(b.dataset.model);
+                markModel(b.dataset.model);
+            });
+        });
+        var up = document.getElementById('skin-upload');
+        if (up) up.addEventListener('change', function () {
+            var f = up.files && up.files[0];
+            if (!f) return;
+            var rd = new FileReader();
+            rd.onload = function () {
+                if (typeof setCustomSkin === 'function') setCustomSkin(rd.result);
+                else { try { localStorage.setItem('mc_skin_custom', rd.result); } catch (e) {} }
+            };
+            rd.readAsDataURL(f);
+        });
+        var clr = document.getElementById('skin-clear');
+        if (clr) clr.addEventListener('click', function () { if (typeof clearCustomSkin === 'function') clearCustomSkin(); });
+        // Vòng 17 (r17-final): bật/tắt + đổi mục tiêu bảng điểm (menu Tạm dừng).
+        var sbShow = document.getElementById('set-scoreboard-show');
+        if (sbShow) {
+            try { sbShow.checked = localStorage.getItem('mc_scoreboard_show') !== '0'; } catch (e) {}
+            sbShow.addEventListener('change', function () { if (typeof setScoreboardVisible === 'function') setScoreboardVisible(sbShow.checked); });
+        }
+        var sbObj = document.getElementById('set-scoreboard-obj');
+        if (sbObj) {
+            try { sbObj.value = localStorage.getItem('mc_scoreboard_obj') || 'kills'; } catch (e) {}
+            sbObj.addEventListener('change', function () { if (typeof setScoreboardObjective === 'function') setScoreboardObjective(sbObj.value); });
+        }
         function validName() {
             var v = input ? input.value.trim() : '';
             if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) {
@@ -2142,6 +2266,10 @@
         if (mb) mb.addEventListener('click', function () { toggleBackgroundMusic(); });
         var fsb = document.getElementById('btn-pause-fullscreen');
         if (fsb) fsb.addEventListener('click', function () { toggleFullscreen(); });
+        var stb = document.getElementById('btn-pause-stats');
+        if (stb) stb.addEventListener('click', function () { openStatsPanel('general'); });
+        var setb = document.getElementById('btn-pause-settings');
+        if (setb) setb.addEventListener('click', function () { openSettingsPanel(); });
     })();
     </script>
 </body>
