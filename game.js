@@ -22932,7 +22932,31 @@ const V17_SMELT_EXTRA = [
     { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, xp: 0.1, kinds: ["smelting"] },
     { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE, xp: 0.1, kinds: ["smelting"] },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.SMOOTH_STONE, xp: 0.1, kinds: ["smelting"] },
-    { input: BLOCK_TYPES.WET_SPONGE, output: BLOCK_TYPES.SPONGE, xp: 0.15, kinds: ["smelting"] }
+    { input: BLOCK_TYPES.WET_SPONGE, output: BLOCK_TYPES.SPONGE, xp: 0.15, kinds: ["smelting"] },
+    // Vòng 17 (r17-shapefix): +20 đầu vào vanilla còn thiếu — đá phiến
+    // nứt (lò thường), gỗ sồi nhạt/dương/thân crimson-warped + 12 loại
+    // gỗ đã lột vỏ nung ra than củi. Đất sét -> đất nung KHÔNG thêm được
+    // (1 input chỉ có 1 output, game đã dùng CLAY -> brick).
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE, xp: 0.1, kinds: ["smelting","blasting"] },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.CRACKED_DEEPSLATE_BRICKS, xp: 0.1, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.CRACKED_DEEPSLATE_TILES, xp: 0.1, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.CRACKED_POLISHED_BLACKSTONE_BRICKS, xp: 0.1, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.PALE_OAK_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.POPLAR_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.CRIMSON_STEM, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.WARPED_STEM, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_OAK_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_SPRUCE_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_BIRCH_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_JUNGLE_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_ACACIA_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_DARK_OAK_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_MANGROVE_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_CHERRY_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_CRIMSON_STEM, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_WARPED_STEM, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_PALE_OAK_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_POPLAR_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
 ];
 const V17_SMELT_KIND = {};
 for (const s of V17_SMELT_EXTRA) { SMELT_RECIPES[s.input] = s.output; V17_SMELT_KIND[s.input] = s.kinds; if (s.xp) SMELT_XP[s.output] = s.xp; }
@@ -23058,7 +23082,195 @@ const V17_STONECUTTING = [
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_SLAB, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER, count: 1 }
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER, count: 1 },
+    // Vòng 17 (r17-shapefix): +184 cặp cắt vanilla Java 26.3 còn thiếu
+    // (đá phiến đa nấc, tuff, sa thạch, đồng oxy hóa/sáp, chu sa, calcite,
+    // gạch...). Đối chiếu metabot.gg (351 cặp); 65 cặp còn lại thiếu block
+    // (bê tông tấm/cầu thang 32, họ lưu huỳnh 22, chu sa bóng 11).
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_WALL, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_WALL, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.CHISELED_DEEPSLATE, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_WALL, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_WALL, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.CHISELED_TUFF, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CUT_SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CUT_RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.PRISMARINE_BRICKS, output: BLOCK_TYPES.PRISMARINE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.PRISMARINE_BRICKS, output: BLOCK_TYPES.PRISMARINE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.DARK_PRISMARINE, output: BLOCK_TYPES.DARK_PRISMARINE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DARK_PRISMARINE, output: BLOCK_TYPES.DARK_PRISMARINE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_PILLAR, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_QUARTZ, output: BLOCK_TYPES.SMOOTH_QUARTZ_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_QUARTZ, output: BLOCK_TYPES.SMOOTH_QUARTZ_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.CHISELED_POLISHED_BLACKSTONE, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.CHISELED_RESIN_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_STONE, output: BLOCK_TYPES.SMOOTH_STONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_WALL, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CHISELED_CINNABAR, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_WALL, count: 1 },
+    { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_WALL, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CHISELED_COPPER, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_GRATE, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CHISELED_COPPER, count: 1 },
 ];
 
 // Bàn rèn (rút gọn theo game: không cần smithing template — game chưa có template):
@@ -23149,7 +23361,37 @@ const V17_SHAPES_EXTRA = {
     "netherite_boots": { shape: ["# #","# #"], keys: { "#": "netherite_ingot" } },
     // Vòng 17 (A5): chùy + quả cầu gió (công thức vanilla).
     "mace": { shape: ["#","B"], keys: { "#": "heavy_core", "B": "breeze_rod" } },
-    "wind_charge": { shapeless: true }
+    "wind_charge": { shapeless: true },
+    // Vòng 17 (r17-shapefix): 37 công thức cũ còn thiếu shape/shapeless.
+    // Xe mỏ: vật chở ở trên, xe ở dưới (vanilla). Tên trên gậy: chéo
+    // (vanilla). Tên quang phổ / kính nhuộm: theo đúng số nguyên liệu
+    // game dùng (4 tên + 1 bụi / 4 mảnh + 1 kính — ngược vanilla).
+    "chest_minecart": { shape: ["#","M"], keys: { "#": BLOCK_TYPES.CHEST, "M": "minecart" } },
+    "furnace_minecart": { shape: ["#","M"], keys: { "#": BLOCK_TYPES.FURNACE, "M": "minecart" } },
+    "hopper_minecart": { shape: ["#","M"], keys: { "#": BLOCK_TYPES.HOPPER, "M": "minecart" } },
+    "tnt_minecart": { shape: ["#","M"], keys: { "#": BLOCK_TYPES.TNT, "M": "minecart" } },
+    "carrot_on_a_stick": { shape: ["# "," X"], keys: { "#": "fishing_rod", "X": "carrot" } },
+    "warped_fungus_on_a_stick": { shape: ["# "," X"], keys: { "#": "fishing_rod", "X": BLOCK_TYPES.WARPED_FUNGUS } },
+    "spectral_arrow": { shape: [" # ","#X#"," # "], keys: { "#": "arrow", "X": "glowstone_dust" } },
+    "tinted_glass": { shape: [" # ","#X#"," # "], keys: { "#": "amethyst_shard", "X": BLOCK_TYPES.GLASS } },
+    "bundle": { shape: ["SRS","R R","RRR"], keys: { "S": "string", "R": "rabbit_hide" } },
+    "mannequin": { shape: ["X","#"], keys: { "X": BLOCK_TYPES.CARVED_PUMPKIN, "#": BLOCK_TYPES.ARMOR_STAND } },
+    // Không hình dạng (vanilla shapeless hoặc 1 nguyên liệu / tự chế).
+    "rabbit_stew": { shapeless: true }, "suspicious_stew": { shapeless: true },
+    "melon_slice_9": { shapeless: true }, "melon_seeds": { shapeless: true },
+    "pumpkin_seeds": { shapeless: true }, "beetroot_seeds": { shapeless: true },
+    "flower_banner_pattern": { shapeless: true }, "creeper_banner_pattern": { shapeless: true },
+    "skull_banner_pattern": { shapeless: true }, "mojang_banner_pattern": { shapeless: true },
+    "piglin_banner_pattern": { shapeless: true }, "flow_banner_pattern": { shapeless: true },
+    "guster_banner_pattern": { shapeless: true }, "field_masoned_banner_pattern": { shapeless: true },
+    "bordure_indented_banner_pattern": { shapeless: true },
+    "tipped_arrow": { shapeless: true }, "fire_charge": { shapeless: true },
+    "golden_dandelion": { shapeless: true }, "gunpowder_sulfur": { shapeless: true },
+    "template_dup_netherite": { shapeless: true }, "redstone_wire": { shapeless: true },
+    "bamboo_planks": { shapeless: true }, "poplar_planks": { shapeless: true },
+    "wolf_armor": { shapeless: true },
+    "waxed_exposed_copper": { shapeless: true }, "waxed_weathered_copper": { shapeless: true },
+    "waxed_oxidized_copper": { shapeless: true }
 };
 for (const [id, s] of Object.entries(V17_SHAPES_EXTRA)) {
     const r = CRAFTING_RECIPES.find(x => x.id === id);
@@ -23319,7 +23561,13 @@ function renderCraftingUI() {
             const button = card.querySelector('.recipe-craft');
             button.addEventListener('click', (e) => {
                 e.stopPropagation();
-                craftRecipe(recipe.id);
+                // Vòng 17 (r17-shapefix): mở qua bàn chế tạo thì nút này
+                // PHẢI đi qua lưới 3x3 (xếp đúng hình rồi chế từ lưới) —
+                // bản cũ gọi thẳng craftRecipe chỉ đếm tổng nguyên liệu
+                // nên đặt lung tung vẫn chế được. Chế tạo nhanh 2x2
+                // (không qua bàn) giữ kiểu đếm như đã chấp nhận.
+                if (craftingViaTable) craftRecipeViaGrid(recipe.id);
+                else craftRecipe(recipe.id);
             });
             // Vòng 17: bấm vào THẺ công thức (không phải nút Chế tạo) thì tự
             // xếp nguyên liệu đúng ô trên lưới 3x3 (chỉ khi mở qua bàn).
@@ -23421,6 +23669,21 @@ function craftRecipe(recipeId) {
     return true;
 }
 
+// Vòng 17 (r17-shapefix): chế tạo qua bàn — xếp đúng hình lên lưới 3x3
+// (trả đồ cũ trong lưới về kho như sách công thức vanilla) rồi chế từ
+// lưới; lưới là nguồn chân lý duy nhất cho hình dạng. Nút "Chế tạo" ở
+// bàn gọi hàm này thay cho craftRecipe (chỉ đếm tổng nguyên liệu).
+function craftRecipeViaGrid(recipeId) {
+    const recipe = CRAFTING_RECIPES.find(r => r.id === recipeId);
+    if (!recipe) return false;
+    autofillCraft3x3(recipe, true);
+    if (!craft3x3Result || craft3x3Result.recipe.id !== recipe.id) {
+        showNotice('Không đủ nguyên liệu để xếp đúng hình công thức này.');
+        return false;
+    }
+    return craft3x3Craft(1);
+}
+
 let craftingViaTable = false; // true = mở từ bàn chế tạo (đủ công thức); false = chế tạo nhanh (chỉ công thức cơ bản)
 function openCrafting(viaTable = false) {
     if (isDead) return;
@@ -23502,7 +23765,9 @@ function matchCraft3x3() {
             for (let y = 0; y < 3 && ok; y++) for (let x = 0; x < 3 && ok; x++) {
                 const py = y - oy, px = x - ox;
                 const cell = cells[y * 3 + x];
-                if (py < 0 || py >= h || px < 0 || px >= w || r.shape[py][px] === ' ') {
+                // Vòng 17 (r17-shapefix): ký tự thiếu ở hàng ngắn (hình
+                // lệch hàng) cũng tính là ô trống như khoảng trắng.
+                if (py < 0 || py >= h || px < 0 || px >= w || r.shape[py][px] === undefined || r.shape[py][px] === ' ') {
                     if (cell) ok = false; // ô ngoài hình dạng phải trống
                     continue;
                 }
@@ -23519,19 +23784,36 @@ function matchCraft3x3() {
     for (const c of cells) if (c) counts.set(c.id, (counts.get(c.id) || 0) + c.count);
     for (const r of CRAFTING_RECIPES) {
         if (r.shape) continue;
-        let ok = true, times = Infinity, used = 0;
-        for (const [type, need] of r.ingredients) {
-            const ids = Array.isArray(type) ? type : [type];
-            let have = 0;
-            for (const id of ids) have += counts.get(id) || 0;
-            if (have < need) { ok = false; break; }
-            times = Math.min(times, Math.floor(have / need));
-            used += need;
-        }
-        if (!ok) continue;
+        // Vòng 17 (r17-shapefix): mô phỏng chế từng lần trên bản sao số
+        // đếm — nguyên liệu lựa chọn dùng chung không được đếm trùng.
+        // Bản cũ tính times theo từng nguyên liệu riêng rồi yêu cầu tổng
+        // lưới đúng bằng 1 lần chế: vừa khớp ảo (2 nguyên liệu chung 1
+        // kho, times tính gấp đôi) vừa chặn chế nhiều lần.
+        const perCraft = r.ingredients.reduce((s, [, need]) => s + need, 0);
+        if (perCraft <= 0) continue;
         let total = 0; for (const n of counts.values()) total += n;
-        if (total !== used) continue;
-        if (times !== Infinity && times > 0) return { recipe: r, times, ox: -1, oy: -1 };
+        if (total % perCraft !== 0) continue;
+        const maxTimes = Math.floor(total / perCraft);
+        let times = 0;
+        const rem = new Map(counts);
+        outer: for (let k = 0; k < maxTimes; k++) {
+            for (const [type, need] of r.ingredients) {
+                const ids = Array.isArray(type) ? type : [type];
+                let left = need;
+                for (const id of ids) {
+                    if (left <= 0) break;
+                    const avail = rem.get(id) || 0;
+                    const use = Math.min(left, avail);
+                    if (use > 0) { rem.set(id, avail - use); left -= use; }
+                }
+                if (left > 0) break outer;
+            }
+            times++;
+        }
+        if (times <= 0) continue;
+        let leftover = 0; for (const n of rem.values()) leftover += n;
+        if (leftover !== 0) continue; // còn đồ thừa không thuộc công thức
+        return { recipe: r, times, ox: -1, oy: -1 };
     }
     return null;
 }
@@ -23579,7 +23861,7 @@ function craft3x3ReturnAll() {
 function craft3x3Give(r, n) {
     // Cho kết quả như craftRecipe (đồ ăn vào foodInventory, block/vật liệu
     // vào sổ cái, dụng cụ vào ô hotbar đang chọn).
-    const isSingleTool = !!SPECIAL_ITEMS[r.result] && (new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor']).has(SPECIAL_ITEMS[r.result].kind) || r.result === 'lighter');
+    const isSingleTool = !!SPECIAL_ITEMS[r.result] && (new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor', 'mace', 'spear', 'trident', 'crossbow']).has(SPECIAL_ITEMS[r.result].kind) || r.result === 'lighter');
     const giveN = isSingleTool ? 1 : n;
     if (r.unlock) {
         unlockedCraftables.add(r.result);
@@ -23600,7 +23882,7 @@ function craft3x3Craft(wantTimes) {
     const m = craft3x3Result;
     if (!m) return false;
     const r = m.recipe;
-    const isSingleTool = !!SPECIAL_ITEMS[r.result] && (new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor']).has(SPECIAL_ITEMS[r.result].kind) || r.result === 'lighter');
+    const isSingleTool = !!SPECIAL_ITEMS[r.result] && (new Set(['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'bow', 'shears', 'fishing_rod', 'flint_and_steel', 'bucket', 'armor', 'mace', 'spear', 'trident', 'crossbow']).has(SPECIAL_ITEMS[r.result].kind) || r.result === 'lighter');
     const ownsIt = !BLOCK_DEFS[r.result] && (hotbarSlots.includes(r.result) || offhandItem === r.result);
     if (isSingleTool && ownsIt && r.result !== SPECIAL_ITEMS.eye_of_ender.id) { showNotice(`${r.name} bạn đã có rồi.`); return false; }
     const n = isSingleTool ? 1 : Math.min(wantTimes || 1, m.times);
@@ -23614,6 +23896,11 @@ function craft3x3Craft(wantTimes) {
             if (cell.count <= 0) craft3x3Grid[(y + m.oy) * 3 + (x + m.ox)] = null;
         }
     } else {
+        // Vòng 17 (r17-shapefix): chụp lưới trước khi trừ — nếu trừ dở
+        // mới phát hiện thiếu (nguyên liệu lựa chọn dùng chung) thì trả
+        // lưới về như cũ, không để mất đồ.
+        const snapshot = craft3x3Grid.map(c => c ? { ...c } : null);
+        let failed = false;
         for (const [type, need] of r.ingredients) {
             const ids = Array.isArray(type) ? type : [type];
             let left = need * n;
@@ -23621,10 +23908,17 @@ function craft3x3Craft(wantTimes) {
                 const c = craft3x3Grid[i];
                 if (c && ids.includes(c.id)) { const take = Math.min(left, c.count); c.count -= take; left -= take; if (c.count <= 0) craft3x3Grid[i] = null; }
             }
-            if (left > 0) return false;
+            if (left > 0) { failed = true; break; }
         }
+        if (failed) { craft3x3Grid = snapshot; return false; }
     }
     craft3x3Give(r, n);
+    // Vòng 17 (r17-shapefix): ghi lại để Crafter dùng lại + thống kê như
+    // craftRecipe (bản cũ chế từ lưới không ghi gì cả).
+    lastCraftedRecipeId = r.id;
+    if (gameMode !== 'creative') obtainedItems.add(r.result);
+    checkInventoryAdvancements();
+    bumpStatMap(playerStats.itemsCrafted, r.result, (r.count || (r.result === BLOCK_TYPES.TORCH ? 4 : 1)) * n);
     playSound('craft');
     showNotice(`Đã chế tạo ${r.name} x${(r.count || 1) * n}!`);
     craft3x3Result = matchCraft3x3();
@@ -23667,7 +23961,8 @@ function craft3x3ClickChip(id, e) {
     renderCraft3x3();
 }
 // Bấm vào thẻ công thức trong sách công thức: tự xếp nguyên liệu đúng ô.
-function autofillCraft3x3(recipe) {
+// silent = true khi nút "Chế tạo" gọi (nó tự chế luôn, không cần báo xếp).
+function autofillCraft3x3(recipe, silent) {
     if (!craftingViaTable) return;
     craft3x3ReturnAll();
     let ok = true;
@@ -23710,6 +24005,7 @@ function autofillCraft3x3(recipe) {
     }
     craft3x3Result = matchCraft3x3();
     renderCraft3x3();
+    if (silent) return;
     if (!ok) showNotice('Không đủ nguyên liệu để xếp đủ công thức — đã xếp phần có sẵn.');
     else if (craft3x3Result) showNotice(`Đã xếp ${recipe.name} lên lưới 3x3 — bấm vào kết quả để chế tạo.`);
 }
