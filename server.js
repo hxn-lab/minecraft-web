@@ -646,16 +646,29 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         broadcastChat(`${t.name} đã bị kick (${reason}).`);
         adminLog(`${adminSender.name} kick ${t.name} (#${t.id}): ${reason}`);
     } else if (cmd === 'ban') {
-        const t = target(1);
-        if (!t) return;
-        if (t.id === adminSender.id) { denyAdmin(ws, 'Không thể ban chính mình.'); return; }
-        bannedNames.add(t.name.toLowerCase());
-        if (t.ws && t.ws.readyState === WebSocket.OPEN) {
-            t.ws.send(JSON.stringify({ type: 'banned', reason: 'Bị admin ban' }));
-            setTimeout(() => { try { t.ws.close(); } catch (e) {} }, 150);
+        
+        
+        const arg = String(parts[1] || '').trim();
+        if (!arg) { denyAdmin(ws, 'Dùng: /ban <tên hoặc #id>'); return; }
+        if (arg.toLowerCase() === adminSender.name.toLowerCase()) { denyAdmin(ws, 'Không thể ban chính mình.'); return; }
+        const r = resolvePlayer(arg);
+        if (!r.error && r.player) {
+            const t = r.player;
+            if (t.id === adminSender.id) { denyAdmin(ws, 'Không thể ban chính mình.'); return; }
+            bannedNames.add(t.name.toLowerCase());
+            if (t.ws && t.ws.readyState === WebSocket.OPEN) {
+                t.ws.send(JSON.stringify({ type: 'banned', reason: 'Bị admin ban' }));
+                setTimeout(() => { try { t.ws.close(); } catch (e) {} }, 150);
+            }
+            broadcastChat(`${t.name} đã bị ban khỏi server.`);
+            adminLog(`${adminSender.name} ban ${t.name} (#${t.id})`);
+        } else if (/^#?\d+$/.test(arg)) {
+            denyAdmin(ws, r.error || `Không có người chơi nào có id ${arg}.`);
+        } else {
+            bannedNames.add(arg.toLowerCase());
+            broadcastChat(`${arg} đã bị ban khỏi server.`);
+            adminLog(`${adminSender.name} ban ${arg} (offline)`);
         }
-        broadcastChat(`${t.name} đã bị ban khỏi server.`);
-        adminLog(`${adminSender.name} ban ${t.name} (#${t.id})`);
     } else if (cmd === 'pardon') {
         let name = String(parts[1] || '').toLowerCase();
         if (!name) { denyAdmin(ws, 'Dùng: /pardon <tên>'); return; }
@@ -1462,6 +1475,25 @@ function scheduleRespawn(targetPlayer) {
     }, 2500);
 }
 
+
+
+
+
+function serverArmorReduction(p, damage) {
+    const pts = Number(p.armorPts) || 0, tough = Number(p.armorTough) || 0;
+    if (pts <= 0) return 0;
+    const eff = Math.max(pts / 5, pts - damage / (2 + tough / 4));
+    return Math.min(20, eff) / 25;
+}
+function serverEpfReduction(p, kind) {
+    const epf = kind === 'blast' ? (Number(p.epfBlast) || 0) : (Number(p.epfGen) || 0);
+    return Math.min(20, epf) * 0.04;
+}
+function reduceDamageByArmor(p, damage, kind) {
+    let d = Math.max(0, Math.round(damage * (1 - serverArmorReduction(p, damage))));
+    d = Math.max(0, Math.round(d * (1 - serverEpfReduction(p, kind))));
+    return d;
+}
 function damagePlayer(targetPlayer, damage, knockbackX, knockbackZ, attackerId, attackerName) {
     targetPlayer.hp = Math.max(0, targetPlayer.hp - damage);
     const isDead = targetPlayer.hp <= 0;
@@ -1651,6 +1683,11 @@ wss.on('connection', (ws) => {
 
             if (![x, y, z, yaw, pitch].every(Number.isFinite)) return;
             if (x < -1000000 || x > 1000000 || z < -1000000 || z > 1000000 || y < -128 || y > 512) return;
+            
+            if (Number.isFinite(Number(data.armorPts))) player.armorPts = Math.max(0, Math.min(30, Number(data.armorPts)));
+            if (Number.isFinite(Number(data.armorTough))) player.armorTough = Math.max(0, Math.min(30, Number(data.armorTough)));
+            if (Number.isFinite(Number(data.epfGen))) player.epfGen = Math.max(0, Math.min(25, Number(data.epfGen)));
+            if (Number.isFinite(Number(data.epfBlast))) player.epfBlast = Math.max(0, Math.min(25, Number(data.epfBlast)));
 
             
             
@@ -1712,6 +1749,9 @@ wss.on('connection', (ws) => {
             if (!attacker || !targetPlayer) return;
             if (attacker.hp <= 0 || targetPlayer.hp <= 0) return;
             if (targetPlayer.id === attacker.id) return;
+            
+            
+            if (targetPlayer.gameMode === 'creative' || targetPlayer.gameMode === 'spectator') return;
 
             const now = Date.now();
             if (now - attacker.lastAttackAt < 250) return;
@@ -1727,7 +1767,10 @@ wss.on('connection', (ws) => {
             const knockbackX = Math.max(-1, Math.min(1, Number(data.knockbackX) || 0));
             const knockbackZ = Math.max(-1, Math.min(1, Number(data.knockbackZ) || 0));
             
-            const damage = Math.max(1, Math.min(PVP_MAX_DAMAGE, Math.round(Number(data.damage)) || 4));
+            
+            
+            let damage = Math.max(1, Math.min(PVP_MAX_DAMAGE, Math.round(Number(data.damage)) || 4));
+            damage = reduceDamageByArmor(targetPlayer, damage, 'generic');
             damagePlayer(targetPlayer, damage, knockbackX, knockbackZ, attacker.id, attacker.name);
         } else if (data.type === 'block_update') {
             const x = Math.round(Number(data.x));
@@ -1876,6 +1919,9 @@ wss.on('connection', (ws) => {
             for (const targetPlayer of players.values()) {
                 if (targetPlayer.hp <= 0) continue;
                 if ((targetPlayer.dimension || 'overworld') !== tntDim) continue; 
+                
+                
+                if (targetPlayer.gameMode === 'creative' || targetPlayer.gameMode === 'spectator') continue;
                 const dx = targetPlayer.x - x;
                 
                 
@@ -1886,7 +1932,10 @@ wss.on('connection', (ws) => {
 
                 
                 const impact = Math.max(0, 1 - dist / power);
-                const damage = Math.floor(((impact * impact + impact) / 2) * 7 * power + 1);
+                let damage = Math.floor(((impact * impact + impact) / 2) * 7 * power + 1);
+                
+                
+                damage = reduceDamageByArmor(targetPlayer, damage, 'blast');
                 const len = Math.hypot(dx, dz) || 1;
                 damagePlayer(targetPlayer, damage, dx / len, dz / len, 0, kindName);
             }

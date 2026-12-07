@@ -11361,7 +11361,8 @@ function sendNetwork(payload) {
 function flushMoveNow() {
     if (!socket || socket.readyState !== WebSocket.OPEN || isDead) return;
     lastNetSync = performance.now();
-    socket.send(JSON.stringify({ type: 'move', x: player.position.x, y: player.position.y, z: player.position.z, yaw: euler.y, pitch: euler.x, dimension: currentDimension }));
+    const _as = getArmorSyncStats(); 
+    socket.send(JSON.stringify({ type: 'move', x: player.position.x, y: player.position.y, z: player.position.z, yaw: euler.y, pitch: euler.x, dimension: currentDimension, armorPts: _as.armorPts, armorTough: _as.armorTough, epfGen: _as.epfGen, epfBlast: _as.epfBlast }));
 }
 
 function rememberDelta(delta) {
@@ -12124,6 +12125,9 @@ function doDeathToTitle() {
 
 
 function applyLocalExplosionDamage(x, y, z, power = 4, kindName = 'TNT') {
+    
+    
+    if (gameMode === 'creative' || gameMode === 'spectator') return;
     const dx = player.position.x - x;
     const dy = (player.position.y - PLAYER_HEIGHT) - y;
     const dz = player.position.z - z;
@@ -12135,11 +12139,35 @@ function applyLocalExplosionDamage(x, y, z, power = 4, kindName = 'TNT') {
     damage = Math.round(damage * (1 - getArmorReductionFor(damage))); 
     damage = Math.max(0, Math.round(damage * (1 - enchantProtectionFactor('blast')))); 
     
+    const res = getEffectLevel('resistance');
+    if (res > 0) damage = Math.max(0, Math.round(damage * (1 - 0.2 * res)));
+    
     if (player.velocity && dist > 0.01) {
         const k = impact * 12;
         player.velocity.x += (dx / dist) * k;
         player.velocity.z += (dz / dist) * k;
         player.velocity.y += Math.min(6, k * 0.55 + 2);
+    }
+    
+    if (absorptionHealth > 0 && damage > 0) {
+        const absorbed = Math.min(absorptionHealth, damage);
+        absorptionHealth -= absorbed;
+        damage -= absorbed;
+        renderHearts();
+        if (damage <= 0) return;
+    }
+    
+    if (damage > 0 && myHealth - damage <= 0 && offhandItem === 'totem') {
+        offhandItem = null;
+        updateOffhandUI();
+        myHealth = attrMaxHealth;
+        renderHearts();
+        triggerDamageFlash();
+        showNotice('✨ Totem bất tử đã cứu bạn! (Totem đã vỡ)');
+        playSound('totem');
+        spawnCommandParticles('totem', player.position.x, player.position.y + 1, player.position.z, 24);
+        unlockAdvancement('postmortal');
+        return;
     }
     myHealth = Math.max(0, myHealth - damage);
     renderHearts();
@@ -15340,6 +15368,21 @@ function getArmorPoints() {
     let pts = 0;
     for (const s of Object.values(armorSlots)) { if (s && SPECIAL_ITEMS[s]) pts += SPECIAL_ITEMS[s].armor || 0; }
     return pts;
+}
+
+
+
+function getArmorSyncStats() {
+    let tough = 0;
+    for (const s of Object.values(armorSlots)) {
+        if (s && SPECIAL_ITEMS[s]) tough += SPECIAL_ITEMS[s].toughness || 0;
+    }
+    return {
+        armorPts: getArmorPoints(),
+        armorTough: tough,
+        epfGen: enchantProtectionFactor('generic'),
+        epfBlast: enchantProtectionFactor('blast')
+    };
 }
 function getArmorDurability(slot) { return armorDurability[slot] || 0; }
 function equipArmor(item) {
@@ -30263,6 +30306,7 @@ function animate() {
 
         if (time - lastNetSync > 50 && socket && socket.readyState === WebSocket.OPEN && !isDead) {
             lastNetSync = time;
+            const _as = getArmorSyncStats(); 
             socket.send(JSON.stringify({
                 type: 'move',
                 x: player.position.x,
@@ -30270,7 +30314,11 @@ function animate() {
                 z: player.position.z,
                 yaw: euler.y,
                 pitch: euler.x,
-                dimension: currentDimension
+                dimension: currentDimension,
+                armorPts: _as.armorPts,
+                armorTough: _as.armorTough,
+                epfGen: _as.epfGen,
+                epfBlast: _as.epfBlast
             }));
         }
     } else {

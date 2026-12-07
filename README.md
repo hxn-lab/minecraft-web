@@ -18,7 +18,7 @@ Yêu cầu: Node.js (đã kèm sẵn thư viện `ws`, không cần `npm install
 
 1. Tải Node.js bản LTS ở [nodejs.org](https://nodejs.org/) (file `.msi`), cài như phần mềm bình thường, cứ bấm Next.
 2. Mở Command Prompt (gõ `cmd` ở Start), chạy `node -v` — nếu hiện số phiên bản là xong.
-3. Giải nén file zip của bản mới nhất (ví dụ `minecraft-v5.3.zip`).
+3. Giải nén file zip của bản mới nhất (ví dụ `minecraft-v5.4.zip`).
 4. Vào thư mục `minecraft` vừa giải nén, gõ `cmd` vào thanh địa chỉ của File Explorer rồi Enter (mở Command Prompt đúng thư mục đó).
 5. Chạy `npm start`, rồi mở trình duyệt vào `http://localhost:3000`.
 6. Muốn tắt server thì bấm `Ctrl + C` trong cửa sổ cmd đó.
@@ -67,7 +67,14 @@ Barrier, Command Block (impulse / repeating / chain), Light Block, Structure Blo
 
 ## Phiên bản
 
-Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.3 (Vòng 20 — Va chạm + Cho đồ mạng)**.
+Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.4 (Vòng 21 — Sát thương nổ + Giáp chơi mạng)**.
+
+### Có gì mới ở v5.4
+- **Người Sáng tạo / Khán giả bất tử với vụ nổ (đúng vanilla):** trước đây nổ TNT / giường Nether cạnh người Sáng tạo vẫn trừ máu, cả chơi đơn lẫn chơi mạng. Giờ Sáng tạo và Khán giả không mất máu vì nổ (cả TNT, giường, creeper, tinh thể End, cầu lửa ghast, mỏ neo).
+- **Giáp có tác dụng khi chơi mạng:** trước đây server trừ thẳng sát thương gốc khi nổ / đánh PvP nên mặc giáp kim cương vẫn mất máu như không mặc. Giờ máy người chơi gửi số liệu giáp lên server, server tính giảm sát thương đúng công thức vanilla (điểm giáp + độ cứng + phù phép Bảo vệ / Bảo vệ khỏi nổ): kiếm kim cương 7 máu đánh vào giáp kim cương đầy đủ chỉ còn ~2 máu.
+- **Vụ nổ chơi đơn tôn trọng Totem + Hấp thụ + Kháng cự:** Totem bất tử ở tay phụ cứu khỏi vụ nổ chí mạng, máu vàng (hấp thụ) chịu sát thương nổ trước, hiệu ứng Kháng cự giảm sát thương nổ.
+- **Lệnh `/ban` được cả khi người chơi đã thoát:** ban theo tên (đúng vanilla) — trước đây ban người đã thoát khỏi phòng thì báo 'Không tìm thấy người chơi'. Lệnh `/pardon` gỡ ban theo tên vốn đã làm được, giờ hai lệnh nhất quán.
+- **Hiệu năng:** tải chunk trung bình ~81ms (v5.3 ~93ms), không chậm đi sau các sửa trên.
 
 ### Có gì mới ở v5.3
 - **Va chạm người chơi sửa đúng luật thế giới (lỗi lớn):** trước đây va chạm tính theo ô vuông làm tròn xuống/lên, trong khi thế giới dùng làm tròn — người chơi đứng cạnh tường/thang bị tính là đang kẹt trong block, game tự "gỡ kẹt" bằng cách dịch chuyển lên trên (leo thang thành ra bị đẩy lên nóc tường, đứng trên đất phẳng cũng lơ lửng cao hơn mặt đất ~0,5 ô). Giờ đứng đúng mặt đất, leo thang mượt mà khi đi vào thang.
