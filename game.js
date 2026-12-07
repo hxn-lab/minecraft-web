@@ -13425,18 +13425,18 @@ function connectMultiplayer() {
                         updateHotbarUI();
                         showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${MATERIAL_DEFS[_g.id].name}!`);
                     } else if (_g && _g.kind === 'item' && SPECIAL_ITEMS[_g.id]) {
-                        const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-                        if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = _g.id; selectHotbarSlot(emptyIdx); }
+                        // Vòng 20: dùng chung giveOneToPlayer (hotbar -> kho 27 ô
+                        // -> rơi ra đất) — bản cũ chỉ thử hotbar, hotbar đầy
+                        // (vd: đang Sáng tạo, hotbar luôn 9/9) thì đồ biến mất
+                        // lặng lẽ dù thông báo vẫn nói đã cho.
+                        giveOneToPlayer(_g.id);
                         updateHotbarUI();
-                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${SPECIAL_ITEMS[_g.id].name}!`);
+                        showNotice(`🎁 Admin đã cho bạn 1x ${SPECIAL_ITEMS[_g.id].name}!`);
                     } else if (data.item && (MATERIAL_DEFS[data.item] || SPECIAL_ITEMS[data.item])) {
                         if (MATERIAL_DEFS[data.item]) addCraftingMaterial(data.item, data.amount);
-                        else {
-                            const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-                            if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = data.item; selectHotbarSlot(emptyIdx); }
-                        }
+                        else giveOneToPlayer(data.item); // Vòng 20: như trên, đừng nuốt đồ khi hotbar đầy
                         updateHotbarUI();
-                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${getItemDef(data.item).name}!`);
+                        showNotice(`🎁 Admin đã cho bạn ${MATERIAL_DEFS[data.item] ? data.amount : 1}x ${getItemDef(data.item).name}!`);
                     } else {
                         addCraftingMaterial(data.blockType, data.amount);
                         updateHotbarUI();
