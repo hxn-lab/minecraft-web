@@ -1568,6 +1568,10 @@ function isSolidBlock(type) {
     
     
     
+    if (type === BLOCK_TYPES.LADDER || type === BLOCK_TYPES.SCAFFOLDING) return false;
+    
+    
+    
     if (type !== BLOCK_TYPES.CACTUS && type !== BLOCK_TYPES.CHORUS_PLANT && type !== BLOCK_TYPES.CHORUS_FLOWER) {
         const fam = blockFam(type);
         if (fam === 'plant' || fam === 'crop' || fam === 'sapling') return false;
@@ -6288,14 +6292,62 @@ function attachMountRiders(animal) {
 
 function checkGolemAndWitherConstruction(px, py, pz, blockType) {
     
-    if (blockType === BLOCK_TYPES.PUMPKIN) {
+    
+    
+    
+    const isPumpkinHead = t => t === BLOCK_TYPES.PUMPKIN || t === BLOCK_TYPES.CARVED_PUMPKIN;
+    
+    
+    const tryIronGolem = (hx, hy, hz) => {
+        if (!isPumpkinHead(worldBlocks.get(getPosKey(hx, hy, hz)))) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 1, hz)) !== BLOCK_TYPES.IRON_BLOCK) return false;
+        for (const [dx, dz] of [[1, 0], [0, 1]]) {
+            if (worldBlocks.get(getPosKey(hx - dx, hy - 2, hz - dz)) === BLOCK_TYPES.IRON_BLOCK &&
+                worldBlocks.get(getPosKey(hx, hy - 2, hz)) === BLOCK_TYPES.IRON_BLOCK &&
+                worldBlocks.get(getPosKey(hx + dx, hy - 2, hz + dz)) === BLOCK_TYPES.IRON_BLOCK) {
+                removeBlockAt(hx, hy, hz); removeBlockAt(hx, hy - 1, hz);
+                removeBlockAt(hx - dx, hy - 2, hz - dz); removeBlockAt(hx, hy - 2, hz); removeBlockAt(hx + dx, hy - 2, hz + dz);
+                const g = spawnAnimal('iron_golem', hx + 0.5, hy - 1, hz + 0.5, true);
+                if (g) showNotice('🗿 Iron Golem đã sống dậy! (4 khối sắt chữ T + bí ngô)');
+                return true;
+            }
+        }
+        return false;
+    };
+    
+    const trySnowGolem = (hx, hy, hz) => {
+        if (!isPumpkinHead(worldBlocks.get(getPosKey(hx, hy, hz)))) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 1, hz)) !== BLOCK_TYPES.SNOW_BLOCK) return false;
+        if (worldBlocks.get(getPosKey(hx, hy - 2, hz)) !== BLOCK_TYPES.SNOW_BLOCK) return false;
+        removeBlockAt(hx, hy, hz); removeBlockAt(hx, hy - 1, hz); removeBlockAt(hx, hy - 2, hz);
+        const g = spawnAnimal('snow_golem', hx + 0.5, hy - 1, hz + 0.5, true);
+        if (g) showNotice('⛄ Snow Golem đã sống dậy! (2 khối tuyết + bí ngô)');
+        return true;
+    };
+    
+    if (isPumpkinHead(blockType)) {
         const below = worldBlocks.get(getPosKey(px, py - 1, pz));
         if (below === BLOCK_TYPES.COPPER_BLOCK) {
-            setBlockInternal(px, py, pz, 0); setBlockInternal(px, py - 1, pz, 0);
+            removeBlockAt(px, py, pz); removeBlockAt(px, py - 1, pz);
             const g = spawnAnimal('copper_golem', px + 0.5, py, pz + 0.5, true);
             if (g) showNotice('🤖 Golem đồng đã sống dậy! (bí ngô thường thay cho bí ngô khắc — game chưa có)');
             return;
         }
+        if (tryIronGolem(px, py, pz)) return;
+        if (trySnowGolem(px, py, pz)) return;
+    } else if (blockType === BLOCK_TYPES.IRON_BLOCK) {
+        
+        
+        if (tryIronGolem(px, py + 1, pz)) return;
+        if (tryIronGolem(px, py + 2, pz)) return;
+        if (tryIronGolem(px - 1, py + 2, pz)) return;
+        if (tryIronGolem(px + 1, py + 2, pz)) return;
+        if (tryIronGolem(px, py + 2, pz - 1)) return;
+        if (tryIronGolem(px, py + 2, pz + 1)) return;
+    } else if (blockType === BLOCK_TYPES.SNOW_BLOCK) {
+        
+        if (trySnowGolem(px, py + 1, pz)) return;
+        if (trySnowGolem(px, py + 2, pz)) return;
     }
     
     
@@ -14906,7 +14958,10 @@ function getTarget(includeLiquids = false) {
         }
     }
 
-    const blockHit = raycastBlocks(raycaster.ray, BLOCK_REACH, includeLiquids);
+    
+    
+    const blockReach = gameMode === 'creative' ? 5 : BLOCK_REACH;
+    const blockHit = raycastBlocks(raycaster.ray, blockReach, includeLiquids);
 
     const candidates = [];
     if (playerHit) {
@@ -17262,6 +17317,23 @@ function updateWalk(subDelta) {
     const forward = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
     const right = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
     const liquid = playerLiquidState();
+    
+    
+    const climbableAt19 = (bx, by, bz) => {
+        const t = worldBlocks.get(getPosKey(Math.floor(bx), Math.floor(by), Math.floor(bz)));
+        return t === BLOCK_TYPES.LADDER || t === BLOCK_TYPES.VINE || t === BLOCK_TYPES.TWISTING_VINES || t === BLOCK_TYPES.WEEPING_VINES || t === BLOCK_TYPES.SCAFFOLDING;
+    };
+    const feetY19 = player.position.y - PLAYER_HEIGHT;
+    const isClimbing = !liquid.inWater && !isFlying && !ridingEntity && (
+        climbableAt19(player.position.x, feetY19 - 1, player.position.z) ||
+        climbableAt19(player.position.x, feetY19 + 0.5, player.position.z) ||
+        climbableAt19(player.position.x, feetY19 + 1.2, player.position.z) ||
+        climbableAt19(player.position.x, player.position.y - 0.2, player.position.z));
+    
+    
+    
+    
+    const climbTopGrace = isClimbing && !climbableAt19(player.position.x, feetY19 + 0.5, player.position.z) && climbableAt19(player.position.x, feetY19 - 1, player.position.z);
     const feetBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT + 0.2, player.position.z);
     const groundBlock = blockAt(player.position.x, player.position.y - PLAYER_HEIGHT - 0.1, player.position.z);
     
@@ -17304,6 +17376,10 @@ function updateWalk(subDelta) {
     if (keyDown('left')) moveDir.x -= 1;
     if (keyDown('right')) moveDir.x += 1;
     moveDir.normalize();
+    
+    
+    
+    if (isClimbing && !climbTopGrace) moveDir.z = 0;
 
     const targetVelocityX = (forward.x * -moveDir.z + right.x * moveDir.x) * moveSpeed;
     const targetVelocityZ = (forward.z * -moveDir.z + right.z * moveDir.x) * moveSpeed;
@@ -17317,6 +17393,15 @@ function updateWalk(subDelta) {
         if (keyDown('jump')) player.velocity.y = Math.min(4.2, player.velocity.y + 26 * subDelta);
         if (keyDown('sneak')) player.velocity.y = Math.max(-3.5, player.velocity.y - 20 * subDelta);
         if (player.velocity.y < -3.5) player.velocity.y = -3.5;
+    } else if (isClimbing) {
+        
+        
+        
+        if (keyDown('jump') || keyDown('forward')) player.velocity.y = 2.5;
+        else if (keyDown('back')) player.velocity.y = -2;
+        else if (keyDown('sneak')) player.velocity.y = 0;
+        else player.velocity.y = Math.max(player.velocity.y - GRAVITY * 0.15 * subDelta, -0.5);
+        fallStartY = null;
     } else {
         if (keyDown('jump') && player.onGround) {
             playerStats.jumps++; 
@@ -21256,7 +21341,7 @@ function consumeOneFromPlayer(id) {
     if (SPECIAL_ITEMS[id]) {
         for (let i = 0; i < hotbarSlots.length; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; updateHotbarUI(); return true; }
         if (offhandItem === id) { offhandItem = null; updateOffhandUI(); return true; }
-        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id) { invSlots[i] = null; return true; }
+        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; return true; }
         return false;
     }
     if (getCraftingMaterialCount(id) <= 0) return false;
@@ -24486,6 +24571,10 @@ const V17_STONECUTTING = [
     { input: BLOCK_TYPES.CONCRETE_WHITE, output: BLOCK_TYPES.CONCRETE_WHITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CONCRETE_YELLOW, output: BLOCK_TYPES.CONCRETE_YELLOW_SLAB, count: 2 },
     { input: BLOCK_TYPES.CONCRETE_YELLOW, output: BLOCK_TYPES.CONCRETE_YELLOW_STAIRS, count: 1 },
+    
+    
+    { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_BRICKS, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.CHISELED_TUFF, count: 1 },
 ];
 
 ITEM_ORDER.push(BLOCK_TYPES.WOOL_SLAB, BLOCK_TYPES.WOOL_STAIRS, BLOCK_TYPES.ORANGE_WOOL_SLAB, BLOCK_TYPES.ORANGE_WOOL_STAIRS, BLOCK_TYPES.MAGENTA_WOOL_SLAB, BLOCK_TYPES.MAGENTA_WOOL_STAIRS, BLOCK_TYPES.LIGHT_BLUE_WOOL_SLAB, BLOCK_TYPES.LIGHT_BLUE_WOOL_STAIRS, BLOCK_TYPES.YELLOW_WOOL_SLAB, BLOCK_TYPES.YELLOW_WOOL_STAIRS, BLOCK_TYPES.LIME_WOOL_SLAB, BLOCK_TYPES.LIME_WOOL_STAIRS, BLOCK_TYPES.PINK_WOOL_SLAB, BLOCK_TYPES.PINK_WOOL_STAIRS, BLOCK_TYPES.GRAY_WOOL_SLAB, BLOCK_TYPES.GRAY_WOOL_STAIRS, BLOCK_TYPES.LIGHT_GRAY_WOOL_SLAB, BLOCK_TYPES.LIGHT_GRAY_WOOL_STAIRS, BLOCK_TYPES.CYAN_WOOL_SLAB, BLOCK_TYPES.CYAN_WOOL_STAIRS, BLOCK_TYPES.PURPLE_WOOL_SLAB, BLOCK_TYPES.PURPLE_WOOL_STAIRS, BLOCK_TYPES.BLUE_WOOL_SLAB, BLOCK_TYPES.BLUE_WOOL_STAIRS, BLOCK_TYPES.BROWN_WOOL_SLAB, BLOCK_TYPES.BROWN_WOOL_STAIRS, BLOCK_TYPES.GREEN_WOOL_SLAB, BLOCK_TYPES.GREEN_WOOL_STAIRS, BLOCK_TYPES.RED_WOOL_SLAB, BLOCK_TYPES.RED_WOOL_STAIRS, BLOCK_TYPES.BLACK_WOOL_SLAB, BLOCK_TYPES.BLACK_WOOL_STAIRS, BLOCK_TYPES.OAK_SHELF, BLOCK_TYPES.SPRUCE_SHELF, BLOCK_TYPES.BIRCH_SHELF, BLOCK_TYPES.JUNGLE_SHELF, BLOCK_TYPES.ACACIA_SHELF, BLOCK_TYPES.DARK_OAK_SHELF, BLOCK_TYPES.MANGROVE_SHELF, BLOCK_TYPES.CHERRY_SHELF, BLOCK_TYPES.PALE_OAK_SHELF, BLOCK_TYPES.POPLAR_SHELF, BLOCK_TYPES.BAMBOO_SHELF, BLOCK_TYPES.CRIMSON_SHELF, BLOCK_TYPES.WARPED_SHELF);
@@ -24648,14 +24737,14 @@ function countSpecialItemInInventory(id) {
     let n = 0;
     for (const s of hotbarSlots) if (s === id) n++;
     if (offhandItem === id) n++;
-    for (const s of (typeof invSlots !== 'undefined' ? invSlots : [])) if (s === id) n++;
+    for (const s of (typeof invSlots !== 'undefined' ? invSlots : [])) if (s === id || (s && s.id === id)) n++;
     return n;
 }
 function consumeSpecialItem(id, count) {
     let left = count;
     for (let i = 0; i < hotbarSlots.length && left > 0; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; left--; }
     if (left > 0 && offhandItem === id) { offhandItem = null; left--; updateOffhandUI(); }
-    if (left > 0 && typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length && left > 0; i++) if (invSlots[i] === id) { invSlots[i] = null; left--; }
+    if (left > 0 && typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length && left > 0; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; left--; }
     if (left <= 0) { selectHotbarSlot(selectedHotbarIndex); updateHotbarUI(); }
     return left <= 0;
 }
@@ -25047,7 +25136,7 @@ function craft3x3TakeFromStock(id) {
         if (countSpecialItemInInventory(id) <= 0) return null;
         for (let i = 0; i < hotbarSlots.length; i++) if (hotbarSlots[i] === id) { hotbarSlots[i] = null; updateHotbarUI(); return { id, count: 1 }; }
         if (offhandItem === id) { offhandItem = null; updateOffhandUI(); return { id, count: 1 }; }
-        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id) { invSlots[i] = null; return { id, count: 1 }; }
+        if (typeof invSlots !== 'undefined') for (let i = 0; i < invSlots.length; i++) if (invSlots[i] === id || (invSlots[i] && invSlots[i].id === id)) { invSlots[i] = null; return { id, count: 1 }; }
         return null;
     }
     if (getCraftingMaterialCount(id) <= 0) return null;
@@ -28490,11 +28579,21 @@ function executeLocalAdmin(cmd) {
             showNotice(`🎁 Đã cho bạn ${amt}x ${MATERIAL_DEFS[g.id].name}!`);
         } else if (g && g.kind === 'item' && SPECIAL_ITEMS[g.id]) {
             
+            
+            
+            
             const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-            if (emptyIdx < 0) { showNotice('⛔ Hotbar đã đầy — dọn 1 ô trống rồi /give lại.'); return; }
-            hotbarSlots[emptyIdx] = g.id;
-            selectHotbarSlot(emptyIdx);
-            showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name}!`);
+            if (emptyIdx >= 0) {
+                hotbarSlots[emptyIdx] = g.id;
+                selectHotbarSlot(emptyIdx);
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name}!`);
+            } else if (typeof invSlots !== 'undefined' && invSlots.findIndex(s => !s) >= 0) {
+                invSlots[invSlots.findIndex(s => !s)] = { id: g.id, count: 1 };
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name} (hotbar đầy — đã cất vào kho đồ, mở kho E để lấy${gameMode === 'creative' ? ' (đang Sáng tạo: chuyển sang Sinh tồn sẽ thấy)' : ''})!`);
+            } else {
+                spawnDrop(g.id, player.position.x, player.position.y + 0.5, player.position.z, 1);
+                showNotice(`🎁 Đã cho bạn 1x ${SPECIAL_ITEMS[g.id].name} (hotbar + kho đều đầy — đồ rơi ra đất)!`);
+            }
         } else showNotice('Vật phẩm không hợp lệ — dùng tên block (stone, barrier...), ID 1-1426, hoặc tên vật phẩm (spawn_egg_pig, enchanted_book_sharpness_3, potion_strength...).');
     } else if (c === 'heal') {
         myHealth = attrMaxHealth; hunger = MAX_HEALTH;

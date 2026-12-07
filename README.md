@@ -56,7 +56,14 @@ Barrier, Command Block (impulse / repeating / chain), Light Block, Structure Blo
 
 ## Phiên bản
 
-Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.1 (Vòng 18 — Hiệu năng + đồng bộ chơi mạng)**.
+Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.2 (Vòng 19 — Leo trèo + Golem + Stonecutter)**.
+
+### Có gì mới ở v5.2
+- **Leo trèo thang / dây leo / giàn giáo (như vanilla):** giữ W để leo lên, Shift đứng yên, không bấm gì thì trượt xuống chậm và không mất máu khi chạm đất.
+- **Dựng Golem bằng block:** 4 khối sắt xếp chữ T + bí ngô (thường hoặc khắc) → Iron Golem; 2 khối tuyết + bí ngô → Snow Golem (đặt bí ngô cuối hoặc đặt khối sắt/tuyết cuối đều được).
+- **Stonecutter thêm 2 cặp:** prismarine → gạch đá lăng kính, tuff_bricks → tuff chạm khắc (tổng 370 cặp; tổng công thức 2.034).
+- **Tầm với block đúng vanilla:** Sáng tạo 5, Sinh tồn 4.5 (trước đây 4.5 cả hai).
+- **Lệnh `/give` dụng cụ:** hotbar đầy thì cất vào kho 27 ô, kho đầy thì rơi ra đất (trước đây báo lỗi và không cho đồ); đồ đặc biệt trong kho 27 ô giờ được đếm/tiêu thụ đúng khi chế tạo.
 
 ### Có gì mới ở v5.1
 - **Hiệu năng khi vào game:** tải chunk nhanh hơn ~40% (từ ~166ms xuống ~93ms/chunk trên PC, ~137ms xuống ~84ms trên điện thoại), render distance tăng dần từ 2 thay vì tải ồ ạt, mesh chunk chia nhỏ theo từng khung hình, bóng chỉ đổ gần người chơi, có nút tắt đổ bóng trong Cài đặt.
