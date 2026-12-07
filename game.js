@@ -7,7 +7,20 @@ const BLOCK_SIZE = 1;
 const CHUNK_SIZE = 16;
 const TRAVEL_LIMIT = 2000; // Biên giới thế giới (vanilla có world border) — xem updateWorldBorder
 let RENDER_DISTANCE = 2; // khởi đầu 2 (25 chunk) cho nhẹ; FPS auto-scaler tăng lên 3 khi máy mượt
+// Vòng 18 (hiệu năng): vào game chỉ tải RD=2 (25 chunk) rồi mới mở rộng
+// dần lên mức người chơi đã chọn — 49 chunk dồn lúc mới vào là đợt đơ
+// dài nhất (đo: mỗi chunk 20-40ms trên máy thật, 49 khung đơ liên tiếp).
+let entryRampTarget = 0; // RD đích cần mở lên sau khi tải xong đợt đầu
+let entryRampAt = 0; // mốc bắt đầu chờ ổn định trước khi mở rộng
 const MAX_WORLD_HEIGHT = 128; // cao 128: mặt đất ~48, núi tới ~90, bedrock 0 — lòng đất sâu như Minecraft thật
+// Vòng 18 (hiệu năng): bảng sin hang động + lưới rebuild + danh sách mesh
+// dùng chung, tránh cấp phát lại mỗi chunk (mỗi chunk từng cấp ~200KB
+// mảng tạm → GC giật đúng lúc máy đang bận nhất).
+const CAVE_SIN_Y = (() => { const a = new Float64Array(MAX_WORLD_HEIGHT); for (let y = 0; y < MAX_WORLD_HEIGHT; y++) a[y] = Math.sin(y * 0.22 + 0.6); return a; })();
+const _caveSinXY = new Float64Array(CHUNK_SIZE * MAX_WORLD_HEIGHT);
+let _rebuildGrid = null; // Uint16Array(18*128*18) dùng lại mỗi lần rebuild
+const _rebuildListPool = []; // mảng số phẳng x,y,z,type dùng lại mỗi rebuild
+const _tintColorShared = new THREE.Color();
 const WATER_LEVEL = 44; // mực nước biển (mặt đất trung bình ~48)
 const GRAVITY = 28;
 const JUMP_FORCE = 8.4; // v^2/2g = 8.4^2/56 ≈ 1.25 block như vanilla (bản cũ 9.5 = nhảy 1.6 block)
@@ -2803,6 +2816,7 @@ function createOreTexture(baseColorHex, oreColorHex, noiseAmount = 0.2) {
 }
 
 const materials = {};
+const _materialByKey = new Map(); // Vòng 18: nhiều type dùng chung 1 material (cùng texture/tham số)
 function initMaterials() {
     if (materials[BLOCK_TYPES.GRASS]) return;
 
@@ -3081,7 +3095,7 @@ const ADVANCEMENTS = {
     tactical_fishing: { tab: 'husbandry', name: 'Tactical Fishing', desc: 'Bắt cá bằng xô, không cần cần câu.', icon: '🪣', parent: 'fishy_business', xp: 5 },
     when_the_squad_hops_into_town: { tab: 'husbandry', name: 'When the Squad Hops into Town', desc: 'Dắt đủ 3 giống Ếch bằng dây. ⏳ Chờ: game chưa có giống Ếch.', icon: '🐸', parent: 'bukkit_bukkit', xp: 5 },
     little_sniffs: { tab: 'husbandry', name: 'Little Sniffs', desc: 'Cho Snifflet ăn hạt Torchflower. ⏳ Chờ: game chưa có Snifflet/hạt Torchflower.', icon: '🌸', parent: 'smells_interesting', xp: 5 },
-    a_balanced_diet: { tab: 'husbandry', name: 'A Balanced Diet', desc: 'Ăn đủ 40 loại đồ ăn. (game có 16 loại)', icon: '🍽️', parent: 'a_seedy_place', xp: 100 },
+    a_balanced_diet: { tab: 'husbandry', name: 'A Balanced Diet', desc: 'Ăn đủ 40 loại đồ ăn.', icon: '🍽️', parent: 'a_seedy_place', xp: 100 },
     serious_dedication: { tab: 'husbandry', name: 'Serious Dedication', desc: 'Có được cuốc Netherite. ⏳ Chờ: game chưa có cuốc Netherite.', icon: '⛏️', parent: 'a_seedy_place', xp: 100 },
     wax_off: { tab: 'husbandry', name: 'Wax Off', desc: 'Cạo sáp khỏi khối đồng bằng rìu.', icon: '🪓', parent: 'wax_on', xp: 5 },
     the_cutest_predator: { tab: 'husbandry', name: 'The Cutest Predator', desc: 'Bắt Axolotl bằng xô.', icon: '🪣', parent: 'tactical_fishing', xp: 5 },
@@ -3427,8 +3441,13 @@ function getBlockMaterial(type) {
         const cacheKey = 'ore|' + baseHex + '|' + def.color;
         let tex = _genTexCache.get(cacheKey);
         if (!tex) { tex = createOreTexture(baseHex, def.color); _genTexCache.set(cacheKey, tex); }
-        const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
-        if ((def.color || '').toLowerCase() === '#e53935') mat.emissive = new THREE.Color(0x550000);
+        const matKey = 'ore|' + cacheKey + '|' + (!!(def.transparent)) + '|' + (def.opacity || 1) + '|' + ((def.color || '').toLowerCase() === '#e53935' ? 'em550000' : '');
+        let mat = _materialByKey.get(matKey);
+        if (!mat) {
+            mat = new THREE.MeshLambertMaterial({ map: tex, transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
+            if ((def.color || '').toLowerCase() === '#e53935') mat.emissive = new THREE.Color(0x550000);
+            _materialByKey.set(matKey, mat);
+        }
         materials[type] = mat;
         return mat;
     }
@@ -3454,9 +3473,18 @@ function getBlockMaterial(type) {
     let tex = _genTexCache.get(cacheKey);
     if (!tex) { tex = createPixelTexture(def.color, 0.15, pat); _genTexCache.set(cacheKey, tex); }
     const fam = BLOCK_FAM[type];
-    const mat = new THREE.MeshLambertMaterial({ map: tex,
-        transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
-    if (fam === 'light' || fam === 'lamp' || fam === 'candle') mat.emissive = new THREE.Color(def.color);
+    // Vòng 18: dedupe material theo (texture, trong suốt, độ mờ, phát sáng)
+    // — nhiều type (vd: các màu bê tông khác texture nên không chung, nhưng
+    // các biến thể đá/gỗ cùng pattern+màu thì chung) dùng chung 1 material
+    // để rebuildChunkMesh gom được thành ít InstancedMesh hơn.
+    const matKey = cacheKey + '|' + (!!(def.transparent)) + '|' + (def.opacity || 1) + '|' + ((fam === 'light' || fam === 'lamp' || fam === 'candle') ? def.color : '');
+    let mat = _materialByKey.get(matKey);
+    if (!mat) {
+        mat = new THREE.MeshLambertMaterial({ map: tex,
+            transparent: !!(def.transparent), opacity: def.opacity || 1, vertexColors: true });
+        if (fam === 'light' || fam === 'lamp' || fam === 'candle') mat.emissive = new THREE.Color(def.color);
+        _materialByKey.set(matKey, mat);
+    }
     materials[type] = mat;
     return mat;
 }
@@ -9012,6 +9040,20 @@ function fillStructureChest(x, y, z, lootKey, rng) {
         const amt = e[1] + Math.floor(rng() * (e[2] - e[1] + 1));
         store.set(e[0], (store.get(e[0]) || 0) + amt);
     }
+    // Vòng 17 (r17-structures2): ĐẢM BẢO rương luôn có ít nhất 2 món khác
+    // nhau — vòng while trên có thể dừng ở 1 món nếu rng toàn trượt tỉ lệ
+    // hoặc trùng món (đã thấy rương tàn tích biển chỉ có 2 ngọc lục).
+    for (const e of table) {
+        if (store.size >= 2) break;
+        if (!store.has(e[0])) store.set(e[0], e[1]);
+    }
+    // Vòng 17 (r17-structures2): pháo đài/bastion — mỗi rương luôn có ít
+    // nhất 1 món đặc trưng (pháo đài: blaze_rod/ghast_tear/netherite_scrap;
+    // bastion: netherite_scrap/ender_pearl/vàng). Trước đây chỉ dựa vào tỉ
+    // lệ nên thăm 2 rương vẫn thường không thấy món đặc trưng nào.
+    const SIG = { fortress: ['blaze_rod', 'ghast_tear', 'netherite_scrap'], bastion: ['netherite_scrap', 'ender_pearl', 'gold_ingot'] };
+    const sig = SIG[lootKey];
+    if (sig && !sig.some(s => store.has(s))) store.set(sig[Math.floor(rng() * sig.length)], 1);
 }
 function structPut(chunk, ox, oz, x, y, z, type) {
     if (x < ox || x >= ox + CHUNK_SIZE || z < oz || z >= oz + CHUNK_SIZE) return;
@@ -9343,6 +9385,12 @@ function fillBuriedTreasureChest(x, y, z, rng) {
         const amt = e[1] + Math.floor(rng() * (e[2] - e[1] + 1));
         store.set(e[0], (store.get(e[0]) || 0) + amt);
     }
+    // r17-structures2: đảm bảo rương có ít nhất 2 món (ngoài Heart) — 2 lượt
+    // trên có thể trượt hết tỉ lệ (xem fillStructureChest).
+    for (const e of table) {
+        if (store.size >= 2) break;
+        if (!store.has(e[0])) store.set(e[0], e[1]);
+    }
 }
 function buildPillagerOutpost(chunk, ox, oz, hx, hz, hy, rng) {
     const P = (x, y, z, t) => structPut(chunk, ox, oz, x, y, z, t);
@@ -9632,6 +9680,12 @@ function fillEndShipTreasureChest(x, y, z, rng) {
         const amt = e[1] + Math.floor(rng() * (e[2] - e[1] + 1));
         store.set(e[0], (store.get(e[0]) || 0) + amt);
     }
+    // r17-structures2: đảm bảo rương kho báu có ít nhất 2 món (ngoài elytra)
+    // — 2 lượt trên có thể trượt hết tỉ lệ (xem fillStructureChest).
+    for (const e of table) {
+        if (store.size >= 2) break;
+        if (!store.has(e[0])) store.set(e[0], e[1]);
+    }
 }
 function buildEndCity(chunk, ox, oz, city, rng) {
     const P = (x, y, z, t) => structPut(chunk, ox, oz, x, y, z, t);
@@ -9893,7 +9947,7 @@ function loadChunk(cx, cz) {
             if (delta.action === 'break') chunk.blocks.delete(key); else chunk.blocks.set(key, clampBlockType(delta.blockType));
         }
         for (const [key, type] of chunk.blocks) { worldBlocks.set(key, type); indexWorldBlock(key, type); }
-        rebuildChunkMesh(chunk);
+        queueChunkMesh(chunk);
         return;
     }
 
@@ -10009,10 +10063,18 @@ function loadChunk(cx, cz) {
     {
         const ORE_VEIN = { [BLOCK_TYPES.COAL_ORE]: 8, [BLOCK_TYPES.IRON_ORE]: 6, [BLOCK_TYPES.COPPER_ORE]: 6, [BLOCK_TYPES.GOLD_ORE]: 5, [BLOCK_TYPES.DIAMOND_ORE]: 5, [BLOCK_TYPES.EMERALD_ORE]: 2, [BLOCK_TYPES.LAPIS_ORE]: 4, [BLOCK_TYPES.REDSTONE_ORE]: 5 };
         const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-        for (const [key, t] of [...chunk.blocks]) {
+        // Vòng 18: không spread cả chunk (~13k key) chỉ để tìm quặng —
+        // duyệt Map trực tiếp, gom hạt quặng (vài trăm) rồi mới mọc mạch
+        // (mọc trong lúc duyệt Map sẽ đổi thứ tự duyệt nên tách 2 vòng).
+        const _oreSeeds = [];
+        for (const [key, t] of chunk.blocks) {
             const max = ORE_VEIN[t];
             if (!max) continue;
-            const [ox, oy, oz] = key.split(',').map(Number);
+            const c1 = key.indexOf(','), c2 = key.indexOf(',', c1 + 1);
+            _oreSeeds.push([+key.slice(0, c1), +key.slice(c1 + 1, c2), +key.slice(c2 + 1), t, max]);
+        }
+        for (const _seed of _oreSeeds) {
+            const [ox, oy, oz, t, max] = _seed;
             if (hash3(ox, oy, oz) > 0.35) continue;
             const target = 2 + Math.floor(hash3(ox + 7, oy, oz) * (max - 1));
             let cx2 = ox, cy2 = oy, cz2 = oz, grown = 0;
@@ -10045,9 +10107,8 @@ function loadChunk(cx, cz) {
     // sin(x*0.05+y*0.09) chỉ phụ thuộc (x,y). Trước đây mỗi block gọi 4
     // phép sin (~60k sin/chunk); giờ ~2.300 sin/chunk, kết quả y hệt
     // (cùng công thức, cùng thứ tự phép tính).
-    const caveSinY = new Float64Array(MAX_WORLD_HEIGHT);
-    for (let y = 0; y < MAX_WORLD_HEIGHT; y++) caveSinY[y] = Math.sin(y * 0.22 + 0.6);
-    const caveSinXY = new Float64Array(CHUNK_SIZE * MAX_WORLD_HEIGHT);
+    // Vòng 18: caveSinY tĩnh dùng chung; caveSinXY dùng lại buffer scratch.
+    const caveSinY = CAVE_SIN_Y, caveSinXY = _caveSinXY;
     for (let dx = 0; dx < CHUNK_SIZE; dx++) {
         const x = originX + dx;
         for (let y = 0; y < MAX_WORLD_HEIGHT; y++) caveSinXY[dx * MAX_WORLD_HEIGHT + y] = Math.sin(x * 0.05 + y * 0.09);
@@ -10477,7 +10538,7 @@ function loadChunk(cx, cz) {
         indexWorldBlock(key, type);
     }
 
-    rebuildChunkMesh(chunk);
+    queueChunkMesh(chunk);
 }
 
 // Block che khuất mặt hàng xóm thì không cần vẽ (như Minecraft thật):
@@ -10523,7 +10584,12 @@ function rebuildChunkMesh(chunk) {
     // worldBlocks (chunk kề); ô ngoài y=0..127 coi như không khí như cũ.
     const OX = chunk.cx * CHUNK_SIZE, OZ = chunk.cz * CHUNK_SIZE;
     const GW = CHUNK_SIZE + 2, GH = MAX_WORLD_HEIGHT;
-    const grid = new Uint16Array(GW * GH * GW);
+    // Vòng 18: lưới dùng lại (không cấp 83KB mới mỗi rebuild); bóng chỉ
+    // cho chunk gần người chơi (xem updateChunkShadowFlags).
+    if (!_rebuildGrid) _rebuildGrid = new Uint16Array(GW * GH * GW);
+    const grid = _rebuildGrid; grid.fill(0);
+    const _pcx = Math.floor(player.position.x / CHUNK_SIZE), _pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    const nearShadow = Math.abs(chunk.cx - _pcx) <= 1 && Math.abs(chunk.cz - _pcz) <= 1;
     const gIdx = (lx, y, lz) => (lx * GH + y) * GW + lz;
     const opaque = opaqueLookupGet();
     const hasDoors = doorState.size > 0;
@@ -10549,6 +10615,10 @@ function rebuildChunkMesh(chunk) {
             grid[gIdx(lx + 1, y, GW - 1)] = worldBlocks.get(getPosKey(x, y, OZ + CHUNK_SIZE)) || 0;
         }
     }
+    // Vòng 18: gom theo MATERIAL (nhiều type dùng chung 1 material sau khi
+    // dedupe ở getBlockMaterial) thay vì theo type — 1 chunk từ ~28 mesh
+    // xuống ~15-20 mesh, ít draw call hơn; danh sách phẳng x,y,z,type lấy
+    // từ pool thay vì cấp ~1500 object {x,y,z} mỗi rebuild (đỡ GC).
     const groups = new Map();
     for (let lx = 1; lx <= CHUNK_SIZE; lx++) {
         for (let lz = 1; lz <= CHUNK_SIZE; lz++) {
@@ -10561,9 +10631,10 @@ function rebuildChunkMesh(chunk) {
                 if (opaque[grid[gIdx(lx + 1, y, lz)]] && opaque[grid[gIdx(lx - 1, y, lz)]] &&
                     opaque[above] && opaque[below] &&
                     opaque[grid[gIdx(lx, y, lz + 1)]] && opaque[grid[gIdx(lx, y, lz - 1)]]) continue;
-                let list = groups.get(type);
-                if (!list) { list = []; groups.set(type, list); }
-                list.push({ x: OX + lx - 1, y, z: OZ + lz - 1 });
+                const mat = getBlockMaterial(type);
+                let list = groups.get(mat);
+                if (!list) { list = _rebuildListPool.pop() || []; groups.set(mat, list); }
+                list.push(OX + lx - 1, y, OZ + lz - 1, type);
             }
         }
     }
@@ -10573,7 +10644,7 @@ function rebuildChunkMesh(chunk) {
     // nên không cần thêm material; chỉ Overworld mới có cỏ/nước.
     // Vòng 17 (hiệu năng): cache biome theo cột (16x16) trong lần rebuild
     // này — trước đây mỗi instance cỏ/nước gọi lại biomeAt (đắt) dù cùng cột.
-    const _tintColor = new THREE.Color();
+    const _tintColor = _tintColorShared;
     const tintBiomeCache = new Array(CHUNK_SIZE * CHUNK_SIZE);
     const biomeTint = (type, x, z) => {
         if (currentDimension !== 'overworld') return null;
@@ -10599,33 +10670,41 @@ function rebuildChunkMesh(chunk) {
         }
         return null;
     };
-    for (const [type, list] of groups) {
-        const mesh = new THREE.InstancedMesh(
-            boxGeometry,
-            getBlockMaterial(type),
-            list.length
-        );
+    for (const [mat, list] of groups) {
+        const count = list.length >> 2;
+        const mesh = new THREE.InstancedMesh(boxGeometry, mat, count);
         const matrix = new THREE.Matrix4();
-        for (let i = 0; i < list.length; i++) {
-            matrix.makeTranslation(list[i].x, list[i].y, list[i].z);
+        let needsTint = false;
+        for (let i = 0; i < count; i++) {
+            const t = list[i * 4 + 3];
+            if (t === BLOCK_TYPES.GRASS || t === BLOCK_TYPES.WATER) needsTint = true;
+            matrix.makeTranslation(list[i * 4], list[i * 4 + 1], list[i * 4 + 2]);
             mesh.setMatrixAt(i, matrix);
         }
         mesh.instanceMatrix.needsUpdate = true;
-        if (mesh.setColorAt && (type === BLOCK_TYPES.GRASS || type === BLOCK_TYPES.WATER)) {
-            for (let i = 0; i < list.length; i++) {
-                const c = biomeTint(type, list[i].x, list[i].z);
-                if (c) mesh.setColorAt(i, c);
-                else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
+        if (needsTint) {
+            // Nhóm gộp có thể lẫn cỏ/nước với type khác cùng material:
+            // setColorAt cho MỌI instance (buffer instanceColor tạo ra là
+            // 0 = đen nếu bỏ sót), cỏ/nước nhuộm theo biome, còn lại trắng.
+            for (let i = 0; i < count; i++) {
+                const t = list[i * 4 + 3];
+                if (t === BLOCK_TYPES.GRASS || t === BLOCK_TYPES.WATER) {
+                    const c = biomeTint(t, list[i * 4], list[i * 4 + 2]);
+                    if (c) mesh.setColorAt(i, c);
+                    else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
+                } else mesh.setColorAt(i, _tintColor.setRGB(1, 1, 1));
             }
             if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
         }
         mesh.frustumCulled = false;
         // Vòng 17: chunk đổ bóng + nhận bóng (bóng đổ mềm từ mặt trời).
-        mesh.castShadow = true;
+        // Vòng 18: chỉ chunk gần mới castShadow (xem updateChunkShadowFlags).
+        mesh.castShadow = nearShadow;
         mesh.receiveShadow = true;
-        mesh.userData = { type, chunk };
+        mesh.userData = { type: list[3], chunk };
         chunk.group.add(mesh);
         chunk.meshes.push(mesh);
+        list.length = 0; _rebuildListPool.push(list);
     }
     // Cửa đang mở: đừng biến mất hẳn (trông như bị xóa) — vẽ thành tấm mỏng
     // dựng dọc mép ô, trông như cửa đã mở xoay ra. Vẫn không chặn đường
@@ -10640,7 +10719,7 @@ function rebuildChunkMesh(chunk) {
         const mesh = new THREE.Mesh(geo, getBlockMaterial(type));
         mesh.position.set(x + 0.44, y, z);
         mesh.frustumCulled = false;
-        mesh.castShadow = true; mesh.receiveShadow = true; // Vòng 17: cửa mở cũng đổ bóng
+        mesh.castShadow = nearShadow; mesh.receiveShadow = true; // Vòng 17: cửa mở cũng đổ bóng
         mesh.dispose = () => geo.dispose(); // chỉ hủy geometry riêng, KHÔNG hủy material dùng chung
         chunk.group.add(mesh);
         chunk.meshes.push(mesh);
@@ -10780,6 +10859,29 @@ function processChunkQueue(budget) {
     }
     return chunkLoadQueue.length;
 }
+// Vòng 18 (hiệu năng): tách "sinh địa hình" khỏi "vẽ mesh" — mesh chiếm
+// ~22% thời gian loadChunk, dồn cả 2 vào 1 khung là đơ gấp đôi. Chunk
+// trong 3x3 quanh người chơi vẽ ngay (nhìn thấy liền), chunk xa xếp vào
+// dirtyChunks để processDirtyChunks vẽ dần theo ngân sách 8ms/khung.
+function queueChunkMesh(chunk) {
+    const pcx = Math.floor(player.position.x / CHUNK_SIZE), pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    if (Math.abs(chunk.cx - pcx) <= 1 && Math.abs(chunk.cz - pcz) <= 1) rebuildChunkMesh(chunk);
+    else dirtyChunks.add(chunk);
+}
+// Vòng 18 (hiệu năng): chỉ chunk trong 3x3 quanh người chơi mới đổ bóng —
+// shadow map chỉ phủ ±45 khối quanh người chơi nên chunk xa vẽ vào đó
+// cũng bị cắt, chỉ tốn thêm ~1 draw call/mesh trong pass bóng (đo: ~40%
+// tổng số draw call là pass bóng của chunk xa). Gần giữ nguyên bóng mềm.
+let lastShadowCx = null, lastShadowCz = null;
+function updateChunkShadowFlags() {
+    const pcx = Math.floor(player.position.x / CHUNK_SIZE), pcz = Math.floor(player.position.z / CHUNK_SIZE);
+    if (pcx === lastShadowCx && pcz === lastShadowCz) return;
+    lastShadowCx = pcx; lastShadowCz = pcz;
+    for (const chunk of chunks.values()) {
+        const near = Math.abs(chunk.cx - pcx) <= 1 && Math.abs(chunk.cz - pcz) <= 1;
+        for (const m of chunk.meshes) m.castShadow = near;
+    }
+}
 // Chunk bị sửa (đặt/phá block): vẽ lại tối đa vài chunk/frame thay vì vẽ
 // lại ngay trong lúc đặt (bản cũ mỗi lần đặt/phá là 1 lần rebuild cả chunk
 // → đặt nhiều block liên tục là giật liên tục).
@@ -10824,6 +10926,7 @@ function updateChunkVisibility() {
     for (const chunk of chunks.values()) {
         if (chunk.box) chunk.group.visible = _cullFrustum.intersectsBox(chunk.box);
     }
+    updateChunkShadowFlags(); // Vòng 18: bóng chỉ cho chunk gần (đổi khi sang chunk khác)
 }
 function updateLoadingOverlay() {
     const ov = document.getElementById('loading-overlay');
@@ -12769,9 +12872,17 @@ function cancelWorldOptions() {
     const title = document.getElementById('title-screen');
     if (title) title.style.display = 'flex';
 }
+// Vòng 18 (hiệu năng): đợt đầu chỉ tải RD=2, mở lên mức đã chọn sau khi
+// tải xong + ổn định 1s (xem animate). Gọi trước generateWorld().
+function beginEntryRamp() {
+    const target = Math.max(1, Math.min(5, (gameSettings.renderDistance | 0) || 3));
+    if (target > 2 && RENDER_DISTANCE > 2) { entryRampTarget = target; entryRampAt = 0; RENDER_DISTANCE = 2; }
+    else entryRampTarget = 0;
+}
 function startGame(mode, worldCfg) {
     playMode = mode === 'multiplayer' ? 'multiplayer' : 'single';
     gameStarted = true;
+    beginEntryRamp();
     const title = document.getElementById('title-screen');
     if (title) title.style.display = 'none';
     const pause = document.getElementById('pause-menu');
@@ -12835,7 +12946,7 @@ function startGame(mode, worldCfg) {
         updatePlayersHUD();
     }
     updateAdminUI();
-syncMusicBtn(); // Vòng 17 (A10): nút nhạc nền ở menu Tạm dừng hiện đúng trạng thái.
+    syncMusicBtn(); // Vòng 17 (A10): nút nhạc nền ở menu Tạm dừng hiện đúng trạng thái.
     requestWakeLock();
     // Gợi ý xoay ngang chỉ hiện vài giây rồi tự ẩn để khỏi che hộp Stats.
     if (isTouchMode) {
@@ -13685,7 +13796,7 @@ let lastFrameDelta = 0.016;
 
 // --- Cài đặt (âm lượng, độ nhạy chuột, tầm nhìn, độ khó, nhạc...) ---
 const SETTINGS_KEY = 'mc_settings_v1';
-const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, language: 'vi', chatVisible: true, chatOpacity: 1 };
+const gameSettings = { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, language: 'vi', chatVisible: true, chatOpacity: 1, shadows: true };
 applyAccessibilitySettings(); // áp dụng cỡ chữ/mù màu/giảm chuyển động sau khi gameSettings đã khai báo
 try { Object.assign(gameSettings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) {}
 function saveGameSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings)); } catch (e) {} }
@@ -14174,6 +14285,11 @@ let settingsOpen = false, keybindsOpen = false;
 function applyClouds() {
     try { if (typeof clouds !== 'undefined' && clouds) clouds.visible = !!gameSettings.clouds; } catch (e) {}
 }
+// Vòng 18: tắt đổ bóng khi máy yếu (bớt ~40% draw call) — chỉ tắt pass
+// bóng của mặt trời, không đụng tới material nên không cần recompile.
+function applyShadowSetting() {
+    try { if (typeof sunLight !== 'undefined' && sunLight) sunLight.castShadow = gameSettings.shadows !== false; } catch (e) {}
+}
 function applyChatSettings() {
     const box = document.getElementById('chat-box');
     const vis = gameSettings.chatVisible !== false;
@@ -14185,6 +14301,7 @@ function applyAllSettings() {
     applyCalmColors();
     applyAccessibilitySettings();
     applyClouds();
+    applyShadowSetting();
     applyChatSettings();
     applyLanguage();
 }
@@ -14267,6 +14384,7 @@ function renderSettingsBody() {
         brightness: lang === 'en' ? 'Brightness' : 'Độ sáng',
         fontSize: lang === 'en' ? 'Font size' : 'Cỡ chữ',
         clouds: lang === 'en' ? 'Clouds' : 'Mây',
+        shadows: lang === 'en' ? 'Shadows (costs FPS)' : 'Đổ bóng (tốn FPS)',
         particles: lang === 'en' ? 'Particles' : 'Hạt hiệu ứng',
         colorblind: lang === 'en' ? 'Colorblind mode' : 'Chế độ mù màu',
         reduceMotion: lang === 'en' ? 'Reduce motion' : 'Giảm chuyển động',
@@ -14294,6 +14412,7 @@ function renderSettingsBody() {
         + slider('set-bright', L.brightness, 0.2, 1.5, 0.05, gameSettings.brightness, v => Math.round(v * 100) + '%')
         + slider('set-font', L.fontSize, 10, 20, 1, gameSettings.fontSize, v => v + 'px')
         + check('set-clouds', L.clouds, gameSettings.clouds)
+        + check('set-shadows', L.shadows, gameSettings.shadows !== false)
         + check('set-particles', L.particles, gameSettings.particles)
         + check('set-colorblind', L.colorblind, gameSettings.colorblind)
         + check('set-reduceMotion', L.reduceMotion, gameSettings.reduceMotion)
@@ -14325,6 +14444,7 @@ function renderSettingsBody() {
     bindSlider('set-bright', v => Math.round(v * 100) + '%', v => { gameSettings.brightness = v; saveGameSettings(); applyCalmColors(); });
     bindSlider('set-font', v => v + 'px', v => { gameSettings.fontSize = v; saveGameSettings(); applyAccessibilitySettings(); });
     bindCheck('set-clouds', on => { gameSettings.clouds = on; saveGameSettings(); applyClouds(); });
+    bindCheck('set-shadows', on => { gameSettings.shadows = on; saveGameSettings(); applyShadowSetting(); });
     bindCheck('set-particles', on => { gameSettings.particles = on; saveGameSettings(); });
     bindCheck('set-colorblind', on => { gameSettings.colorblind = on; saveGameSettings(); applyAccessibilitySettings(); });
     bindCheck('set-reduceMotion', on => { gameSettings.reduceMotion = on; saveGameSettings(); applyAccessibilitySettings(); });
@@ -14339,7 +14459,7 @@ function renderSettingsBody() {
     const rsBtn = document.getElementById('set-reset');
     if (rsBtn) rsBtn.onclick = () => {
         const keepLang = gameSettings.language;
-        Object.assign(gameSettings, { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, chatVisible: true, chatOpacity: 1, language: keepLang });
+        Object.assign(gameSettings, { volume: 0.8, sensitivity: 0.0022, renderDistance: 3, difficulty: 'normal', particles: true, clouds: true, music: true, autoJump: false, invertY: false, fontSize: 14, colorblind: false, reduceMotion: false, brightness: 1, musicVolume: 0.8, sfxVolume: 0.8, chatVisible: true, chatOpacity: 1, shadows: true, language: keepLang });
         saveGameSettings();
         applyDifficulty('normal');
         RENDER_DISTANCE = 3;
@@ -16980,7 +17100,11 @@ function landSafelyAt(x, y, z) {
 function applyPendingSafeLand() {
     if (!pendingSafeLand || !gameStarted) return;
     // Người chơi đã tự đi xa khỏi điểm đến thì bỏ qua (tránh giật về).
-    if (Math.hypot(player.position.x - pendingSafeLand.x, player.position.z - pendingSafeLand.z) > 2) { pendingSafeLand = null; return; }
+    // Đo cả chiều dọc: người chơi bị dịch chuyển lên cao (vd: test rơi tự do
+    // đặt lên cao hơn điểm chờ >3 block) cũng không còn chờ hạ cánh ở đó nữa
+    // — nếu không updatePhysics sẽ giữ chân họ mãi trong lúc chunk chưa tải.
+    if (Math.hypot(player.position.x - pendingSafeLand.x, player.position.z - pendingSafeLand.z) > 2
+        || Math.abs(player.position.y - pendingSafeLand.y) > 3) { pendingSafeLand = null; return; }
     const ck = getChunkKeyForBlock(Math.round(pendingSafeLand.x), Math.round(pendingSafeLand.z));
     if (!chunks.has(ck)) return;
     player.position.copy(landSafelyAt(pendingSafeLand.x, pendingSafeLand.y, pendingSafeLand.z));
@@ -17332,6 +17456,12 @@ function updatePhysics(delta) {
     if (delta > 0.05) delta = 0.05;
     if (isDead) return;
     applyPendingSafeLand(); // hạ cánh sau /tp trước khi bước vật lý nào chạy
+    // Vòng 17 (tích hợp): khi điểm hạ cánh đang chờ mà chunk đích chưa tải
+    // xong thì ĐỨNG YÊN, không rơi — nếu không người chơi rơi xuyên qua mặt
+    // đất chưa có dữ liệu va chạm và chết ở hư không (y=-19) trước khi chunk
+    // kịp tải. Chunk đích luôn được tải (updateChunks chạy theo animate),
+    // nên điểm này chỉ giữ chân vài khung rồi applyPendingSafeLand hạ cánh.
+    if (pendingSafeLand) return;
 
     if (isFlying) {
         updateFly(delta);
@@ -17427,7 +17557,6 @@ const MATERIAL_DEFS = {
     arrow: { name: 'Mũi tên', color: '#8d6e63', icon: 'Ar' }, string: { name: 'Sợi dây', color: '#f5f5f5', icon: 'St' },
     blaze_rod: { name: 'Gậy Blaze', color: '#ff8a3d', icon: 'BR' }, blaze_powder: { name: 'Bột Blaze', color: '#ffb300', icon: 'BP' },
     ender_pearl: { name: 'Ngọc Ender', color: '#7b1fa2', icon: 'EP' }, eye_of_ender: { name: 'Mắt Ender', color: '#7b1fa2', icon: 'EE' }, ghast_tear: { name: 'Nước mắt Ghast', color: '#f5f5f5', icon: 'GT' },
-    ender_eye: { name: 'Mắt Ender', color: '#4dd0a6', icon: 'EE' }, // Vòng 17 (r17-recipes2b): mắt Ender (ngọc Ender + bột lửa)
     gold_nugget: { name: 'Vảy vàng', color: '#ffd54f', icon: 'GN' }, iron_nugget: { name: 'Vảy sắt', color: '#b0bec5', icon: 'IN' }, copper_nugget: { name: 'Vảy đồng', color: '#d7a184', icon: 'CN' }, charcoal: { name: 'Than củi', color: '#424242', icon: 'Ch' }, sapling: { name: 'Cây non', color: '#4caf50', icon: 'Sa' },
     wheat_item: { name: 'Lúa mì', color: '#e6c34a', icon: 'Wh' }, carrot: { name: 'Cà rốt', color: '#e67e22', icon: 'Ca' },
     potato: { name: 'Khoai tây', color: '#d7ccc8', icon: 'Po' }, beetroot: { name: 'Củ dền', color: '#ad1457', icon: 'Be' },
@@ -17588,7 +17717,7 @@ const MATERIAL_DEFS = {
 function getMaterialDef(type) {
     // Vòng 17: đồ đặc biệt (elytra...) cũng cần tên/màu/icon đúng khi
     // hiện trong rương — trước đây rơi về fallback {name: 'elytra'}.
-    if (typeof type === 'string') return MATERIAL_DEFS[type] || SPECIAL_ITEMS[type] || { name: String(type), color: '#cccccc', icon: '?' };
+    if (typeof type === 'string') return MATERIAL_DEFS[type] || SPECIAL_ITEMS[type] || FOOD_DEFS[type] || { name: String(type), color: '#cccccc', icon: '?' }; // Vòng 17 (r17-recipes2c): đồ ăn cũng có tên tiếng Việt (lò hun khói/lửa trại trước đây hiện 'beef' thay vì 'Thịt bò sống').
     return BLOCK_DEFS[type] || BLOCK_DEFS[BLOCK_TYPES.STONE];
 }
 
@@ -21674,9 +21803,11 @@ function gapfillDecorateChunk(chunk, ox, oz, colH, colB, colIdx, cx, cz) {
     const DEEP = {};
     const pairs = [['COAL_ORE', 'DEEPSLATE_COAL_ORE'], ['IRON_ORE', 'DEEPSLATE_IRON_ORE'], ['GOLD_ORE', 'DEEPSLATE_GOLD_ORE'], ['DIAMOND_ORE', 'DEEPSLATE_DIAMOND_ORE'], ['COPPER_ORE', 'DEEPSLATE_COPPER_ORE'], ['EMERALD_ORE', 'DEEPSLATE_EMERALD_ORE'], ['REDSTONE_ORE', 'DEEPSLATE_REDSTONE_ORE'], ['LAPIS_ORE', 'DEEPSLATE_LAPIS_ORE']];
     for (const [a, b] of pairs) if (BLOCK_TYPES[a] !== undefined && BLOCK_TYPES[b] !== undefined) DEEP[BLOCK_TYPES[a]] = BLOCK_TYPES[b];
-    for (const [key, t] of [...chunk.blocks]) {
-        const [, y] = key.split(',').map(Number);
-        if (y <= 8 && DEEP[t]) chunk.blocks.set(key, DEEP[t]);
+    // Vòng 18: như mạch quặng — duyệt Map trực tiếp, không spread 13k key.
+    for (const [key, t] of chunk.blocks) {
+        if (!DEEP[t]) continue;
+        const c1 = key.indexOf(','), c2 = key.indexOf(',', c1 + 1);
+        if (+key.slice(c1 + 1, c2) <= 8) chunk.blocks.set(key, DEEP[t]);
     }
     for (let dx = 0; dx < CHUNK_SIZE; dx++) for (let dz = 0; dz < CHUNK_SIZE; dz++) {
         const x = ox + dx, z = oz + dz;
@@ -23230,7 +23361,7 @@ const V17_GEN2_RECIPES = [
     { id: "v2_dye_yellow_wool_slab", result: BLOCK_TYPES.YELLOW_WOOL_SLAB, count: 1, name: "yellow wool slab", ingredients: [['dye_yellow', 1], [[BLOCK_TYPES.WOOL_SLAB, BLOCK_TYPES.ORANGE_WOOL_SLAB, BLOCK_TYPES.MAGENTA_WOOL_SLAB, BLOCK_TYPES.LIGHT_BLUE_WOOL_SLAB, BLOCK_TYPES.LIME_WOOL_SLAB, BLOCK_TYPES.PINK_WOOL_SLAB, BLOCK_TYPES.GRAY_WOOL_SLAB, BLOCK_TYPES.LIGHT_GRAY_WOOL_SLAB, BLOCK_TYPES.CYAN_WOOL_SLAB, BLOCK_TYPES.PURPLE_WOOL_SLAB, BLOCK_TYPES.BLUE_WOOL_SLAB, BLOCK_TYPES.BROWN_WOOL_SLAB, BLOCK_TYPES.GREEN_WOOL_SLAB, BLOCK_TYPES.RED_WOOL_SLAB, BLOCK_TYPES.BLACK_WOOL_SLAB], 1]], cat: "Khối", shapeless: true },
     { id: "v2_dye_yellow_wool_stairs", result: BLOCK_TYPES.YELLOW_WOOL_STAIRS, count: 1, name: "yellow wool stairs", ingredients: [['dye_yellow', 1], [[BLOCK_TYPES.WOOL_STAIRS, BLOCK_TYPES.ORANGE_WOOL_STAIRS, BLOCK_TYPES.MAGENTA_WOOL_STAIRS, BLOCK_TYPES.LIGHT_BLUE_WOOL_STAIRS, BLOCK_TYPES.LIME_WOOL_STAIRS, BLOCK_TYPES.PINK_WOOL_STAIRS, BLOCK_TYPES.GRAY_WOOL_STAIRS, BLOCK_TYPES.LIGHT_GRAY_WOOL_STAIRS, BLOCK_TYPES.CYAN_WOOL_STAIRS, BLOCK_TYPES.PURPLE_WOOL_STAIRS, BLOCK_TYPES.BLUE_WOOL_STAIRS, BLOCK_TYPES.BROWN_WOOL_STAIRS, BLOCK_TYPES.GREEN_WOOL_STAIRS, BLOCK_TYPES.RED_WOOL_STAIRS, BLOCK_TYPES.BLACK_WOOL_STAIRS], 1]], cat: "Khối", shapeless: true },
     { id: "v2_end_rod", result: BLOCK_TYPES.END_ROD, count: 4, name: "end rod", ingredients: [['blaze_rod', 1], ['popped_chorus_fruit', 1]], cat: "Khối", shape: ["/", "#"], keys: { "#": 'popped_chorus_fruit', "/": 'blaze_rod' } },
-    { id: "v2_ender_eye", result: 'ender_eye', count: 1, name: "Mắt Ender", ingredients: [['ender_pearl', 1], ['blaze_powder', 1]], cat: "Công cụ", shapeless: true },
+    { id: "v2_ender_eye", result: 'eye_of_ender', count: 1, name: "Mắt Ender", ingredients: [['ender_pearl', 1], ['blaze_powder', 1]], cat: "Công cụ", shapeless: true },
     { id: "v2_exposed_chiseled_copper", result: BLOCK_TYPES.EXPOSED_CHISELED_COPPER, count: 1, name: "exposed chiseled copper", ingredients: [[BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, 2]], cat: "Khối", shape: ["#", "#"], keys: { "#": BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB } },
     { id: "v2_exposed_copper_bulb", result: BLOCK_TYPES.EXPOSED_COPPER_BULB, count: 4, name: "exposed copper bulb", ingredients: [[BLOCK_TYPES.EXPOSED_COPPER, 3], ['blaze_rod', 1], ['redstone_dust', 1]], cat: "Khối", shape: [" C ", "CBC", " R "], keys: { "B": 'blaze_rod', "C": BLOCK_TYPES.EXPOSED_COPPER, "R": 'redstone_dust' } },
     { id: "v2_exposed_copper_grate", result: BLOCK_TYPES.EXPOSED_COPPER_GRATE, count: 4, name: "exposed copper grate", ingredients: [[BLOCK_TYPES.EXPOSED_COPPER, 4]], cat: "Khối", shape: [" M ", "M M", " M "], keys: { "M": BLOCK_TYPES.EXPOSED_COPPER } },
@@ -23661,7 +23792,7 @@ const V17_GEN2_RECIPES = [
     { id: "v2_yellow_wool_slab", result: BLOCK_TYPES.YELLOW_WOOL_SLAB, count: 6, name: "yellow wool slab", ingredients: [[BLOCK_TYPES.YELLOW_WOOL, 3]], cat: "Khối", shape: ["###"], keys: { "#": BLOCK_TYPES.YELLOW_WOOL } },
     { id: "v2_yellow_wool_stairs", result: BLOCK_TYPES.YELLOW_WOOL_STAIRS, count: 4, name: "yellow wool stairs", ingredients: [[BLOCK_TYPES.YELLOW_WOOL, 6]], cat: "Khối", shape: ["#  ", "## ", "###"], keys: { "#": BLOCK_TYPES.YELLOW_WOOL } },
 ];
-for (const r of V17_GEN2_RECIPES) CRAFTING_RECIPES.push(r);
+for (let i = V17_GEN2_RECIPES.length - 1; i >= 0; i--) CRAFTING_RECIPES.unshift(V17_GEN2_RECIPES[i]); // Vòng 17 (r17-recipes2c): GEN2 (vanilla 26.3) lên TRƯỚC để công thức cũ chung chung (planks/sword/axe/banner_brown/chiseled_tuff...) không che mất công thức đúng vanilla — 55 công thức GEN2 từng bị che (RC13).
 // Vòng 17 (R17-recipes): 3 công thức vanilla bị bộ sinh bỏ sót do map tên
 // (repeater -> REDSTONE_REPEATER; cobbled_deepslate -> DEEPSLATE của game).
 // Đã đối chiếu trực tiếp file recipe 26.3 của Mojang.
@@ -23846,6 +23977,35 @@ const V17_SMELT_EXTRA = [
     { input: BLOCK_TYPES.STRIPPED_WARPED_STEM, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
     { input: BLOCK_TYPES.STRIPPED_PALE_OAK_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
     { input: BLOCK_TYPES.STRIPPED_POPLAR_LOG, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    // Vòng 17 (r17-recipes2c): gỗ nguyên khối/gỗ đã lột vỏ/thân nấm -> than củi
+    // (tag vanilla #logs_that_burn: mỗi loại gỗ có log, stripped log, wood,
+    // stripped wood, hyphae...; game mới chỉ có log + stripped log).
+    { input: BLOCK_TYPES.OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.SPRUCE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_SPRUCE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.BIRCH_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_BIRCH_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.JUNGLE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_JUNGLE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.ACACIA_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_ACACIA_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.DARK_OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_DARK_OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.MANGROVE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_MANGROVE_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.CHERRY_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_CHERRY_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.PALE_OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_PALE_OAK_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.POPLAR_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_POPLAR_WOOD, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.CRIMSON_HYPHAE, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.WARPED_HYPHAE, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_CRIMSON_HYPHAE, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_WARPED_HYPHAE, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.BAMBOO_BLOCK, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
+    { input: BLOCK_TYPES.STRIPPED_BAMBOO_BLOCK, output: "charcoal", xp: 0.15, kinds: ["smelting"] },
     // Vòng 17 (r17-recipes2): đất nung màu -> gạch men (16), lá -> leaf_litter (13), dụng cụ/giáp -> vảy (36) — đối chiếu recipe 26.3.
     { input: BLOCK_TYPES.TERRACOTTA_WHITE, output: BLOCK_TYPES.GLAZED_TERRACOTTA_WHITE, xp: 0.1, kinds: ["smelting"] },
     { input: BLOCK_TYPES.TERRACOTTA_ORANGE, output: BLOCK_TYPES.GLAZED_TERRACOTTA_ORANGE, xp: 0.1, kinds: ["smelting"] },
@@ -23919,29 +24079,29 @@ for (const s of V17_SMELT_EXTRA) { SMELT_RECIPES[s.input] = s.output; V17_SMELT_
 // Máy cắt đá: 1 block đầu vào → 1 block đầu ra (không tốn thêm nguyên liệu).
 const V17_STONECUTTING = [
     // Vòng 17 (r17-items D): cắt 5 loại đá mới thành tấm/cầu thang/tường.
-    { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.END_STONE_BRICKS, output: BLOCK_TYPES.END_STONE_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.MOSSY_COBBLESTONE, output: BLOCK_TYPES.MOSSY_COBBLESTONE_WALL, count: 1 },
-    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.CHISELED_POLISHED_BLACKSTONE, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.CRACKED_POLISHED_BLACKSTONE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.CRACKED_DEEPSLATE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.CHISELED_QUARTZ_BLOCK, count: 1 },
-    { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.ANDESITE_WALL, count: 1 },
-    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.BLACKSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.BLACKSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.BLACKSTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.BLACKSTONE_WALL, count: 1 },
     { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.CHISELED_COPPER, count: 1 },
@@ -23953,277 +24113,277 @@ const V17_STONECUTTING = [
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.CHISELED_STONE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.CHISELED_STONE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.COBBLESTONE, count: 1 },
-    { input: BLOCK_TYPES.COBBLESTONE, output: BLOCK_TYPES.COBBLESTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.COBBLESTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLESTONE, output: BLOCK_TYPES.COBBLESTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.COBBLESTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.COBBLESTONE, output: BLOCK_TYPES.COBBLESTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.COBBLESTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.COBBLESTONE, output: BLOCK_TYPES.COBBLESTONE_WALL, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.COBBLESTONE_WALL, count: 1 },
     { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.COPPER_GRATE, count: 1 },
     { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.CUT_COPPER_SLAB, count: 1 },
-    { input: BLOCK_TYPES.CUT_COPPER, output: BLOCK_TYPES.CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.CUT_COPPER_SLAB, count: 2 },
+    { input: BLOCK_TYPES.CUT_COPPER, output: BLOCK_TYPES.CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.COPPER_BLOCK, output: BLOCK_TYPES.CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CUT_COPPER, output: BLOCK_TYPES.CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE, count: 1 },
     { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICKS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.DIORITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.DIORITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.DIORITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.DIORITE_WALL, count: 1 },
     { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.GRANITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.GRANITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.GRANITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.GRANITE_WALL, count: 1 },
-    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICKS_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICKS_SLAB, count: 2 },
     { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICKS_STAIRS, count: 1 },
     { input: BLOCK_TYPES.MOSSY_STONE_BRICKS, output: BLOCK_TYPES.MOSSY_STONE_BRICKS_WALL, count: 1 },
-    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICKS_SLAB, count: 1 },
+    { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICKS_SLAB, count: 2 },
     { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICKS_STAIRS, count: 1 },
     { input: BLOCK_TYPES.NETHER_BRICKS, output: BLOCK_TYPES.NETHER_BRICKS_WALL, count: 1 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE, count: 1 },
-    { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.POLISHED_ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_ANDESITE, output: BLOCK_TYPES.POLISHED_ANDESITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.BASALT, output: BLOCK_TYPES.POLISHED_BASALT, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE, count: 1 },
-    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_WALL, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_WALL, count: 1 },
     { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE, count: 1 },
-    { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.POLISHED_DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DIORITE, output: BLOCK_TYPES.POLISHED_DIORITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE, count: 1 },
-    { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.POLISHED_GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_GRANITE, output: BLOCK_TYPES.POLISHED_GRANITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF, count: 1 },
-    { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_SLAB, count: 2 },
     { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.PRISMARINE, output: BLOCK_TYPES.PRISMARINE_WALL, count: 1 },
     { input: BLOCK_TYPES.PURPUR_BLOCK, output: BLOCK_TYPES.PURPUR_PILLAR, count: 1 },
-    { input: BLOCK_TYPES.PURPUR_BLOCK, output: BLOCK_TYPES.PURPUR_SLAB, count: 1 },
+    { input: BLOCK_TYPES.PURPUR_BLOCK, output: BLOCK_TYPES.PURPUR_SLAB, count: 2 },
     { input: BLOCK_TYPES.PURPUR_BLOCK, output: BLOCK_TYPES.PURPUR_STAIRS, count: 1 },
     { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_SLAB, count: 1 },
+    { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_SLAB, count: 2 },
     { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.RED_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.RED_SANDSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.RED_SANDSTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.RED_SANDSTONE_WALL, count: 1 },
-    { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.SANDSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.SANDSTONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.SANDSTONE_WALL, count: 1 },
-    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICKS_SLAB, count: 1 },
-    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICKS_SLAB, count: 2 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS_SLAB, count: 2 },
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICKS_STAIRS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS_STAIRS, count: 1 },
     { input: BLOCK_TYPES.STONE_BRICKS, output: BLOCK_TYPES.STONE_BRICKS_WALL, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS_WALL, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER, count: 1 },
     // Vòng 17 (r17-shapefix): +184 cặp cắt vanilla Java 26.3 còn thiếu
     // (đá phiến đa nấc, tuff, sa thạch, đồng oxy hóa/sáp, chu sa, calcite,
     // gạch...). Đối chiếu metabot.gg (351 cặp); 65 cặp thiếu block đã bổ sung ở r17-recipes2
     // (thêm 48 block mới id 1427-1474: bê tông tấm/cầu thang 32, họ lưu huỳnh 12, chu sa bóng 4).
-    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.STONE, output: BLOCK_TYPES.STONE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_WALL, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
-    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_SLAB, count: 2 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.COBBLED_DEEPSLATE_WALL, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE, count: 1 },
-    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_SLAB, count: 2 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.POLISHED_DEEPSLATE_WALL, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
-    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 2 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
     { input: BLOCK_TYPES.COBBLED_DEEPSLATE, output: BLOCK_TYPES.CHISELED_DEEPSLATE, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_DEEPSLATE, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILES, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE_BRICKS, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
-    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.DEEPSLATE_TILES, output: BLOCK_TYPES.DEEPSLATE_TILE_WALL, count: 1 },
-    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_SLAB, count: 2 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_STAIRS, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_WALL, count: 1 },
-    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 2 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_STAIRS, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.POLISHED_TUFF_WALL, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.CHISELED_TUFF, count: 1 },
     { input: BLOCK_TYPES.TUFF, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.POLISHED_TUFF_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_TUFF, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.TUFF_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.TUFF_BRICKS, output: BLOCK_TYPES.CHISELED_TUFF_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.CUT_SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.SMOOTH_SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.CUT_SANDSTONE, output: BLOCK_TYPES.CUT_SANDSTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.SMOOTH_SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.SMOOTH_SANDSTONE, output: BLOCK_TYPES.SMOOTH_SANDSTONE_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.CUT_RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.CUT_RED_SANDSTONE, output: BLOCK_TYPES.CUT_RED_SANDSTONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE_SLAB, count: 2 },
     { input: BLOCK_TYPES.SMOOTH_RED_SANDSTONE, output: BLOCK_TYPES.SMOOTH_RED_SANDSTONE_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.PRISMARINE_BRICKS, output: BLOCK_TYPES.PRISMARINE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.PRISMARINE_BRICKS, output: BLOCK_TYPES.PRISMARINE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.PRISMARINE_BRICKS, output: BLOCK_TYPES.PRISMARINE_BRICK_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.DARK_PRISMARINE, output: BLOCK_TYPES.DARK_PRISMARINE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.DARK_PRISMARINE, output: BLOCK_TYPES.DARK_PRISMARINE_SLAB, count: 2 },
     { input: BLOCK_TYPES.DARK_PRISMARINE, output: BLOCK_TYPES.DARK_PRISMARINE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.QUARTZ_BLOCK, output: BLOCK_TYPES.QUARTZ_PILLAR, count: 1 },
-    { input: BLOCK_TYPES.SMOOTH_QUARTZ, output: BLOCK_TYPES.SMOOTH_QUARTZ_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_QUARTZ, output: BLOCK_TYPES.SMOOTH_QUARTZ_SLAB, count: 2 },
     { input: BLOCK_TYPES.SMOOTH_QUARTZ, output: BLOCK_TYPES.SMOOTH_QUARTZ_STAIRS, count: 1 },
-    { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.RED_NETHER_BRICKS, output: BLOCK_TYPES.RED_NETHER_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.CHISELED_POLISHED_BLACKSTONE, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICKS, output: BLOCK_TYPES.POLISHED_BLACKSTONE_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.END_STONE, output: BLOCK_TYPES.END_STONE_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.MUD_BRICKS, output: BLOCK_TYPES.MUD_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.RESIN_BRICK_WALL, count: 1 },
     { input: BLOCK_TYPES.RESIN_BRICKS, output: BLOCK_TYPES.CHISELED_RESIN_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.BRICK, output: BLOCK_TYPES.BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.SMOOTH_STONE, output: BLOCK_TYPES.SMOOTH_STONE_SLAB, count: 1 },
-    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_SLAB, count: 1 },
+    { input: BLOCK_TYPES.SMOOTH_STONE, output: BLOCK_TYPES.SMOOTH_STONE_SLAB, count: 2 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_SLAB, count: 2 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_WALL, count: 1 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CHISELED_CINNABAR, count: 1 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICKS, count: 1 },
-    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CINNABAR, output: BLOCK_TYPES.CINNABAR_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_SLAB, count: 2 },
     { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CINNABAR_BRICKS, output: BLOCK_TYPES.CINNABAR_BRICK_WALL, count: 1 },
-    { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_SLAB, count: 1 },
+    { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_SLAB, count: 2 },
     { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_STAIRS, count: 1 },
     { input: BLOCK_TYPES.CALCITE, output: BLOCK_TYPES.CALCITE_WALL, count: 1 },
     { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.EXPOSED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.EXPOSED_CUT_COPPER, output: BLOCK_TYPES.EXPOSED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WEATHERED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WEATHERED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.OXIDIZED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.OXIDIZED_CHISELED_COPPER, count: 1 },
-    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_CUT_COPPER, output: BLOCK_TYPES.WAXED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_EXPOSED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_EXPOSED_CUT_COPPER, output: BLOCK_TYPES.WAXED_EXPOSED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_WEATHERED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_WEATHERED_CUT_COPPER, output: BLOCK_TYPES.WAXED_WEATHERED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, count: 1 },
-    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_CHISELED_COPPER, count: 1 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BLOCK, output: BLOCK_TYPES.WAXED_OXIDIZED_COPPER_GRATE, count: 1 },
-    { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 1 },
+    { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_SLAB, count: 2 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER_STAIRS, count: 1 },
     { input: BLOCK_TYPES.WAXED_OXIDIZED_CUT_COPPER, output: BLOCK_TYPES.WAXED_OXIDIZED_CHISELED_COPPER, count: 1 },
     // Vòng 17 (r17-recipes2): +65 cặp còn thiếu (bê tông 32, lưu huỳnh 22, chu sa bóng 11) — đủ 351 vanilla.
@@ -29181,23 +29341,31 @@ function openAdminPanel() {
         on('admin-clearmobs', () => sendAdminCommand('/clearmobs'));
         on('admin-reset', () => { closeAdminPanel(); requestResetMap(); });
         on('admin-close', () => closeAdminPanel());
-        // Vòng 17: nút bảng khối lệnh + khối cấu trúc.
-        on('cb-save', () => saveCommandBlock());
-        on('cb-run', () => runCommandBlockNow());
-        on('cb-close', () => closeCommandBlockPanel());
-        on('sb-save', () => saveStructure());
-        on('sb-load', () => loadStructure());
-        on('sb-close', () => closeStructureBlockPanel());
-        const cbp = document.getElementById('command-block-panel');
-        if (cbp) cbp.addEventListener('click', (e) => { if (e.target === cbp) closeCommandBlockPanel(); });
-        const sbp = document.getElementById('structure-block-panel');
-        if (sbp) sbp.addEventListener('click', (e) => { if (e.target === sbp) closeStructureBlockPanel(); });
-        const cbi = document.getElementById('cb-command');
-        if (cbi) cbi.addEventListener('keydown', (e) => { if (e.code === 'Enter') { e.preventDefault(); saveCommandBlock(); } });
+        bindBlockPanelsOnce(); // Vòng 17 (r17-fix): nút khối lệnh/cấu trúc phải bấm được ngay từ đầu — trước đây chúng chỉ được gắn khi mở bảng admin (adminPanelBound), nên chưa mở admin thì bấm Lưu/Nạp không có tác dụng gì.
         const ap = document.getElementById('admin-panel');
         if (ap) ap.addEventListener('click', (e) => { if (e.target === ap) closeAdminPanel(); });
     }
     playSound('inventory');
+}
+// Vòng 17: gắn nút của bảng khối lệnh + khối cấu trúc NGAY TỪ LÚC VÀO GAME
+// (không đợi mở bảng admin) — có guard riêng để không gắn trùng 2 lần.
+let blockPanelsBound = false;
+function bindBlockPanelsOnce() {
+    if (blockPanelsBound) return;
+    blockPanelsBound = true;
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); };
+    on('cb-save', () => saveCommandBlock());
+    on('cb-run', () => runCommandBlockNow());
+    on('cb-close', () => closeCommandBlockPanel());
+    on('sb-save', () => saveStructure());
+    on('sb-load', () => loadStructure());
+    on('sb-close', () => closeStructureBlockPanel());
+    const cbp = document.getElementById('command-block-panel');
+    if (cbp) cbp.addEventListener('click', (e) => { if (e.target === cbp) closeCommandBlockPanel(); });
+    const sbp = document.getElementById('structure-block-panel');
+    if (sbp) sbp.addEventListener('click', (e) => { if (e.target === sbp) closeStructureBlockPanel(); });
+    const cbi = document.getElementById('cb-command');
+    if (cbi) cbi.addEventListener('keydown', (e) => { if (e.code === 'Enter') { e.preventDefault(); saveCommandBlock(); } });
 }
 function closeAdminPanel() {
     if (!adminOpen) return;
@@ -29739,10 +29907,15 @@ function animate() {
                 if (pr > 0.75) { renderer.setPixelRatio(Math.max(0.75, pr - 0.25)); showNotice(`📉 FPS thấp (${currentFps}) — đã giảm độ phân giải render.`); }
                 lowFpsSince = 0;
             } else { lowFpsSince = 0; }
-            // Chỉ tăng tầm nhìn khi hàng đợi chunk đã rỗng: tăng giữa lúc
-            // còn đang tải sẽ xếp thêm cả chục chunk rồi FPS lại tụt → giảm
-            // lại → xóa chunk vừa vẽ (dao động tải/xóa liên tục, lag thêm).
-            if (chunkLoadQueue.length === 0) {
+        } else if (highFpsSince && time - highFpsSince >= 3000) {
+            // Vòng 18: TĂNG tầm nhìn chỉ khi FPS cao bền — trước đây khối
+            // này nằm nhầm trong nhánh FPS THẤP (lowFpsSince) nên máy yếu
+            // vừa giảm xuống RD=1 đã bị tăng ngược lên, rồi lại giảm: dao
+            // động tải/xóa chunk liên tục, đúng thứ người chơi cảm thấy là
+            // giật khi vào game. Chỉ tăng tới mức người chơi đã chọn, không
+            // tăng quá; không tăng trong lúc đang tải hay đang mở rộng đợt đầu.
+            const maxRd = Math.max(1, Math.min(5, (gameSettings.renderDistance | 0) || 3));
+            if (!entryRampTarget && chunkLoadQueue.length === 0 && dirtyChunks.size === 0 && RENDER_DISTANCE < maxRd) {
                 RENDER_DISTANCE++;
                 highFpsSince = 0;
                 updateChunks(true);
@@ -29784,6 +29957,15 @@ function animate() {
         if (chunkUnloadPending) updateChunks(true);
         processChunkQueue(isTouchMode ? 2 : 4);
         processDirtyChunks(isTouchMode ? 2 : 4);
+        // Vòng 18: mở rộng tầm nhìn đợt đầu sau khi tải xong + ổn định 1s.
+        if (entryRampTarget && chunkLoadQueue.length === 0 && dirtyChunks.size === 0) {
+            if (!entryRampAt) entryRampAt = time;
+            else if (time - entryRampAt >= 1000) {
+                RENDER_DISTANCE = entryRampTarget;
+                entryRampTarget = 0; entryRampAt = 0;
+                updateChunks(true);
+            }
+        } else if (entryRampTarget) entryRampAt = 0;
         updateChunkVisibility();
         if (showWorldLoading) {
             updateLoadingOverlay();
@@ -30095,6 +30277,7 @@ if (chatInputEl) chatInputEl.addEventListener('keydown', (e) => {
     e.stopPropagation();
 });
 updateAdminUI();
+bindBlockPanelsOnce(); // Vòng 17 (r17-fix): gắn nút khối lệnh/cấu trúc ngay từ đầu (xem bindBlockPanelsOnce).
 syncMusicBtn(); // Vòng 17 (A10): nút nhạc nền ở menu Tạm dừng hiện đúng trạng thái.
 if (blocker) blocker.style.display = 'none'; // màn hình chính (title) hiện trước
 // Chơi đơn mặc định khi mở file:// — bấm Chơi đơn/Chơi mạng ở menu chính để bắt đầu.

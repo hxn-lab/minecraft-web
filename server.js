@@ -93,7 +93,7 @@ const wss = new WebSocket.Server({ server, maxPayload: 64 * 1024 });
 
 let nextPlayerId = 1;
 const MAX_HEALTH = 20;
-const MAX_BLOCK_TYPE = 1426; // 1000 block + cổng 1001-1003 + tinh thể End 1004 + khối mới 1005-1057 (Vòng 17 gapfill + A3/A5/A12) + 1058-1379 (Vòng 17 blocks322) + 1380-1426 (Vòng 17 r17-items: 45 block thiếu + thân dưa/bí)
+const MAX_BLOCK_TYPE = 1519; // Vòng 17 tích hợp: 1427-1474 (r17-recipes2: tấm/cầu thang bê tông, họ sulfur, chu sa bóng) + 1475-1519 (r17-recipes2b: tấm/cầu thang len, kệ gỗ)
 const TNT_DAMAGE_RADIUS = 5;
 const players = new Map();
 const worldDeltas = new Map();
@@ -617,7 +617,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         }
         const blockType = Math.round(Number(parts[2]));
         if (!Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Block không hợp lệ (ID 1-1426).'); return;
+            denyAdmin(ws, 'Block không hợp lệ (ID 1-1519).'); return;
         }
         for (const t of who) broadcast({ type: 'give', id: t.id, name: t.name, blockType, amount });
         adminLog(`${adminSender.name} cho ${who.map(p => p.name).join(', ')} ${amount}x block ${blockType}`);
@@ -728,7 +728,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         const blockType = Math.round(Number(parts[7]));
         const lightLevel = parts[8] !== undefined ? Math.max(0, Math.min(15, Math.round(Number(parts[8])))) : undefined;
         if (parts.length < 8 || !nums.every(Number.isFinite) || !Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Dùng: /fill <x1> <y1> <z1> <x2> <y2> <z2> <block> [cấp sáng] (block = ID 1-1426)');
+            denyAdmin(ws, 'Dùng: /fill <x1> <y1> <z1> <x2> <y2> <z2> <block> [cấp sáng] (block = ID 1-1519)');
             return;
         }
         const [x1, y1, z1, x2, y2, z2] = nums.map(Math.round);
@@ -750,7 +750,7 @@ function handleAdminCommand(ws, sender, rawCommand, origin = null) {
         const blockType = Math.round(Number(parts[4]));
         const lightLevel = parts[5] !== undefined ? Math.max(0, Math.min(15, Math.round(Number(parts[5])))) : undefined;
         if (parts.length < 5 || !nums.every(Number.isFinite) || !Number.isFinite(blockType) || blockType < 1 || blockType > MAX_BLOCK_TYPE) {
-            denyAdmin(ws, 'Dùng: /setblock <x> <y> <z> <block> [cấp sáng] (block = ID 1-1426)');
+            denyAdmin(ws, 'Dùng: /setblock <x> <y> <z> <block> [cấp sáng] (block = ID 1-1519)');
             return;
         }
         const [x, y, z] = nums.map(Math.round);
@@ -2116,7 +2116,7 @@ const TERMINAL_HELP = [
     '  say <tin nhắn>                    - gửi tin nhắn chat tới cả phòng',
     '  msg <người chơi> <tin nhắn>       - nhắn riêng 1 người',
     '  gamemode <creative|survival|adventure|spectator> <người chơi> - đổi chế độ chơi',
-    '  give <người chơi> <blockId|vật phẩm> [số lượng] - cho block (ID 1-1426) hoặc vật phẩm (spawn_egg_pig, potion_strength...)',
+    '  give <người chơi> <blockId|vật phẩm> [số lượng] - cho block (ID 1-1519) hoặc vật phẩm (spawn_egg_pig, potion_strength...)',
     '  tp <người chơi> <x> <y> <z>       - dịch chuyển người chơi tới tọa độ',
     '  tp <người chơi> <người chơi>      - dịch chuyển người chơi tới chỗ người khác',
     '  kick <người chơi> [lý do]         - đuổi người chơi khỏi phòng',
