@@ -11361,7 +11361,8 @@ function sendNetwork(payload) {
 function flushMoveNow() {
     if (!socket || socket.readyState !== WebSocket.OPEN || isDead) return;
     lastNetSync = performance.now();
-    socket.send(JSON.stringify({ type: 'move', x: player.position.x, y: player.position.y, z: player.position.z, yaw: euler.y, pitch: euler.x, dimension: currentDimension }));
+    const _as = getArmorSyncStats(); // Vòng 21: server cần biết giáp để trừ sát thương
+    socket.send(JSON.stringify({ type: 'move', x: player.position.x, y: player.position.y, z: player.position.z, yaw: euler.y, pitch: euler.x, dimension: currentDimension, armorPts: _as.armorPts, armorTough: _as.armorTough, epfGen: _as.epfGen, epfBlast: _as.epfBlast }));
 }
 
 function rememberDelta(delta) {
@@ -12124,6 +12125,9 @@ function doDeathToTitle() {
 // Khoảng cách đo từ CHÂN người chơi (player.position.y là MẮT) tới tâm nổ,
 // như vanilla đo tới vị trí thực thể.
 function applyLocalExplosionDamage(x, y, z, power = 4, kindName = 'TNT') {
+    // Vòng 21: Sáng tạo / Khán giả bất tử với vụ nổ như Minecraft thật
+    // (trước đây nổ TNT cạnh người Sáng tạo vẫn trừ máu, cả ở chơi đơn).
+    if (gameMode === 'creative' || gameMode === 'spectator') return;
     const dx = player.position.x - x;
     const dy = (player.position.y - PLAYER_HEIGHT) - y;
     const dz = player.position.z - z;
@@ -12134,12 +12138,36 @@ function applyLocalExplosionDamage(x, y, z, power = 4, kindName = 'TNT') {
     let damage = Math.floor(((impact * impact + impact) / 2) * 7 * power + 1);
     damage = Math.round(damage * (1 - getArmorReductionFor(damage))); // giáp giảm sát thương nổ (vanilla)
     damage = Math.max(0, Math.round(damage * (1 - enchantProtectionFactor('blast')))); // Vòng 17 (A7): Bảo vệ khỏi nổ
+    // Vòng 21: hiệu ứng Kháng cự giảm sát thương nổ (vanilla, mỗi cấp -20%).
+    const res = getEffectLevel('resistance');
+    if (res > 0) damage = Math.max(0, Math.round(damage * (1 - 0.2 * res)));
     // Đẩy văng người chơi ra xa vụ nổ (vanilla: knockback theo hướng + độ cao).
     if (player.velocity && dist > 0.01) {
         const k = impact * 12;
         player.velocity.x += (dx / dist) * k;
         player.velocity.z += (dz / dist) * k;
         player.velocity.y += Math.min(6, k * 0.55 + 2);
+    }
+    // Vòng 21: Hấp thụ (máu vàng) chịu sát thương nổ trước máu thật.
+    if (absorptionHealth > 0 && damage > 0) {
+        const absorbed = Math.min(absorptionHealth, damage);
+        absorptionHealth -= absorbed;
+        damage -= absorbed;
+        renderHearts();
+        if (damage <= 0) return;
+    }
+    // Vòng 21: Totem bất tử cứu khỏi vụ nổ chí mạng (vanilla).
+    if (damage > 0 && myHealth - damage <= 0 && offhandItem === 'totem') {
+        offhandItem = null;
+        updateOffhandUI();
+        myHealth = attrMaxHealth;
+        renderHearts();
+        triggerDamageFlash();
+        showNotice('✨ Totem bất tử đã cứu bạn! (Totem đã vỡ)');
+        playSound('totem');
+        spawnCommandParticles('totem', player.position.x, player.position.y + 1, player.position.z, 24);
+        unlockAdvancement('postmortal');
+        return;
     }
     myHealth = Math.max(0, myHealth - damage);
     renderHearts();
@@ -15340,6 +15368,21 @@ function getArmorPoints() {
     let pts = 0;
     for (const s of Object.values(armorSlots)) { if (s && SPECIAL_ITEMS[s]) pts += SPECIAL_ITEMS[s].armor || 0; }
     return pts;
+}
+// Vòng 21: số liệu giáp gửi lên server để server tính giảm sát thương
+// đúng vanilla khi nổ / PvP (trước đây server không biết giáp nên trừ
+// thẳng sát thương gốc — mặc giáp kim cương vẫn mất máu như không mặc).
+function getArmorSyncStats() {
+    let tough = 0;
+    for (const s of Object.values(armorSlots)) {
+        if (s && SPECIAL_ITEMS[s]) tough += SPECIAL_ITEMS[s].toughness || 0;
+    }
+    return {
+        armorPts: getArmorPoints(),
+        armorTough: tough,
+        epfGen: enchantProtectionFactor('generic'),
+        epfBlast: enchantProtectionFactor('blast')
+    };
 }
 function getArmorDurability(slot) { return armorDurability[slot] || 0; }
 function equipArmor(item) {
@@ -30263,6 +30306,7 @@ function animate() {
 
         if (time - lastNetSync > 50 && socket && socket.readyState === WebSocket.OPEN && !isDead) {
             lastNetSync = time;
+            const _as = getArmorSyncStats(); // Vòng 21: server cần biết giáp để trừ sát thương
             socket.send(JSON.stringify({
                 type: 'move',
                 x: player.position.x,
@@ -30270,7 +30314,11 @@ function animate() {
                 z: player.position.z,
                 yaw: euler.y,
                 pitch: euler.x,
-                dimension: currentDimension
+                dimension: currentDimension,
+                armorPts: _as.armorPts,
+                armorTough: _as.armorTough,
+                epfGen: _as.epfGen,
+                epfBlast: _as.epfBlast
             }));
         }
     } else {
