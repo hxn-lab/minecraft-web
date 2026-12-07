@@ -13425,18 +13425,18 @@ function connectMultiplayer() {
                         updateHotbarUI();
                         showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${MATERIAL_DEFS[_g.id].name}!`);
                     } else if (_g && _g.kind === 'item' && SPECIAL_ITEMS[_g.id]) {
-                        const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-                        if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = _g.id; selectHotbarSlot(emptyIdx); }
+                        
+                        
+                        
+                        
+                        giveOneToPlayer(_g.id);
                         updateHotbarUI();
-                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${SPECIAL_ITEMS[_g.id].name}!`);
+                        showNotice(`🎁 Admin đã cho bạn 1x ${SPECIAL_ITEMS[_g.id].name}!`);
                     } else if (data.item && (MATERIAL_DEFS[data.item] || SPECIAL_ITEMS[data.item])) {
                         if (MATERIAL_DEFS[data.item]) addCraftingMaterial(data.item, data.amount);
-                        else {
-                            const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
-                            if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = data.item; selectHotbarSlot(emptyIdx); }
-                        }
+                        else giveOneToPlayer(data.item); 
                         updateHotbarUI();
-                        showNotice(`🎁 Admin đã cho bạn ${data.amount}x ${getItemDef(data.item).name}!`);
+                        showNotice(`🎁 Admin đã cho bạn ${MATERIAL_DEFS[data.item] ? data.amount : 1}x ${getItemDef(data.item).name}!`);
                     } else {
                         addCraftingMaterial(data.blockType, data.amount);
                         updateHotbarUI();
@@ -17124,12 +17124,18 @@ function checkVoxelCollision(pos) {
     
     
     
-    const minX = Math.floor(pos.x - player.radius);
-    const maxX = Math.ceil(pos.x + player.radius) - 1;
-    const minY = Math.floor(pos.y - player.height);
-    const maxY = Math.ceil(pos.y) - 1;
-    const minZ = Math.floor(pos.z - player.radius);
-    const maxZ = Math.ceil(pos.z + player.radius) - 1;
+    
+    
+    
+    
+    
+    
+    const minX = Math.round(pos.x - player.radius);
+    const maxX = Math.round(pos.x + player.radius);
+    const minY = Math.round(pos.y - player.height);
+    const maxY = Math.round(pos.y);
+    const minZ = Math.round(pos.z - player.radius);
+    const maxZ = Math.round(pos.z + player.radius);
 
     for (let x = minX; x <= maxX; x++) {
         for (let y = minY; y <= maxY; y++) {
@@ -21352,6 +21358,13 @@ function giveOneToPlayer(id) {
     if (SPECIAL_ITEMS[id]) {
         const emptyIdx = hotbarSlots.findIndex(s => s === null || s === undefined);
         if (emptyIdx >= 0) { hotbarSlots[emptyIdx] = id; updateHotbarUI(); return true; }
+        
+        
+        
+        if (typeof invSlots !== 'undefined') {
+            const fi = invSlots.findIndex(s => !s);
+            if (fi >= 0) { invSlots[fi] = { id, count: 1 }; return true; }
+        }
         spawnDrop(id, player.position.x, player.position.y - 1.2, player.position.z, 1);
         return true;
     }

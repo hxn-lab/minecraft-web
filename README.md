@@ -18,7 +18,7 @@ Yêu cầu: Node.js (đã kèm sẵn thư viện `ws`, không cần `npm install
 
 1. Tải Node.js bản LTS ở [nodejs.org](https://nodejs.org/) (file `.msi`), cài như phần mềm bình thường, cứ bấm Next.
 2. Mở Command Prompt (gõ `cmd` ở Start), chạy `node -v` — nếu hiện số phiên bản là xong.
-3. Giải nén file zip của bản mới nhất (ví dụ `minecraft-v5.2.zip`).
+3. Giải nén file zip của bản mới nhất (ví dụ `minecraft-v5.3.zip`).
 4. Vào thư mục `minecraft` vừa giải nén, gõ `cmd` vào thanh địa chỉ của File Explorer rồi Enter (mở Command Prompt đúng thư mục đó).
 5. Chạy `npm start`, rồi mở trình duyệt vào `http://localhost:3000`.
 6. Muốn tắt server thì bấm `Ctrl + C` trong cửa sổ cmd đó.
@@ -67,7 +67,12 @@ Barrier, Command Block (impulse / repeating / chain), Light Block, Structure Blo
 
 ## Phiên bản
 
-Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.2 (Vòng 19 — Leo trèo + Golem + Stonecutter)**.
+Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.3 (Vòng 20 — Va chạm + Cho đồ mạng)**.
+
+### Có gì mới ở v5.3
+- **Va chạm người chơi sửa đúng luật thế giới (lỗi lớn):** trước đây va chạm tính theo ô vuông làm tròn xuống/lên, trong khi thế giới dùng làm tròn — người chơi đứng cạnh tường/thang bị tính là đang kẹt trong block, game tự "gỡ kẹt" bằng cách dịch chuyển lên trên (leo thang thành ra bị đẩy lên nóc tường, đứng trên đất phẳng cũng lơ lửng cao hơn mặt đất ~0,5 ô). Giờ đứng đúng mặt đất, leo thang mượt mà khi đi vào thang.
+- **Cho đồ qua mạng không còn mất đồ:** lệnh terminal `/give` (và `/give` cho người khác trong chơi mạng) cho dụng cụ khi hotbar người nhận đã đầy thì cất vào kho 27 ô, kho đầy thì rơi ra đất — trước đây đồ biến mất lặng lẽ dù thông báo vẫn nói đã cho (đặc biệt hay gặp ở Sáng tạo vì hotbar luôn 9/9).
+- **Lấy đồ đặc biệt ra khỏi kho:** khi hotbar đầy mà kho còn chỗ thì đồ vào kho thay vì rơi ra đất (vd: tháo giáp khỏi giá đỡ).
 
 ### Có gì mới ở v5.2
 - **Leo trèo thang / dây leo / giàn giáo (như vanilla):** giữ W để leo lên, Shift đứng yên, không bấm gì thì trượt xuống chậm và không mất máu khi chạm đất.
