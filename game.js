@@ -8703,8 +8703,8 @@ const STRUCTURE_LOOT = {
     shipwreck_treasure: [['gold_ingot', 1, 4, 0.8], ['emerald', 1, 3, 0.6], ['diamond', 1, 3, 0.5], ['iron_ingot', 1, 5, 0.7], ['lapis', 2, 6, 0.5], ['template_coast', 1, 1, 0.12], ['template_tide', 1, 1, 0.08], [BLOCK_TYPES.SNIFFER_EGG, 1, 1, 0.08], ['copper_nautilus_armor', 1, 1, 0.15], ['iron_nautilus_armor', 1, 1, 0.12], ['golden_nautilus_armor', 1, 1, 0.08]], // Vòng 17 (gapfill 2): mẫu Coast/Tide + trứng sniffer ở tàu đắm (vanilla); r17-items: giáp ốc anh vũ đồng/sắt/vàng
     ocean_ruins: [['gold_ingot', 1, 3, 0.6], ['emerald', 1, 2, 0.4], ['coal', 1, 4, 0.6], ['prismarine_shard', 1, 3, 0.5], ['nautilus_shell', 1, 1, 0.2], ['flint', 1, 3, 0.4], ['leather', 1, 2, 0.3], ['copper_nautilus_armor', 1, 1, 0.12], ['iron_nautilus_armor', 1, 1, 0.1], ['diamond_nautilus_armor', 1, 1, 0.05]], // r17-items: giáp ốc anh vũ ở tàn tích biển
     ruined_portal: [['gold_ingot', 1, 3, 0.7], ['gold_nugget', 3, 9, 0.8], ['flint', 1, 3, 0.6], ['iron_ingot', 1, 3, 0.5], [BLOCK_TYPES.OBSIDIAN, 1, 2, 0.3]],
-    fortress: [['gold_ingot', 1, 4, 0.7], ['iron_ingot', 1, 5, 0.7], ['diamond', 1, 2, 0.25], ['blaze_rod', 1, 2, 0.5], ['ghast_tear', 1, 1, 0.2], ['netherite_scrap', 1, 1, 0.12], ['gold_nugget', 2, 6, 0.6], ['magma_cream', 1, 2, 0.4]],
-    bastion: [['gold_ingot', 1, 4, 0.8], ['gold_nugget', 3, 9, 0.8], ['iron_ingot', 1, 4, 0.6], ['netherite_scrap', 1, 1, 0.15], ['diamond', 1, 2, 0.25], ['ender_pearl', 1, 2, 0.3], ['quartz', 1, 4, 0.5], ['leather', 1, 3, 0.4], ['string', 1, 3, 0.3], ['template_netherite_upgrade', 1, 1, 0.12], ['template_snout', 1, 1, 0.15], ['template_rib', 1, 1, 0.15]], // Vòng 17 (gapfill 2): mẫu nâng cấp netherite + Snout/Rib ở Bastion (vanilla)
+    fortress: [['gold_ingot', 1, 4, 0.7], ['iron_ingot', 1, 5, 0.7], ['diamond', 1, 2, 0.25], ['blaze_rod', 1, 2, 0.7], ['ghast_tear', 1, 1, 0.35], ['netherite_scrap', 1, 1, 0.2], ['gold_nugget', 2, 6, 0.6], ['magma_cream', 1, 2, 0.4]], // r17-structures2: tăng blaze_rod 0.5→0.7, ghast_tear 0.2→0.35, netherite_scrap 0.12→0.2 — tỉ lệ cũ thấp tới mức thăm 2 rương vẫn thường không thấy món đặc trưng nào
+    bastion: [['gold_ingot', 1, 4, 0.8], ['gold_nugget', 3, 9, 0.8], ['iron_ingot', 1, 4, 0.6], ['netherite_scrap', 1, 1, 0.3], ['diamond', 1, 2, 0.25], ['ender_pearl', 1, 2, 0.45], ['quartz', 1, 4, 0.5], ['leather', 1, 3, 0.4], ['string', 1, 3, 0.3], ['template_netherite_upgrade', 1, 1, 0.12], ['template_snout', 1, 1, 0.15], ['template_rib', 1, 1, 0.15]], // r17-structures2: tăng netherite_scrap 0.15→0.3, ender_pearl 0.3→0.45 (lý do như trên)
     // Vòng 17: Thành phố End — loot kiểu vanilla (kim cương, ngọc lục, vàng,
     // sắt, ngọc ender, hoa chorus, mảnh netherite hiếm). Elytra KHÔNG có ở
     // đây — chỉ có trong rương kho báu của tàu End (xem fillEndShipTreasureChest).
@@ -9460,6 +9460,10 @@ function buildEndShip(chunk, ox, oz, city, rng) {
     registerStructure('end_ship', hx - 8, deckY, hz, 'end');
 }
 function generateEndStructures(chunk, cx, cz) {
+    // Vòng 17 (r17-structures2): cờ chung generateStructures — tắt thì
+    // KHÔNG sinh End City / tàu End (bản cũ thiếu kiểm tra này nên tắt
+    // công trình mà vào End vẫn thấy thành phố mọc lên).
+    if (!generateStructures) return;
     const ox = cx * CHUNK_SIZE, oz = cz * CHUNK_SIZE;
     const city = endCityRoll(cx, cz);
     if (city) buildEndCity(chunk, ox, oz, city, structRng(cx, cz, 17));
@@ -9469,6 +9473,109 @@ function generateEndStructures(chunk, cx, cz) {
         const c = endCityRoll(ncx, ncz);
         if (c && c.hasShip) buildEndShip(chunk, ox, oz, c, structRng(ncx, ncz, 19));
     }
+}
+// ---------- Vòng 17 (r17-structures2): /locate DỰ ĐOÁN ----------
+// Vấn đề: /locate cũ chỉ tra danh sách `structures` (chunk đã tải) nên
+// đứng ở spawn gõ /locate dungeon/desert_temple/... gần như luôn nhận
+// "Chưa thấy trong vùng đã tải" dù công trình có thật cách vài trăm
+// block. Luật sinh công trình là XÁC ĐỊNH theo tọa độ chunk (cùng
+// hash3/biomeAt/getTerrainHeight/endCityRoll như generate*Structures),
+// nên /locate có thể tính trước vị trí mà không cần tải chunk. Hai hàm
+// dưới đây sao y từng nhánh roll của generateOverworldStructures /
+// generateNetherStructures / endCityRoll — sửa luật sinh ở đâu thì phải
+// sửa predictor ở đây cho khớp (đã có test đối chiếu predict-vs-thật).
+function predictChunkStructure(cx, cz, type, dim) {
+    const ox = cx * CHUNK_SIZE, oz = cz * CHUNK_SIZE, hx = ox + 8, hz = oz + 8;
+    if (dim === 'end') {
+        const city = endCityRoll(cx, cz);
+        if (!city) return null;
+        if (type === 'end_city') return { x: hx, y: city.hy + 1, z: hz };
+        if (type === 'end_ship' && city.hasShip) return { x: hx - 8, y: city.hy + 8, z: hz };
+        return null;
+    }
+    if (dim === 'nether') {
+        const h = getTerrainHeight(hx, hz);
+        const roll = hash3(cx, 0, cz);
+        if (roll < 0.04) return type === 'fortress' ? { x: hx, y: h + 8, z: hz } : null;
+        if (roll < 0.08 && h > 31) return type === 'bastion' ? { x: hx, y: h + 1, z: hz } : null;
+        if (roll < 0.10 && h > 31) return type === 'ruined_portal' ? { x: hx, y: h + 1, z: hz } : null;
+        return null;
+    }
+    const hy = getTerrainHeight(hx, hz);
+    const biome = biomeAt(hx, hz);
+    const roll = hash3(cx, 0, cz);
+    const isVillage = biome === 'plains' && roll < 0.06;
+    if (type === 'village') return isVillage ? { x: hx, y: hy + 1, z: hz } : null;
+    if (!isVillage) { // mặt đất: chuỗi else-if y hệt generateOverworldStructures
+        let surf = null;
+        if (biome === 'desert' && roll < 0.05) surf = 'desert_temple';
+        else if ((biome === 'jungle' || biome === 'bamboo_jungle') && roll < 0.05) surf = 'jungle_temple';
+        else if ((isOceanBiome(biome) || isBeachBiome(biome)) && roll < 0.04) surf = 'shipwreck';
+        else if (isOceanBiome(biome) && roll < 0.09) surf = 'ocean_ruins';
+        else if (!isOceanBiome(biome) && roll < 0.02) surf = 'ruined_portal';
+        if (surf === type) return { x: hx, y: hy + 1, z: hz };
+    }
+    if (!isOceanBiome(biome) && !isBeachBiome(biome)) { // ngầm: roll2
+        const roll2 = hash3(cx, 5, cz);
+        if (roll2 < 0.04) { if (type === 'dungeon') return { x: hx, y: Math.max(6, hy - 9), z: hz }; }
+        else if (roll2 < 0.07) { if (type === 'mineshaft') return { x: hx, y: Math.max(6, hy - 10), z: hz }; }
+        else if (roll2 < 0.08) { if (type === 'stronghold') return { x: hx, y: 20, z: hz }; }
+    }
+    const rollDeepA3 = hash3(cx, 22, cz);
+    const hasDeepA3 = !isOceanBiome(biome) && !isBeachBiome(biome) && rollDeepA3 < 0.05;
+    if (!isVillage && !hasDeepA3) { // mặt đất A3: roll salt 21
+        const rollA3 = hash3(cx, 21, cz);
+        let a3 = null;
+        if (isOceanBiome(biome)) { if (rollA3 < 0.03) a3 = 'ocean_monument'; }
+        else if (isBeachBiome(biome)) { if (rollA3 < 0.03) a3 = 'buried_treasure'; }
+        else if (biome === 'swamp' || biome === 'mangrove_swamp') { if (rollA3 < 0.03) a3 = 'witch_hut'; }
+        else if (biome === 'snow' || biome === 'snowy_taiga' || biome === 'ice_spikes' || biome === 'snowy_slopes' || biome === 'grove') { if (rollA3 < 0.03) a3 = 'igloo'; }
+        else if (biome === 'dark_forest') { if (rollA3 < 0.02) a3 = 'woodland_mansion'; }
+        else if (rollA3 < 0.03) a3 = 'pillager_outpost';
+        else if (rollA3 < 0.045) a3 = 'trail_ruins';
+        else if (rollA3 < 0.06) a3 = 'abandoned_camp';
+        if (a3 === type) return { x: hx, y: type === 'buried_treasure' ? hy - 1 : hy + 1, z: hz };
+    }
+    if (!isOceanBiome(biome) && !isBeachBiome(biome)) { // ngầm sâu A3
+        if (rollDeepA3 < 0.02) { if (type === 'ancient_city') return { x: hx, y: 11, z: hz }; }
+        else if (rollDeepA3 < 0.05) { if (type === 'trial_chambers') return { x: hx, y: hy + 1, z: hz }; }
+    }
+    return null;
+}
+// Quét vòng chunk vuông mở rộng dần quanh người chơi, dừng ở vòng đầu
+// tiên có kết quả (đó là gần nhất). Trả {x,y,z,dim,d} hoặc null.
+// getTerrainHeight/biomeAt/endCityRoll đọc biến toàn cục currentDimension
+// nên phải đổi tạm chiều rồi trả lại trong finally (chạy đồng bộ, không
+// có await ở giữa nên an toàn). maxRing mặc định 200 chunk (~3200 block).
+function predictLocate(type, maxRing) {
+    const def = STRUCTURE_DEFS[type];
+    if (!def || type === 'end_gateway' || !generateStructures) return null;
+    const maxR = (maxRing === undefined || maxRing === null) ? 200 : Math.max(0, Math.min(400, maxRing));
+    const px = player.position.x, pz = player.position.z;
+    const pcx = Math.floor(px / CHUNK_SIZE), pcz = Math.floor(pz / CHUNK_SIZE);
+    const dims = type === 'ruined_portal'
+        ? (currentDimension === 'nether' ? ['nether', 'overworld'] : ['overworld', 'nether'])
+        : [def.dim];
+    const savedDim = currentDimension;
+    try {
+        let best = null, bestD = Infinity;
+        for (const dim of dims) {
+            currentDimension = dim;
+            for (let r = 0; r <= maxR; r++) {
+                let ringBest = null, ringBestD = Infinity;
+                for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+                    const got = predictChunkStructure(pcx + dx, pcz + dz, type, dim);
+                    if (!got) continue;
+                    const d = Math.hypot(got.x - px, got.z - pz);
+                    if (d < ringBestD) { ringBestD = d; ringBest = got; }
+                }
+                if (ringBest && ringBestD < bestD) { bestD = ringBestD; best = { x: ringBest.x, y: ringBest.y, z: ringBest.z, dim, d: ringBestD }; }
+                if (ringBest) break; // vòng đầu tiên có kết quả là gần nhất chiều này
+            }
+        }
+        return best;
+    } finally { currentDimension = savedDim; }
 }
 // Vòng 17 (A2): khối mặt đất theo biome — tách ra hàm riêng cho dễ mở
 // rộng. Thứ tự quan trọng: biển/sông/bãi phải xét TRƯỚC isBeach (vì
@@ -15867,6 +15974,20 @@ function handleToolUse(target, targetType) {
         showNotice('🐟 Cá cần thả xuống nước.');
         return true;
     }
+    if (selectedTool === 'nether_wart') {
+        // Vong 17 (blocks322-2): trong mun dia nguc len cat linh hon / dat linh hon (vanilla). Chua co giai doan lon nhu vanilla: pha la thu lai 1 mun.
+        if (targetType === BLOCK_TYPES.SOUL_SAND || targetType === BLOCK_TYPES.SOUL_SOIL) {
+            const px = target.x, py = target.y + 1, pz = target.z;
+            if (!worldBlocks.has(getPosKey(px, py, pz))) {
+                setBlockInternal(px, py, pz, BLOCK_TYPES.NETHER_WART);
+                if (gameMode === 'survival') craftingMaterials.set('nether_wart', getCraftingMaterialCount('nether_wart') - 1);
+                showNotice('🌱 Đã trồng Mụn địa ngục!');
+                return true;
+            }
+        }
+        showNotice('🌱 Mụn địa ngục chỉ trồng được trên cát linh hồn / đất linh hồn, phía trên phải trống.');
+        return true;
+    }
     if (selectedTool === 'torchflower_seeds' || selectedTool === 'pitcher_pod') {
         if (targetType === BLOCK_TYPES.GRASS || targetType === BLOCK_TYPES.DIRT || targetType === BLOCK_TYPES.FARMLAND) {
             const px = target.x, py = target.y + 1, pz = target.z;
@@ -16272,6 +16393,19 @@ function performUse() {
         showNotice(trapdoorState.get(k) ? '🚪 Cửa sập đã mở.' : '🚪 Cửa sập đã đóng.');
         return;
     }
+    if (interact === 'cake') {
+        // Vong 17 (blocks322-2): banh an tung lat bang chuot phai (vanilla: 7 lat, moi lat +2 doi +0.4 bao hoa).
+        const k = getPosKey(target.x, target.y, target.z);
+        if (hunger >= MAX_HUNGER) { showNotice('🍰 Bạn đã no rồi!'); return; }
+        let left = cakeState.get(k); if (left === undefined) left = 7;
+        left -= 1;
+        hunger = Math.min(MAX_HUNGER, hunger + 2);
+        saturation = Math.min(hunger, saturation + 0.4);
+        renderHunger();
+        if (left <= 0) { cakeState.delete(k); setBlockInternal(target.x, target.y, target.z, 0); showNotice('🍰 Đã ăn hết bánh!'); }
+        else { cakeState.set(k, left); showNotice(`🍰 Đã ăn 1 lát bánh (+2 đói). Còn ${left}/7 lát.`); }
+        return;
+    }
     if (interact === 'armor_stand') { openArmorStandPanel(target.x, target.y, target.z); return; }
     if (interact === 'item_frame') { useItemFrame(target); return; }
     if (interact === 'flower_pot') { useFlowerPot(target); return; }
@@ -16400,7 +16534,7 @@ function performUse() {
         if (effectiveBlock === BLOCK_TYPES.TRIAL_SPAWNER) registerTrialSpawner(placeX, placeY, placeZ);
         if (effectiveBlock === BLOCK_TYPES.CRAFTER) registerCrafter(placeX, placeY, placeZ);
         // Vòng 17 (A5): đặt bóng đèn đồng bằng tay thì đăng ký để hệ redstone điều khiển.
-        if (effectiveBlock === BLOCK_TYPES.COPPER_BULB || effectiveBlock === BLOCK_TYPES.EXPOSED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WEATHERED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.OXIDIZED_COPPER_BULB) registerCopperBulb(placeX, placeY, placeZ);
+        if (effectiveBlock === BLOCK_TYPES.COPPER_BULB || effectiveBlock === BLOCK_TYPES.EXPOSED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WEATHERED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.OXIDIZED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WAXED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WAXED_EXPOSED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WAXED_WEATHERED_COPPER_BULB || effectiveBlock === BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BULB) registerCopperBulb(placeX, placeY, placeZ); // Vong 17 (blocks322-2): ca 4 bong den da sap.
         if (effectiveBlock === BLOCK_TYPES.CAULDRON) { cauldronPositions.add(getPosKey(placeX, placeY, placeZ)); cauldronState.set(getPosKey(placeX, placeY, placeZ), { level: 0, type: 'water' }); }
         checkGolemAndWitherConstruction(placeX, placeY, placeZ, effectiveBlock);
         if (effectiveBlock === offhandItem && !selectedBlockType && gameMode === 'survival' && getBlockCount(effectiveBlock) <= 0) { offhandItem = null; updateOffhandUI(); }
@@ -19844,11 +19978,12 @@ function gapfillBlockChange(x, y, z) {
     if (t === BLOCK_TYPES.SUSPICIOUS_SAND || t === BLOCK_TYPES.SUSPICIOUS_GRAVEL) { if (!suspiciousState.has(key)) suspiciousState.set(key, { brushed: 0, loot: null }); }
     if (t === BLOCK_TYPES.SNIFFER_EGG && !snifferEggState.has(key)) snifferEggState.set(key, { start: performance.now(), hatched: false });
     if (t === BLOCK_TYPES.FROGSPAWN && !frogspawnState.has(key)) frogspawnState.set(key, { start: performance.now(), hatched: false });
+    if (t === BLOCK_TYPES.TURTLE_EGG && !turtleEggState.has(key)) turtleEggState.set(key, { hatchIn: 60 }); // Vong 17 (blocks322-2): trung rua dat tay cung no (truoc day chi trung rua de moi no).
     if (t === BLOCK_TYPES.CREAKING_HEART && !creakingHeartState.has(key)) creakingHeartState.set(key, { lastNight: -1 });
     if (!t) {
         if (lampLights.has(key)) { const l = lampLights.get(key); scene.remove(l); lampLights.delete(key); }
         if (bulbStateRedstone.has(key)) { const st = bulbStateRedstone.get(key); if (st.light) scene.remove(st.light); bulbStateRedstone.delete(key); }
-        suspiciousState.delete(key); snifferEggState.delete(key); frogspawnState.delete(key); creakingHeartState.delete(key);
+        suspiciousState.delete(key); snifferEggState.delete(key); frogspawnState.delete(key); creakingHeartState.delete(key); turtleEggState.delete(key); cakeState.delete(key);
     }
     if (t === BLOCK_TYPES.BEACON) ensureBeaconBeam(x, y, z);
     else if (beaconBeams.has(currentDimension + '|' + key)) removeBeaconBeam(x, y, z);
@@ -20235,7 +20370,7 @@ function updateCopperBulb(x, y, z, powered) {
     }
     st.prev = powered;
     const t = worldBlocks.get(k);
-    const stage = t === BLOCK_TYPES.COPPER_BULB ? 0 : t === BLOCK_TYPES.EXPOSED_COPPER_BULB ? 1 : t === BLOCK_TYPES.WEATHERED_COPPER_BULB ? 2 : 3;
+    const stage = (t === BLOCK_TYPES.COPPER_BULB || t === BLOCK_TYPES.WAXED_COPPER_BULB) ? 0 : (t === BLOCK_TYPES.EXPOSED_COPPER_BULB || t === BLOCK_TYPES.WAXED_EXPOSED_COPPER_BULB) ? 1 : (t === BLOCK_TYPES.WEATHERED_COPPER_BULB || t === BLOCK_TYPES.WAXED_WEATHERED_COPPER_BULB) ? 2 : 3; // Vong 17 (blocks322-2): bong da sap cung muc sang theo oxy hoa.
     if (st.lit && !st.light) {
         const intensity = [2.2, 1.8, 1.4, 1.0][stage];
         const light = new THREE.PointLight(0xffca28, intensity, 16, 1.5);
@@ -20879,6 +21014,7 @@ function findNearestLightningRod() {
 // Chạy từ updateGapfill2 (mỗi giây 1 lần): chữa dân làng zombie, cá heo
 // dẫn kho báu, rùa đẻ trứng/nở trứng, ong thụ phấn, mưa làm đầy vạc.
 const turtleEggState = new Map(); // posKey -> {hatchIn: giây còn lại}
+const cakeState = new Map(); // Vong 17 (blocks322-2): posKey -> so lat banh con lai (7 luc moi dat).
 const cauldronPositions = new Set(); // key các vạc đã biết (để mưa làm đầy)
 const BEE_FLOWERS = new Set();
 function feedDolphinTreasure(animal) {
@@ -21260,8 +21396,9 @@ function getInteract(type) {
     if (type === BLOCK_TYPES.VAULT) return 'vault';
     if (type === BLOCK_TYPES.OMINOUS_VAULT) return 'ominous_vault';
     if (type === BLOCK_TYPES.CRAFTER) return 'crafter';
-    if (type === BLOCK_TYPES.COPPER_BULB || type === BLOCK_TYPES.EXPOSED_COPPER_BULB || type === BLOCK_TYPES.WEATHERED_COPPER_BULB || type === BLOCK_TYPES.OXIDIZED_COPPER_BULB) return 'copper_bulb';
+    if (type === BLOCK_TYPES.COPPER_BULB || type === BLOCK_TYPES.EXPOSED_COPPER_BULB || type === BLOCK_TYPES.WEATHERED_COPPER_BULB || type === BLOCK_TYPES.OXIDIZED_COPPER_BULB || type === BLOCK_TYPES.WAXED_COPPER_BULB || type === BLOCK_TYPES.WAXED_EXPOSED_COPPER_BULB || type === BLOCK_TYPES.WAXED_WEATHERED_COPPER_BULB || type === BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BULB) return 'copper_bulb'; // Vong 17 (blocks322-2): ca 4 bong den da sap.
     if (type === BLOCK_TYPES.END_GATEWAY) return 'end_gateway';
+    if (type === BLOCK_TYPES.CAKE) return 'cake'; // Vong 17 (blocks322-2): chuot phai an banh tung lat.
     if (type === BLOCK_TYPES.SUSPICIOUS_SAND || type === BLOCK_TYPES.SUSPICIOUS_GRAVEL) return 'suspicious';
     if (type === BLOCK_TYPES.CRAFTING_TABLE || fam === 'crafting') return 'crafting';
     if (fam === 'furnace') return 'furnace';
@@ -21392,7 +21529,7 @@ function updateRedstone(delta) {
         // Đèn đá đỏ: sáng/tắt theo điện.
         if (t === BLOCK_TYPES.REDSTONE_LAMP) updateRedstoneLamp(x, y, z, isPoweredAt(x, y, z));
         // Bóng đèn đồng: đổi trạng thái khi nhận xung (rising edge).
-        if (t === BLOCK_TYPES.COPPER_BULB || t === BLOCK_TYPES.EXPOSED_COPPER_BULB || t === BLOCK_TYPES.WEATHERED_COPPER_BULB || t === BLOCK_TYPES.OXIDIZED_COPPER_BULB) updateCopperBulb(x, y, z, isPoweredAt(x, y, z));
+        if (t === BLOCK_TYPES.COPPER_BULB || t === BLOCK_TYPES.EXPOSED_COPPER_BULB || t === BLOCK_TYPES.WEATHERED_COPPER_BULB || t === BLOCK_TYPES.OXIDIZED_COPPER_BULB || t === BLOCK_TYPES.WAXED_COPPER_BULB || t === BLOCK_TYPES.WAXED_EXPOSED_COPPER_BULB || t === BLOCK_TYPES.WAXED_WEATHERED_COPPER_BULB || t === BLOCK_TYPES.WAXED_OXIDIZED_COPPER_BULB) updateCopperBulb(x, y, z, isPoweredAt(x, y, z)); // Vong 17 (blocks322-2): ca 4 bong den da sap.
         // Bộ so sánh: ra tín hiệu phía +X (so sánh/trừ + đo đầy khối chứa).
         if (t === BLOCK_TYPES.COMPARATOR) {
             const out = comparatorOutput(x, y, z);
@@ -26482,30 +26619,40 @@ function executeLocalViewCommand(cmd) {
         const px = player.position.x, pz = player.position.z;
         const dirOf = (dx, dz) => Math.abs(dx) > Math.abs(dz) * 2 ? (dx > 0 ? 'Đông (+X)' : 'Tây (-X)') : Math.abs(dz) > Math.abs(dx) * 2 ? (dz > 0 ? 'Nam (+Z)' : 'Bắc (-Z)') : (dz > 0 ? 'Nam' : 'Bắc') + (dx > 0 ? ' - Đông' : ' - Tây');
         if (key === 'village') {
-            if (!villages.length) { showChatMessage('🧭 Locate', 'Chưa thấy làng nào trong vùng đã tải — đi xa hơn để tải thêm chunk rồi thử lại.'); return; }
             let best = null, bestD = Infinity;
             for (const v of villages) {
                 const d = Math.hypot(v.x - px, v.z - pz);
                 if (d < bestD) { bestD = d; best = v; }
             }
-            const vy = getTerrainHeight(best.x, best.z) + 1;
+            // Vòng 17 (r17-structures2): làng gần hơn có thể ở chunk chưa
+            // tải — quét dự đoán tới vòng của làng đã biết (hoặc 200 vòng
+            // nếu chưa biết làng nào) rồi lấy cái gần hơn.
+            const pred = predictLocate('village', best ? Math.ceil(bestD / CHUNK_SIZE) + 1 : 200);
+            if (pred && pred.d < bestD) { best = pred; bestD = pred.d; }
+            if (!best) { showChatMessage('🧭 Locate', 'Chưa thấy làng nào trong bán kính 3200 block — đi xa hơn để tải thêm chunk rồi thử lại.'); return; }
+            const vy = best.y !== undefined ? best.y : getTerrainHeight(best.x, best.z) + 1;
             showChatMessage('🧭 Locate', `Làng gần nhất ở (${best.x}, ${vy}, ${best.z}) — cách ${Math.round(bestD)} block về phía ${dirOf(best.x - px, best.z - pz)}.`);
             return;
         }
         // Vòng 17: /locate chạy tại máy mình trên danh sách công trình đã
         // sinh (chunk nào chưa tải thì chưa biết) — chơi mạng cũng vậy vì
         // mọi máy cùng seed sinh ra đúng một thế giới.
+        // Vòng 17 (r17-structures2): cộng thêm quét DỰ ĐOÁN (predictLocate)
+        // để tìm cả công trình ở chunk chưa tải; lấy cái gần hơn trong hai
+        // nguồn. end_gateway chỉ sinh khi giết rồng nên không dự đoán được.
         const here = structures.filter(s => s.type === key && s.dim === currentDimension);
         const pool = here.length ? here : structures.filter(s => s.type === key);
-        if (!pool.length) {
-            const dimHint = def.dim === 'nether' && currentDimension !== 'nether' ? ' Loại này chỉ ở Nether — qua cổng Nether rồi thử lại.' : '';
-            showChatMessage('🧭 Locate', `Chưa thấy ${def.name} nào trong vùng đã tải — đi xa hơn để tải thêm chunk rồi thử lại.${dimHint}`);
-            return;
-        }
         let best = null, bestD = Infinity;
         for (const s of pool) {
             const d = Math.hypot(s.x - px, s.z - pz);
             if (d < bestD) { bestD = d; best = s; }
+        }
+        const pred = predictLocate(key, best ? Math.ceil(bestD / CHUNK_SIZE) + 1 : 200);
+        if (pred && pred.d < bestD) { bestD = pred.d; best = pred; }
+        if (!best) {
+            const dimHint = def.dim === 'nether' && currentDimension !== 'nether' ? ' Loại này chỉ ở Nether — qua cổng Nether rồi thử lại.' : '';
+            showChatMessage('🧭 Locate', `Chưa thấy ${def.name} nào trong bán kính 3200 block — đi xa hơn để tải thêm chunk rồi thử lại.${dimHint}`);
+            return;
         }
         const dimNote = best.dim !== currentDimension ? ` (ở chiều ${best.dim === 'nether' ? 'Nether' : best.dim === 'end' ? 'The End' : 'Overworld'} — bạn đang ở ${currentDimension === 'nether' ? 'Nether' : currentDimension === 'end' ? 'The End' : 'Overworld'})` : '';
         showChatMessage('🧭 Locate', `${def.name} gần nhất ở (${best.x}, ${best.y}, ${best.z}) — cách ${Math.round(bestD)} block về phía ${dirOf(best.x - px, best.z - pz)}.${dimNote}`);
