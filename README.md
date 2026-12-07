@@ -17,12 +17,15 @@ Yêu cầu: Node.js (đã kèm sẵn thư viện `ws`, không cần `npm install
 ## Cách chơi
 
 - **Chế độ:** Sinh tồn và Sáng tạo (đổi bằng phím `G` khi là admin, hoặc lệnh `/gamemode`)
-- **Thế giới:** Overworld, Nether (cổng Obsidian + bật lửa), The End (cổng End + 12 Mắt Ender, Rồng Ender)
-- **997 block** đặt/phá được, quặng, cây, nước, dung nham, redstone, piston, lò nung, rương, bàn chế tạo...
-- **Kho đồ kiểu Minecraft thật:** 27 ô chứa + 9 ô hotbar + 4 ô giáp + ô tay phụ + chế tạo 2x2; bấm nhấc/đặt, chuột phải lấy nửa, Shift+click chuyển nhanh
-- **Giáp:** da / sắt / vàng / kim cương / netherite; Elytra mặc ở ô giáp ngực, rơi thì lượn
-- **Thành tựu:** 26 thành tựu đúng tên và điều kiện như Minecraft thật (5 nhánh)
-- **Chơi mạng:** đồng bộ thời gian, thời tiết, block, quái; chat, lệnh terminal trên máy chủ
+- **Thế giới:** Overworld, Nether (cổng Obsidian + bật lửa), The End (cổng End + 12 Mắt Ender, Rồng Ender); 56 biome Overworld + 5 Nether + 4 End; làng, đền, ngục, thành trì, pháo đài, Bastion, End City / End Ship
+- **1.519 ID block**, quặng, cây, nước, dung nham, redstone, piston, lò nung, rương, bàn chế tạo, bàn phù phép, bàn pha thuốc...
+- **Kho Sáng tạo kiểu Java:** 11 tab + tìm kiếm (tiếng Việt + tiếng Anh), 2.099 món; hình nhân vật mặc giáp trong kho đồ
+- **Công thức:** ~1.861 công thức (chế tạo 3×3 khớp đúng hình dạng, lò 4 loại, máy cắt đá 351/351 vanilla, bàn rèn, pha thuốc 198)
+- **Thành tựu:** 127 thành tựu đúng tên và điều kiện như Minecraft thật (5 nhánh); thanh XP, tọa độ, đếm ngày chơi
+- **Dân làng:** 11 nghề + ngư dân / chăn cừu / nitwit, bảng trao đổi riêng từng nghề, lên cấp, giảm giá Hero / chữa zombie / tăng theo nhu cầu
+- **Lệnh `/` đầy đủ kiểu vanilla:** xem `/help` trong game; khối đặc biệt chỉ lấy bằng lệnh (xem dưới)
+- **Tùy chọn tạo map:** 6 loại thế giới (mặc định / phẳng / nước / biome lớn / khuếch đại / hang), nhập seed, bật/tắt công trình, rương bonus, hardcore, 29 gamerule
+- **Màn hình load:** PC kiểu Java (lưới ô chunk) / điện thoại kiểu PE (thanh tiến trình + mẹo tiếng Việt); dấu ấn `hxn-lab` ở title / load / pause
 
 ## Phím tắt
 
@@ -53,4 +56,4 @@ Barrier, Command Block (impulse / repeating / chain), Light Block, Structure Blo
 
 ## Phiên bản
 
-Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v4.5 (Vòng 16)**.
+Đang phát triển theo từng vòng rà soát: mỗi vòng sửa lỗi và kiểm tra lại toàn bộ game (desktop + mobile + chơi mạng 2 máy + lệnh terminal). Bản hiện tại: **v5.0 (Vòng 17 — Big Update)**.
